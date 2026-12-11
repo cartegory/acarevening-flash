@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A CAR EVENING — 차에 타는 사이트</title>
+<meta name="claude:search" content="A wide landing page for a vintage car magazine. A pale blue 1990s Mercedes sedan stands in a white studio; clicking it plays one continuous shot that opens the driver's door and carries the viewer into the cabin. Inside, dragging left or right turns the view toward the driver's door or the passenger seat.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE quiet, one continuous shot · IDEA getting into the car and turning your head · PICTURE the footage itself · COLOUR white studio, ink · TYPE Pretendard */
+:root{--ink:#141312;--mute:#6a6763}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#stage{position:relative;width:100%;aspect-ratio:2206/946;max-height:100svh;overflow:hidden;background:#f1f0ee}
+#stage video,#stage img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#hold,#lookL,#lookR,#rearL,#rearR,#exit,#approach,#approachBack{visibility:hidden}
+#hold.on,#lookL.on,#lookR.on,#rearL.on,#rearR.on,#exit.on,#approach.on,#approachBack.on{visibility:visible}
+#frame{position:absolute;z-index:2;pointer-events:none}
+.spot{position:absolute;pointer-events:auto;border:0;padding:0;background:transparent;cursor:pointer;border-radius:6px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.spot.show{opacity:1;visibility:visible}
+.spot::before{content:'';position:absolute;inset:0;border-radius:6px;border:1.5px solid rgba(255,255,255,0);transition:border-color .2s,background .2s}
+/* 누르는 자리 표시 상자는 없앴다(2026-12-12): 커서를 대면 이름표만 뜬다. 키보드로 고를 때만 얇은 테두리 */
+.spot:focus-visible::before{border-color:#fff}
+.spot:focus{outline:none}
+.spot .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:#141312;background:#fff;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .2s}
+.spot:hover .tip,.spot:focus-visible .tip{opacity:1}
+.fresh{position:absolute;pointer-events:auto;border:0;padding:0;background:transparent;cursor:pointer;transform-origin:50% 0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.fresh.show{opacity:1;visibility:visible}
+.fresh .cord{display:block;width:2px;height:clamp(16px,2.6vw,38px);margin:0 auto;background:#2a2724}
+.fresh img{display:block;width:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));pointer-events:none}
+.fresh:focus{outline:none}.fresh:focus-visible img{outline:3px solid #fff;outline-offset:4px}
+.fresh.idle{animation:idle 5s ease-in-out infinite}
+.fresh.swing{animation:swing 2.4s cubic-bezier(.3,.1,.3,1)}
+@keyframes idle{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes swing{0%{transform:rotate(0)}12%{transform:rotate(16deg)}30%{transform:rotate(-12deg)}48%{transform:rotate(8deg)}64%{transform:rotate(-5deg)}80%{transform:rotate(2.5deg)}100%{transform:rotate(0)}}
+.fresh .tip{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:#141312;background:#fff;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .2s}
+.fresh:hover .tip,.fresh:focus-visible .tip{opacity:1}
+/* 방향제: 운영자 요청으로 잠시 숨김 (2026-12-11). 다시 보이려면 아래 한 줄을 지운다 */
+#fresh{display:none!important}
+/* 오디오 클로즈업 */
+#hold.zooming{object-fit:fill;transition:transform .9s cubic-bezier(.55,0,.25,1)}
+#deck{position:absolute;inset:0;z-index:3;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;background:#0c0b0a}
+#deck.show{opacity:1;visibility:visible}
+#deck .box{position:absolute}
+#deck .box > img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
+#deck .btn{position:absolute;border:0;padding:0;margin:0;background-repeat:no-repeat;background-color:transparent;cursor:pointer;border-radius:6px}
+#deck .btn:focus{outline:none}#deck .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#deck .btn .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:#141312;background:#fff;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .15s;pointer-events:none}
+#deck .btn:hover .tip,#deck .btn:focus-visible .tip{opacity:1}
+#deck .now{position:absolute;right:24px;bottom:22px;z-index:2;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;background:rgba(20,19,18,.86);color:#fff;font-size:14px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 180px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#deck .now.show{opacity:1}
+#deck .now b{color:#f2c318;font-weight:800}
+#deck .box{perspective:1400px}
+#deck .slot{position:absolute;background:linear-gradient(#020202,#0b0a09 55%,#161412);border-radius:3px;box-shadow:inset 0 6px 10px rgba(0,0,0,.9)}
+#deck .door{position:absolute;transform-origin:50% 0;transition:transform .45s cubic-bezier(.3,.7,.3,1),filter .45s;will-change:transform}
+#deck .door img{position:static;width:100%;height:100%;display:block}
+#deck .door.open{transform:rotateX(-72deg);filter:brightness(.45)}
+#deck .eject,#deck .rock{position:absolute;border:0;padding:0;background-size:100% 100%;background-color:transparent;cursor:pointer;border-radius:6px;transition:transform .08s,filter .08s}
+#deck .eject.down,#deck .rock.down{transform:translateY(2px) scale(.96);filter:brightness(.75);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+#deck .eject:focus,#deck .rock:focus{outline:none}#deck .eject:focus-visible,#deck .rock:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#deck .eject .tip,#deck .rock .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:#141312;background:#fff;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .15s;pointer-events:none}
+#deck .eject:hover .tip,#deck .eject:focus-visible .tip,#deck .rock:hover .tip,#deck .rock:focus-visible .tip{opacity:1}
+#deck{perspective:1600px}
+#deck .shade{position:absolute;inset:0;z-index:2;background:rgba(8,7,6,.62);opacity:0;transition:opacity .45s;pointer-events:none}
+#deck .shade.show{opacity:1;pointer-events:auto}
+#deck .tape{position:absolute;left:0;top:0;z-index:3;width:min(52%,760px);transform-origin:50% 50%;opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .2s;filter:drop-shadow(0 26px 40px rgba(0,0,0,.65));border:0;padding:0;background:none}
+#deck .tape img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+#deck .tape.show{opacity:1;pointer-events:auto;cursor:pointer}
+#deck .tape:focus{outline:none}#deck .tape:focus-visible{outline:2px solid #fff;outline-offset:6px}
+/* 버튼 위 곡 제목과 '재생 중' 표시는 운영자 요청으로 숨김 (2026-12-11). 다시 보이려면 아래 한 줄을 지운다 */
+#deck .btn .tip,#deck .now{display:none!important}
+#deck .back{position:absolute;left:24px;bottom:22px;z-index:2;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.9);font-weight:700;font-size:14px;cursor:pointer}
+/* 바깥(360° 둘러보기): 타고 내릴 때 같은 자리에서 겹쳐 바뀐다 */
+#film{opacity:0;transition:opacity .4s}#film.on{opacity:1}
+#exit{transition:opacity .4s}
+#outV.gone{visibility:hidden}
+#stage.out{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage.out.drag{cursor:grabbing}
+#white{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none;transition:opacity .6s}
+#stage.look{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage img,#stage video{-webkit-user-drag:none}
+#stage.look.drag{cursor:grabbing}
+#stage:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#go{position:absolute;inset:0;z-index:2;border:0;background:transparent;cursor:pointer}
+#go:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+#go[hidden]{display:none}
+.top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;pointer-events:none}
+.top img{height:22px;display:block;box-sizing:content-box;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.85)}
+.pill{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:rgba(255,255,255,.85);font-weight:700;font-size:14px;cursor:pointer}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.hint.off{opacity:0}
+.below{max-width:1240px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
+.below a{color:var(--ink)}
+@media (max-width:700px){#stage{aspect-ratio:auto;height:60svh}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="W202 실내">
+  <video id="outV" src="garage/assets/spin.mp4" poster="garage/assets/spin-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><!-- 바깥 360° (첫 장면 = 타는 영상 첫 장면과 같은 운전석 쪽 옆모습) -->
+  <video id="film" src="assets/enter.mp4" playsinline preload="auto"></video>
+  <video id="lookL" src="assets/look-left.mp4" muted playsinline preload="auto"></video>
+  <video id="lookR" src="assets/look-right.mp4" muted playsinline preload="auto"></video>
+  <video id="rearL" src="assets/rear-left.mp4" muted playsinline preload="auto"></video><!-- 왼쪽 뒤: 문 → 뒷문 (2026-12-11 ①번 영상) -->
+  <video id="rearR" src="assets/rear-right.mp4" muted playsinline preload="auto"></video><!-- 오른쪽 뒤: 조수석 문 → 뒷문 (2026-12-11) -->
+  <video id="exit" src="assets/exit.mp4" playsinline preload="auto"></video>
+  <img id="hold" class="still" draggable="false" src="assets/last.jpg" alt="W202 운전석에서 본 실내 정면">
+  <video id="approach" src="assets/approach.mp4" muted playsinline preload="auto"></video><!-- 정면에서 오디오로 다가가는 영상 (2026-12-11) -->
+  <video id="approachBack" src="assets/approach-back.mp4" muted playsinline preload="auto"></video><!-- 같은 영상을 거꾸로: 오디오에서 정면으로 물러난다 -->
+  <button id="go" type="button" aria-label="차에 타기"></button>
+  <div id="frame">
+    <button id="handle" class="spot" type="button" aria-label="문을 열고 내리기"><span class="tip">문 열고 내리기</span></button>
+    <button id="fresh" class="fresh idle" type="button" aria-label="방향제 흔들기"><span class="cord"></span><img src="assets/freshener-sl.png" alt=""><span class="tip">한 번 더 누르면 방향제 구독</span></button>
+    <button id="audioSpot" class="spot" type="button" aria-label="오디오 가까이 보기"><span class="tip">오디오</span></button>
+  </div>
+  <div id="deck" aria-label="알파인 카세트 데크">
+    <div class="box"><img src="assets/deck/rest.jpg" alt="알파인 7524 카세트 데크" draggable="false"></div>
+    <div class="shade"></div>
+    <button class="tape" type="button" aria-label="카세트를 다시 넣기"><img src="assets/deck/cassette.png" alt="ACAR evening SOUNDS VOL.01 카세트 테이프 (AE 60)" draggable="false"></button>
+    <button class="back" type="button">돌아가기</button>
+    <div class="now" aria-live="polite"></div>
+  </div>
+  <audio id="music" preload="none"></audio>
+  <div id="white"></div>
+  <div class="top">
+    <img src="assets/logo-ink.png" alt="A CAR EVENING">
+    <button id="sound" class="pill" type="button" aria-pressed="true">소리 켜짐</button>
+  </div>
+  <div id="hint" class="hint"></div>
+</div>
+
+<div class="below">
+  <span>For the people who love every classical things.</span>
+  <span><a href="https://instagram.com/acarevening">@acarevening</a> · 편집 이정우 <a href="https://instagram.com/cartegory">@cartegory</a></span>
+</div>
+
+<script src="flash-data.js"></script>
+<script>
+{
+  const D = window.ACAR_FLASH || { outside: { hint: '차를 눌러 타 보세요' }, inside: { hint: '좌우로 끌어서 둘러보세요' } };
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), film = $('film'), hold = $('hold'), lookL = $('lookL'), lookR = $('lookR');
+  const go = $('go'), hint = $('hint'), sound = $('sound');
+  let soundOn = true;
+  hint.textContent = D.outside.hint;
+
+  /* 1. 차에 타기: 한 번 재생하고 마지막 정면 장면에서 멈춘다 */
+  go.hidden = true; /* 타기는 아래 '0. 바깥' 에서: 360°로 둘러보다 차를 누르면 탄다 */
+  film.addEventListener('ended', end);
+  sound.addEventListener('click', () => {
+    soundOn = !soundOn; film.muted = !soundOn; document.getElementById('exit').muted = !soundOn; document.getElementById('music').muted = !soundOn;
+    sound.textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
+    sound.setAttribute('aria-pressed', soundOn);
+  });
+
+  /* 화면에 보이는 영상 영역(가로세로비 2198:942, object-fit:cover)을 계산해 버튼 자리를 맞춘다 */
+  const frame = $('frame'), handle = $('handle'), exitV = $('exit'), white = $('white');
+  const SPOTS = (D.spots || { handle: { x: 63.5, y: 40, w: 8, h: 20 } });
+  function layoutFrame(){
+    const W = stage.clientWidth, H = stage.clientHeight, R = 2198 / 942;
+    let w = W, h = W / R; if (h < H) { h = H; w = H * R; }
+    Object.assign(frame.style, { width: w + 'px', height: h + 'px', left: (W - w) / 2 + 'px', top: (H - h) / 2 + 'px' });
+    const a = SPOTS.handle;
+    Object.assign(handle.style, { left: a.x + '%', top: a.y + '%', width: a.w + '%', height: a.h + '%' });
+    const f = SPOTS.freshener || { x: 52.6, w: 6.5 };
+    Object.assign($('fresh').style, { left: f.x + '%', top: '0', width: f.w + '%' });
+    const au = SPOTS.audio;
+    if (au) Object.assign($('audioSpot').style, { left: au.x + '%', top: au.y + '%', width: au.w + '%', height: au.h + '%' });
+    if (window.layoutDeck) window.layoutDeck();
+  }
+  layoutFrame(); window.addEventListener('resize', layoutFrame);
+
+  /* 3. 내리기: 왼쪽 끝까지 돌렸을 때만 손잡이를 누를 수 있다. 내린 뒤 가라지로 간다 */
+  let leaving = false;
+  handle.addEventListener('click', () => {
+    if (leaving) return; leaving = true;
+    handle.classList.remove('show'); fresh.classList.remove('show'); hint.classList.add('off');
+    stage.classList.remove('look', 'drag'); drag = null;
+    /* 끝까지 돌아가지 않았으면 먼저 문 쪽으로 마저 고개를 돌린 뒤 내린다 */
+    const leave = () => {
+      looking = false;
+      exitV.muted = !soundOn; exitV.currentTime = 0; exitV.classList.add('on');
+      const start = () => { [lookL, lookR, $('rearL'), $('rearR')].forEach(v => v.classList.remove('on')); hold.classList.remove('on'); };
+      exitV.play().then(start).catch(() => { exitV.muted = true; exitV.play().then(start).catch(toGarage); });
+    };
+    if (wrap(pos) > -0.995) {
+      target = pos - (wrap(pos) + 1); if (!raf) raf = requestAnimationFrame(tick);
+      const wait = () => (Math.abs(target - pos) < 0.01 ? setTimeout(leave, 120) : setTimeout(wait, 40));
+      wait();
+    } else leave();
+  });
+  exitV.addEventListener('ended', toGarage);
+  /* 4. 방향제: 첫 터치에 흔들리고, 두 번째 터치에 구독 섹션으로 간다 */
+  const fresh = $('fresh'); let shaken = false;
+  fresh.addEventListener('click', () => {
+    if (!shaken) {
+      shaken = true; fresh.classList.remove('idle', 'swing'); void fresh.offsetWidth; fresh.classList.add('swing');
+      fresh.setAttribute('aria-label', '방향제 구독으로 이동');
+      fresh.addEventListener('animationend', () => { fresh.classList.remove('swing'); fresh.classList.add('idle'); }, { once: true });
+      return;
+    }
+    white.style.opacity = 1; setTimeout(() => { location.href = D.subscribeUrl || 'subscribe/index.html'; }, 650);
+  });
+
+  /* 5. 오디오: 정면에서 데크를 누르면 그 자리로 확대해 들어가 고화질 클로즈업으로 바뀐다.
+        버튼에 커서를 올리면 그 버튼만 실제 영상에서 잘라 둔 장면으로 눌렸다 올라오고 딸깍 소리가 난다 */
+  const A = D.audio || { buttons: [] }, audioSpot = $('audioSpot'), deck = $('deck'), dbox = deck.querySelector('.box');
+  let inDeck = false, actx = null;
+  window.layoutDeck = () => {
+    const W = stage.clientWidth, H = stage.clientHeight, R = 2206 / 946;
+    let w = W, h = W / R; if (h < H) { h = H; w = H * R; }
+    Object.assign(dbox.style, { width: w + 'px', height: h + 'px', left: (W - w) / 2 + 'px', top: (H - h) / 2 + 'px' });
+  };
+  window.layoutDeck();
+  function click(){
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = actx.currentTime, n = Math.floor(actx.sampleRate * 0.03);
+      const buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 1.2;
+      const g = actx.createGain(); g.gain.value = 0.5;
+      src.connect(bp).connect(g).connect(actx.destination); src.start(t);
+      const o = actx.createOscillator(), og = actx.createGain();
+      o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(60, t + 0.04);
+      og.gain.setValueAtTime(0.25, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+      o.connect(og).connect(actx.destination); o.start(t); o.stop(t + 0.06);
+    } catch (e) {}
+  }
+  A.buttons.forEach(b => {
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'btn';
+    el.setAttribute('aria-label', b.n + '번 버튼');
+    Object.assign(el.style, { left: b.x + '%', top: b.y + '%', width: b.w + '%', height: b.h + '%',
+      backgroundImage: `url(assets/deck/b${b.n}.jpg)`, backgroundSize: (b.frames * 100) + '% 100%', backgroundPosition: '0 0' });
+    let timer = 0;
+    const press = () => {
+      click(); clearInterval(timer); let i = 0;
+      timer = setInterval(() => {
+        i++;
+        if (i >= b.frames) { clearInterval(timer); el.style.backgroundPosition = '0 0'; return; }
+        el.style.backgroundPosition = (i / (b.frames - 1) * 100) + '% 0';
+      }, 1000 / 24);
+    };
+    const tr = (A.tracks || []).find(t => t.n === b.n);
+    if (tr) {
+      const tip = document.createElement('span'); tip.className = 'tip';
+      tip.textContent = b.n + ' · ' + tr.title + (tr.artist ? ' — ' + tr.artist : '');
+      el.appendChild(tip); el.setAttribute('aria-label', b.n + '번: ' + tip.textContent);
+    }
+    el.addEventListener('pointerenter', press); el.addEventListener('focus', press);
+    el.addEventListener('click', () => { press(); if (tr) playTrack(tr); });
+    dbox.appendChild(el);
+  });
+  /* 노래: 버튼을 누르면 그 곡이 나오고, 같은 버튼을 다시 누르면 멈춘다. 데크에서 나가도 차 안 라디오처럼 계속 나온다 */
+  const music = $('music'), nowEl = deck.querySelector('.now');
+  let current = null;
+  music.volume = 0.85;
+  function nowText(){
+    if (!current) { nowEl.classList.remove('show'); return; }
+    nowEl.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = (music.paused ? '멈춤' : '재생 중') + ' ' + current.n;
+    nowEl.append(b, document.createTextNode(' ' + current.title + (current.artist ? ' — ' + current.artist : '')));
+    nowEl.classList.add('show');
+  }
+  /* 차 안 소리: 노래를 90년대 차 문짝 스피커로 듣는 것처럼 만든다 (원본 파일은 그대로, 재생할 때만 적용).
+     낮은 저음과 높은 고음을 깎고, 실내가 울리는 저음과 콘 스피커 특유의 중음을 살짝 올리고,
+     좌우를 조금 모으고, 작은 실내 울림을 섞는다. 끄려면 flash-data.js의 audio.carSound를 false로 */
+  let carIn = null, carWired = false, CN = null, hintT = 0;
+  /* MODE 버튼으로 바꾸는 소리 모드. 이름과 값은 여기서 고치면 된다.
+     hp: 저음 자르는 곳(Hz) · bassF/bass: 키우는 저음 자리와 양(dB) · mud: 중저음(dB) · cone: 2kHz 중음(dB)
+     air: 고음 선반(dB) · lp: 고음 자르는 곳(Hz) · width: 좌우 넓이(1 = 원래, 0.5 = 한가운데로) · drive: 테이프 일그러짐 · ratio: 소리 크기 고르기 · vol: 전체 크기 */
+  const MODES = [
+    { name: '문짝 스피커', hp: 75,  bassF: 140, bass: 6.5, mud: -1,  cone: 0.5, air: 0,  lp: 4800,  width: 0.78, drive: 1.6,  ratio: 3, vol: 1.15 },
+    { name: 'LOUD',       hp: 45,  bassF: 95,  bass: 10,  mud: -2,  cone: 1,   air: 5,  lp: 14000, width: 0.9,  drive: 1.4,  ratio: 3, vol: 0.9 },
+    { name: 'AM 라디오',   hp: 320, bassF: 400, bass: 0,   mud: 0,   cone: 5,   air: 0,  lp: 3200,  width: 0.5,  drive: 2.6,  ratio: 5, vol: 1.6 },
+    { name: '창문 밖',     hp: 40,  bassF: 70,  bass: 9,   mud: 2,   cone: -6,  air: -6, lp: 700,   width: 0.6,  drive: 1.2,  ratio: 4, vol: 2.0 },
+    { name: '원음',        hp: 10,  bassF: 140, bass: 0,   mud: 0,   cone: 0,   air: 0,  lp: 20000, width: 1,    drive: 0.05, ratio: 1, vol: 1 }
+  ];
+  let modeIx = 0;
+  try { const m = parseInt(localStorage.getItem('acar-deck-mode'), 10); if (m >= 0 && m < MODES.length) modeIx = m; else if (A.carSound === false) modeIx = MODES.length - 1; } catch (e) { if (A.carSound === false) modeIx = MODES.length - 1; }
+  function shapeCurve(k){ const c = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; c[i] = Math.tanh(k * x) / Math.tanh(k); } return c; }
+  function applyMode(i, now, keep, slow){
+    if (!keep) { modeIx = i; try { localStorage.setItem('acar-deck-mode', String(i)); } catch (e) {} }
+    if (!CN) return;
+    const m = MODES[i], t = actx.currentTime, set = (prm, v) => { if (now) prm.value = v; else prm.setTargetAtTime(v, t, slow ? 0.35 : 0.06); };
+    set(CN.hp1.frequency, m.hp); set(CN.hp2.frequency, Math.max(10, m.hp * 0.75));
+    set(CN.boom.frequency, m.bassF); set(CN.boom.gain, m.bass); set(CN.mud.gain, m.mud); set(CN.cone.gain, m.cone);
+    set(CN.air.gain, m.air); set(CN.lp1.frequency, m.lp); set(CN.lp2.frequency, Math.min(20000, m.lp * 1.35));
+    const side = (1 - m.width) / 2; set(CN.ll.gain, 1 - side); set(CN.rr.gain, 1 - side); set(CN.lr.gain, side); set(CN.rl.gain, side);
+    set(CN.comp.ratio, m.ratio); set(CN.out.gain, m.vol);
+    CN.sat.curve = shapeCurve(m.drive);
+  }
+  /* 내리면 차 밖에서 듣는 소리(창문 밖)로 바꾸고, 다시 타면 고른 모드로 돌아온다. 고른 모드는 저장된 그대로 */
+  let soundOutside = false;
+  function windowSound(out, snap){
+    if (!CN || soundOutside === out) return;
+    soundOutside = out;
+    const w = MODES.findIndex(m => m.name === '창문 밖');
+    if (snap) applyMode(out && w >= 0 ? w : modeIx, true, true); else applyMode(out && w >= 0 ? w : modeIx, false, true, true);
+    /* 차 밖에서는 음량을 20%로. 다시 타면 고른 모드의 음량 100%로 돌아온다 */
+    if (out) { if (snap) CN.out.gain.setTargetAtTime(MODES[w >= 0 ? w : modeIx].vol * 0.2, actx.currentTime, 0.015); else CN.out.gain.setTargetAtTime(MODES[w >= 0 ? w : modeIx].vol * 0.2, actx.currentTime, 0.35); }
+  }
+  function carChain(){
+    if (carIn) return carIn;
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const c = actx, out = c.createGain(); out.connect(c.destination);
+    const f = (type, freq, q, gain) => { const n = c.createBiquadFilter(); n.type = type; n.frequency.value = freq; n.Q.value = q; if (gain !== undefined) n.gain.value = gain; return n; };
+    const hp1 = f('highpass', 75, 0.7), hp2 = f('highpass', 55, 0.5);
+    const boom = f('peaking', 140, 0.9, 0), mud = f('peaking', 420, 1.1, 0), cone = f('peaking', 1900, 0.9, 0), air = f('highshelf', 6000, 0.7, 0);
+    const lp1 = f('lowpass', 4800, 0.6), lp2 = f('lowpass', 6500, 0.5);
+    const sat = c.createWaveShaper(); sat.oversample = '2x';
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.attack.value = 0.012; comp.release.value = 0.25; comp.knee.value = 8;
+    const sp = c.createChannelSplitter(2), mg = c.createChannelMerger(2), ll = c.createGain(), lr = c.createGain(), rl = c.createGain(), rr = c.createGain();
+    sp.connect(ll, 0); sp.connect(lr, 0); sp.connect(rl, 1); sp.connect(rr, 1);
+    ll.connect(mg, 0, 0); rl.connect(mg, 0, 0); lr.connect(mg, 0, 1); rr.connect(mg, 0, 1);
+    const inp = c.createGain();
+    inp.connect(hp1).connect(hp2).connect(boom).connect(mud).connect(cone).connect(air).connect(lp1).connect(lp2).connect(sat).connect(comp).connect(sp);
+    mg.connect(out);
+    CN = { hp1, hp2, boom, mud, cone, air, lp1, lp2, sat, comp, ll, lr, rl, rr, out };
+    applyMode(modeIx, true);
+    carIn = inp; return carIn;
+  }
+  function wireCar(){
+    if (carWired) return;
+    try { const node = carChain(); actx.createMediaElementSource(music).connect(node); carWired = true; actx.resume(); } catch (e) {}
+  }
+  function playTrack(t){
+    wireCar(); hint.classList.add('off'); clearTimeout(hintT);
+    if (current && current.n === t.n) { if (music.paused) music.play().catch(() => {}); else music.pause(); return; }
+    current = t; music.src = t.src; music.muted = !soundOn;
+    if (t.radio) music.addEventListener('loadedmetadata', () => {
+      if (music.duration > 60) music.currentTime = Math.random() * (music.duration - 60);
+    }, { once: true });
+    music.play().catch(() => {});
+    nowText();
+  }
+  ['play', 'pause', 'ended'].forEach(ev => music.addEventListener(ev, nowText));
+
+  /* 카세트: 왼쪽 위 꺼내기 버튼을 누르면 노래가 멈추고, 투입구 덮개가 열리며 카세트가 나와 앞면을 보여 준다.
+     카세트나 꺼내기 버튼을 한 번 더 누르면 다시 들어간다 */
+  const pct = (o) => ({ left: o.x + '%', top: o.y + '%', width: o.w + '%', height: o.h + '%' });
+  const EJ = A.eject, DR = A.door;
+  const slot = document.createElement('div'); slot.className = 'slot'; Object.assign(slot.style, pct(DR)); dbox.appendChild(slot);
+  const door = document.createElement('div'); door.className = 'door'; Object.assign(door.style, pct(DR));
+  door.innerHTML = '<img src="assets/deck/door.jpg" alt="" draggable="false">'; dbox.appendChild(door);
+  const ej = document.createElement('button'); ej.type = 'button'; ej.className = 'eject';
+  Object.assign(ej.style, pct(EJ), { backgroundImage: 'url(assets/deck/eject.jpg)' });
+  ej.innerHTML = '<span class="tip"></span>'; ej.querySelector('.tip').textContent = EJ.tip || '카세트 꺼내기';
+  ej.setAttribute('aria-label', EJ.tip || '카세트 꺼내기'); dbox.appendChild(ej);
+  /* MODE 버튼: 누를 때마다 소리 모드가 바뀌고, 잠깐 모드 이름이 뜬다 */
+  const MD = A.mode;
+  if (MD) {
+    const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'eject';
+    Object.assign(mb.style, pct(MD), { backgroundImage: 'url(assets/deck/mode.jpg)' });
+    mb.innerHTML = '<span class="tip"></span>'; mb.querySelector('.tip').textContent = MD.tip || 'MODE';
+    mb.setAttribute('aria-label', '소리 모드 바꾸기');
+    mb.addEventListener('pointerenter', () => { mb.classList.add('down'); click(); setTimeout(() => mb.classList.remove('down'), 140); });
+    mb.addEventListener('click', () => {
+      mb.classList.add('down'); setTimeout(() => mb.classList.remove('down'), 160); click();
+      wireCar(); applyMode((modeIx + 1) % MODES.length);
+      hint.textContent = 'MODE · ' + MODES[modeIx].name; hint.classList.remove('off');
+      clearTimeout(hintT); hintT = setTimeout(() => hint.classList.add('off'), 1600);
+    });
+    dbox.appendChild(mb);
+  }
+  const tape = deck.querySelector('.tape'), shade = deck.querySelector('.shade');
+  let tapeOut = false, busy = false;
+  const tapeAtSlot = () => {
+    const d = door.getBoundingClientRect(), k = deck.getBoundingClientRect(), tw = tape.offsetWidth, th = tape.offsetHeight;
+    const cx = d.left - k.left + d.width / 2, cy = d.top - k.top + d.height * 0.2, sc = d.width * 0.9 / tw;
+    return `translate(${cx - tw / 2}px, ${cy - th / 2}px) scale(${sc}) rotateX(84deg)`;
+  };
+  const tapeAtCenter = () => {
+    const k = deck.getBoundingClientRect(), tw = tape.offsetWidth, th = tape.offsetHeight;
+    return `translate(${(k.width - tw) / 2}px, ${(k.height - th) / 2 - 12}px) scale(1) rotateX(0deg)`;
+  };
+  function ejectOut(){
+    busy = true; music.pause(); current = null; nowText(); hint.classList.add('off');
+    setTimeout(() => { door.classList.add('open'); click(); }, 140);
+    setTimeout(() => {
+      tape.style.transition = 'none'; tape.style.transform = tapeAtSlot(); tape.classList.add('show'); void tape.offsetWidth; tape.style.transition = '';
+      requestAnimationFrame(() => { tape.style.transform = tapeAtCenter(); shade.classList.add('show'); });
+      tapeOut = true; setTimeout(() => { busy = false; tape.focus({ preventScroll: true }); }, 820);
+    }, 560);
+  }
+  function tapeIn(instant){
+    if (!tapeOut) return;
+    tapeOut = false; shade.classList.remove('show');
+    if (instant) { tape.classList.remove('show'); tape.style.transform = ''; door.classList.remove('open'); return; }
+    busy = true; tape.style.transform = tapeAtSlot();
+    setTimeout(() => { tape.classList.remove('show'); door.classList.remove('open'); }, 720);
+    setTimeout(() => { click(); busy = false; }, 1080);
+  }
+  ej.addEventListener('pointerenter', () => { ej.classList.add('down'); click(); setTimeout(() => ej.classList.remove('down'), 140); });
+  ej.addEventListener('click', () => {
+    if (busy) return;
+    ej.classList.add('down'); setTimeout(() => ej.classList.remove('down'), 160);
+    if (tapeOut) tapeIn(); else { click(); ejectOut(); }
+  });
+  tape.addEventListener('click', () => { if (!busy) tapeIn(); });
+  window.addEventListener('resize', () => { if (tapeOut) { tape.style.transition = 'none'; tape.style.transform = tapeAtCenter(); void tape.offsetWidth; tape.style.transition = ''; } });
+  /* 곡이 끝나면 다음 번호 곡이 이어서 나온다 (6번 다음은 1번) */
+  music.addEventListener('ended', () => {
+    const T = A.tracks || [], i = current ? T.findIndex(t => t.n === current.n) : -1;
+    if (A.autoNext !== false && i >= 0 && T.length) { const nx = T[(i + 1) % T.length]; current = null; playTrack(nx); }
+    else { current = null; nowText(); }
+  });
+
+  /* 감기: DN은 바이닐을 손으로 거꾸로 돌리듯, UP은 빨리 돌리듯 지금 곡의 소리로 감는 소리를 내고 몇 초를 옮긴다 */
+  const RK = A.rocker;
+  function whirr(dir){
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = actx.currentTime, d = 0.8, n = Math.floor(actx.sampleRate * d);
+      const buf = actx.createBuffer(1, n, actx.sampleRate), x = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1);
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3;
+      bp.frequency.setValueAtTime(dir < 0 ? 1600 : 500, t); bp.frequency.exponentialRampToValueAtTime(dir < 0 ? 250 : 2200, t + d);
+      const g = actx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      src.connect(bp).connect(g).connect(actx.destination); src.start(t); src.stop(t + d);
+    } catch (e) {}
+  }
+  let spinning = false;
+  async function spin(dir){
+    if (spinning) return; spinning = true;
+    if (!current || !music.src) { whirr(dir); setTimeout(() => { spinning = false; }, 300); return; }
+    const wasPlaying = !music.paused, t = music.currentTime, SEG = 3;
+    const bps = (current.kbps || 128) * 125, from = dir < 0 ? Math.max(0, t - SEG) : t;
+    let buf = null;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const r = await fetch(current.src, { headers: { Range: `bytes=${Math.floor(from * bps)}-${Math.floor((from + SEG) * bps)}` } });
+      if (r.status === 206) buf = await actx.decodeAudioData(await r.arrayBuffer()); else if (r.body) r.body.cancel();
+    } catch (e) { buf = null; }
+    music.pause();
+    const dur = 0.9;
+    if (buf && soundOn) {
+      if (dir < 0) for (let c = 0; c < buf.numberOfChannels; c++) buf.getChannelData(c).reverse();
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const g = actx.createGain(); src.connect(g).connect(carIn || actx.destination);
+      const now = actx.currentTime;
+      src.playbackRate.setValueAtTime(0.7, now); src.playbackRate.linearRampToValueAtTime(dir < 0 ? 2.6 : 3.2, now + 0.35); src.playbackRate.linearRampToValueAtTime(0.45, now + dur);
+      g.gain.setValueAtTime(0.9, now); g.gain.linearRampToValueAtTime(0.0001, now + dur);
+      src.start(now); src.stop(now + dur);
+    } else whirr(dir);
+    setTimeout(() => {
+      const end = isFinite(music.duration) ? music.duration - 1 : t + 60;
+      music.currentTime = Math.max(0, Math.min(end, t + dir * (RK && RK.seconds || 8)));
+      if (wasPlaying) music.play().catch(() => {});
+      spinning = false;
+    }, dur * 1000);
+  }
+  if (RK) [['dn', -1], ['up', 1]].forEach(([k, dir]) => {
+    const o = RK[k], el = document.createElement('button'); el.type = 'button'; el.className = 'rock';
+    Object.assign(el.style, { left: o.x + '%', top: o.y + '%', width: o.w + '%', height: o.h + '%', backgroundImage: `url(assets/deck/${k}.jpg)` });
+    el.innerHTML = '<span class="tip"></span>'; el.querySelector('.tip').textContent = o.tip; el.setAttribute('aria-label', o.tip);
+    el.addEventListener('pointerenter', () => { el.classList.add('down'); click(); setTimeout(() => el.classList.remove('down'), 120); });
+    el.addEventListener('click', () => { el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 200); click(); spin(dir); });
+    dbox.appendChild(el);
+  });
+
+  /* 오디오 자리를 누르면: 정면이 아니면 먼저 고개를 정면으로 돌린 뒤 다가간다 */
+  audioSpot.addEventListener('click', () => {
+    if (inDeck || !looking) return;
+    if (Math.abs(wrap(pos)) < 0.01) { goDeck(); return; }
+    looking = false; audioSpot.classList.remove('show'); handle.classList.remove('show'); hint.classList.add('off');
+    stage.classList.remove('look', 'drag'); drag = null;
+    target = 0; if (!raf) raf = requestAnimationFrame(tick);
+    const wait = () => { if (Math.abs(pos) < 0.003) { looking = true; setTimeout(goDeck, 120); } else setTimeout(wait, 40); };
+    wait();
+  });
+  function goDeck(){
+    if (inDeck || !looking) return; inDeck = true; looking = false;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
+    target = pos = 0; show(0);
+    stage.classList.remove('look', 'drag'); drag = null; hint.classList.add('off');
+    audioSpot.classList.remove('show'); handle.classList.remove('show');
+    const ap = $('approach');
+    const arrive = () => { deck.classList.add('show'); hint.textContent = A.hint || ''; if (!current || music.paused) hint.classList.remove('off'); };
+    if (ap.duration > 0 && !ap.error) {
+      /* 실제로 몸을 숙여 다가가는 영상을 재생하고, 끝나면 고화질 데크 장면으로 겹쳐 바꾼다 */
+      ap.currentTime = 0; ap.classList.add('on'); ap.playbackRate = 1.25;
+      ap.play().then(() => hold.classList.remove('on')).catch(() => zoomIn(arrive));
+      ap.onended = arrive;
+    } else zoomIn(arrive);
+  }
+  /* 영상이 없을 때 쓰는 예비 방식: 정면 사진을 데크 쪽으로 곧장 확대 */
+  function zoomIn(done){
+    const fs = frame.style, a = SPOTS.audio;
+    Object.assign(hold.style, { inset: 'auto', left: fs.left, top: fs.top, width: fs.width, height: fs.height });
+    const S = 100 / a.w, ox = S * a.x / (S - 1), oy = S * a.y / (S - 1);
+    hold.style.transformOrigin = ox + '% ' + oy + '%';
+    hold.classList.add('zooming'); void hold.offsetWidth;
+    hold.style.transform = `scale(${S})`;
+    setTimeout(done, 600);
+  }
+  deck.querySelector('.back').addEventListener('click', () => {
+    tapeIn(true);
+    deck.classList.remove('show'); hint.classList.add('off');
+    const ap = $('approach');
+    const apb = $('approachBack');
+    const done = () => {
+      hold.classList.add('on'); ap.classList.remove('on'); apb.classList.remove('on');
+      hold.classList.remove('zooming'); ['inset', 'left', 'top', 'width', 'height', 'transform', 'transformOrigin'].forEach(k => { hold.style[k] = ''; });
+      inDeck = false; looking = true; stage.classList.add('look'); audioSpot.classList.add('show'); stage.focus();
+      hint.textContent = D.inside.hint;
+    };
+    if (ap.classList.contains('on') && apb.duration > 0 && !apb.error) {
+      /* 거꾸로 만든 영상을 그대로 재생해 정면으로 물러난다 (기기와 상관없이 부드럽다) */
+      apb.currentTime = 0; apb.classList.add('on'); apb.playbackRate = 1.25;
+      apb.onended = done;
+      apb.play().then(() => ap.classList.remove('on')).catch(() => { apb.classList.remove('on'); rewind(); });
+    } else if (ap.classList.contains('on') && ap.duration > 0) rewind();
+    else { hold.style.transform = ''; setTimeout(done, 950); }
+    function rewind(){
+      /* 예비 방식: 다가가는 영상을 한 장면씩 거꾸로 감는다 */
+      ap.pause(); const T = ap.duration, ms = 1400; let t0 = 0;
+      const back = (now) => {
+        if (!t0) t0 = now;
+        const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 2);
+        ap.currentTime = Math.max(0, T * (1 - e));
+        if (k < 1) requestAnimationFrame(back); else done();
+      };
+      setTimeout(() => requestAnimationFrame(back), 250);
+    }
+  });
+
+  function toGarage(){ backOutside(); } /* 내리면 페이지를 옮기지 않고 같은 자리에서 바깥 360°로 돌아간다 */
+
+  /* 2. 둘러보기(가로 360도): 시선 위치 p는 -2~2.
+        0 = 정면, -1 = 운전석 문, +1 = 조수석 문, ±2 = 뒷좌석 정면(양쪽이 같은 장면이라 한 바퀴로 이어진다).
+        각 구간은 그 구간을 도는 영상 하나를 앞뒤로 감아서 보여 준다. */
+  const rearL = $('rearL'), rearR = $('rearR');
+  const SEG = [
+    { v: lookL, from: 0, to: -1 }, { v: rearL, from: -1, to: -2 },
+    { v: lookR, from: 0, to: 1 },  { v: rearR, from: 1, to: 2 }
+  ];
+  const ALL = [lookL, lookR, rearL, rearR];
+  const ok = (v) => v.duration > 0 && !v.error;
+  /* 왼쪽 끝(왼쪽 뒷문)과 오른쪽 끝(오른쪽 뒷문)은 서로 다른 장면이라 한 바퀴로 잇지 않고 양 끝에서 멈춘다.
+     뒷좌석 정면에서 만나는 영상이 생기면 true로 바꾼다. */
+  const full = () => false;
+  const wrap = (p) => full() ? ((p + 2) % 4 + 4) % 4 - 2 : Math.max(ok(rearL) ? -2 : -1, Math.min(ok(rearR) ? 2 : 1, p));
+  let looking = false, target = 0, pos = 0, drag = null, raf = 0;
+  function end(){
+    hold.classList.add('on'); looking = true; document.getElementById('fresh').classList.add('show'); document.getElementById('audioSpot').classList.add('show');
+    stage.classList.add('look'); stage.tabIndex = 0;
+    stage.setAttribute('aria-label', 'W202 실내. 좌우로 끌거나 화살표 키로 둘러보기');
+    hint.textContent = D.inside.hint; hint.classList.remove('off');
+  }
+  function show(raw){
+    const p = wrap(raw);
+    if (Math.abs(p) < 0.004) { hold.classList.add('on'); ALL.forEach(v => v.classList.remove('on')); return; }
+    const seg = SEG.find(g => (p - g.from) * (g.to - g.from) >= 0 && Math.abs(p - g.from) <= 1.0001);
+    if (!seg || !ok(seg.v)) return;
+    const k = Math.min(1, Math.abs(p - seg.from)), d = seg.v.duration - 0.05, t = k * d;
+    if (Math.abs(seg.v.currentTime - t) > 0.02) seg.v.currentTime = t;
+    ALL.forEach(v => v.classList.toggle('on', v === seg.v));
+    if (seg.v.readyState >= 2) hold.classList.remove('on');
+  }
+  /* 손잡이 자리: 고개를 왼쪽으로 돌리는 동안 영상 속 손잡이를 따라간다 */
+  const TRACK = D.handleTrack || [];
+  function placeHandle(p){
+    const a = SPOTS.handle; let x = null, y = null;
+    if (p <= -0.999 && p >= -1.06) { x = a.x + a.w / 2; y = a.y + a.h / 2; }
+    else if (p < 0 && p > -1 && TRACK.length && lookL.classList.contains('on')) {
+      const t = lookL.currentTime;
+      if (t >= TRACK[0][0]) {
+        let i = TRACK.findIndex(k => k[0] > t); if (i < 0) i = TRACK.length - 1;
+        const k0 = TRACK[Math.max(0, i - 1)], k1 = TRACK[i], f = k1[0] === k0[0] ? 0 : (t - k0[0]) / (k1[0] - k0[0]);
+        x = k0[1] + (k1[1] - k0[1]) * Math.min(1, Math.max(0, f)); y = k0[2] + (k1[2] - k0[2]) * Math.min(1, Math.max(0, f));
+      }
+    }
+    const on = looking && !leaving && x !== null;
+    handle.classList.toggle('show', on);
+    if (on) Object.assign(handle.style, { left: (x - a.w / 2) + '%', top: (y - a.h / 2) + '%', width: a.w + '%', height: a.h + '%' });
+  }
+  /* 오디오 자리: 정면에서는 고정 자리, 조수석 쪽으로 고개를 돌리는 동안에는 영상 속 데크를 따라간다 */
+  const ATRACK = D.audioTrack || [], ATRACKL = D.audioTrackL || [];
+  const atAt = (TR, t) => {
+    let i = TR.findIndex(k => k[0] > t); if (i < 0) i = TR.length - 1; if (i === 0) i = 1;
+    const k0 = TR[i - 1], k1 = TR[i], f = Math.min(1, Math.max(0, (t - k0[0]) / ((k1[0] - k0[0]) || 1)));
+    return [1, 2, 3, 4].map(j => k0[j] + (k1[j] - k0[j]) * f);
+  };
+  function placeAudio(p){
+    const a = SPOTS.audio; let r = null;
+    if (!a) return;
+    if (Math.abs(p) < 0.05) r = [a.x, a.y, a.w, a.h];
+    else if (p > 0 && p <= 1.001 && ATRACK.length && lookR.classList.contains('on')) r = atAt(ATRACK, lookR.currentTime);
+    /* 운전석 문 쪽으로 돌릴 때도 데크가 화면에 남아 있는 동안은 누를 수 있다 */
+    else if (p < 0 && p > -1 && ATRACKL.length && lookL.classList.contains('on') && lookL.currentTime <= ATRACKL[ATRACKL.length - 1][0]) r = atAt(ATRACKL, lookL.currentTime);
+    if (r && Math.abs(p) >= 0.05) {
+      /* 추적 값은 처음 잰 상자(45.573, 47.689, 11.65 × 11.5) 기준이라, 지금 오디오 상자 크기에 맞춰 줄인다 */
+      const sc = r[2] / 11.65; r = [r[0] + (a.x - 45.573) * sc, r[1] + (a.y - 47.689) * sc, a.w * sc, a.h * sc];
+    }
+    const on = looking && !inDeck && r !== null;
+    audioSpot.classList.toggle('show', on);
+    if (on && Math.abs(p) >= 0.05) Object.assign(audioSpot.style, { left: r[0] + '%', top: r[1] + '%', width: r[2] + '%', height: r[3] + '%' });
+    else if (on) Object.assign(audioSpot.style, { left: a.x + '%', top: a.y + '%', width: a.w + '%', height: a.h + '%' });
+  }
+  function tick(){
+    pos += (target - pos) * 0.18;
+    if (Math.abs(target - pos) < 0.002) pos = target;
+    show(pos);
+    const p = wrap(pos);
+    placeHandle(p);
+    fresh.classList.toggle('show', looking && Math.abs(p) < 0.05);
+    placeAudio(p);
+    raf = pos === target ? 0 : requestAnimationFrame(tick);
+  }
+  function aim(p){
+    target = full() ? p : wrap(p);
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  ALL.forEach(v => v.addEventListener('seeked', () => { if (v.classList.contains('on')) hold.classList.remove('on'); if (v === lookL) placeHandle(wrap(pos)); if (v === lookL || v === lookR) placeAudio(wrap(pos)); }));
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (!looking || e.target.closest('button')) return;
+    e.preventDefault(); drag = { x: e.clientX, p: target }; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    /* 화면 너비만큼 끌면 한쪽 끝까지 돈다. 손을 오른쪽으로 밀면 시선은 왼쪽으로 간다(실제로 고개를 돌리듯) */
+    aim(drag.p - (e.clientX - drag.x) / stage.clientWidth * 2);
+    hint.classList.add('off');
+  });
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+  const release = () => { drag = null; stage.classList.remove('drag'); };
+  stage.addEventListener('pointerup', release); stage.addEventListener('pointercancel', release);
+  stage.addEventListener('keydown', (e) => {
+    if (!looking || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault(); aim(target + (e.key === 'ArrowLeft' ? -0.15 : 0.15)); hint.classList.add('off');
+  });
+
+  /* 0. 바깥: 흰 스튜디오에서 차를 한 바퀴 둘러본다 (spin.mp4, 576프레임 = 한 바퀴, 0프레임 = 운전석 쪽 옆모습).
+        차를 누르면 운전석 쪽으로 돌아온 뒤, 타는 영상 첫 장면과 겹쳐 바꾸고 그대로 탄다.
+        내리는 영상이 끝나면 반대로 겹쳐 바꿔 다시 둘러보기로 돌아온다. */
+  const outV = $('outV'), music2 = $('music'), FPS = 24, N = 576;
+  /* 타는/내리는 영상 첫·끝 장면은 360° 첫 장면보다 차가 조금 작다(약 0.92배).
+     두 그림을 맞대어 잰 값: 영상 좌표 = A × 360° 좌표 + t  (1920×822 기준) */
+  const FIT = { a: 0.9265, b: 0.0097, c: 0.0014, d: 0.9165, tx: 100, ty: -12.75 };
+  /* 영상을 화면 크기에 맞춰 잘라 보여 주는 대신(cover), 잘리기 전 크기 그대로의 상자로 바꿔 둔다.
+     그래야 키울 때 가장자리가 비지 않고, 휴대폰처럼 세로로 긴 화면에서도 정확히 겹친다 */
+  function fullBox(v){
+    const W = stage.clientWidth, H = stage.clientHeight, k = Math.max(W / 1920, H / 822);
+    Object.assign(v.style, { inset: 'auto', left: (W - 1920 * k) / 2 + 'px', top: (H - 822 * k) / 2 + 'px', width: 1920 * k + 'px', height: 822 * k + 'px', objectFit: 'fill', transformOrigin: '0 0' });
+    return k;
+  }
+  function plainBox(v){ ['inset', 'left', 'top', 'width', 'height', 'objectFit', 'transformOrigin', 'transform', 'transition'].forEach(n => { v.style[n] = ''; }); }
+  function matchSpin(v){
+    /* 영상 위 점을 360° 자리로 옮기는 변환 = A의 역행렬 (영상 좌표 − t) */
+    const k = fullBox(v), F = FIT, det = F.a * F.d - F.b * F.c;
+    const ia = F.d / det, ib = -F.b / det, ic = -F.c / det, id = F.a / det;
+    const e = -(ia * F.tx + ib * F.ty) * k, f = -(ic * F.tx + id * F.ty) * k;
+    return `matrix(${ia},${ic},${ib},${id},${e},${f})`;
+  }
+  let outside = true, opos = 0, ovel = 0, odrag = null, auto = false, idleT = Date.now() - 4000, oready = false, busyOut = false;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const fOf = t => ((Math.round(t * FPS) % N) + N) % N;
+  const owrap = f => ((f % N) + N) % N;
+  function oseek(f){ const fr = Math.round(owrap(f)); if (!outV.seeking && fr !== fOf(outV.currentTime)) outV.currentTime = (fr + 0.5) / FPS; }
+  function startAuto(){ if (!oready || !outside || busyOut) return; auto = true; outV.loop = true; outV.play().catch(() => { auto = false; }); }
+  function stopAuto(){ if (auto) { auto = false; outV.pause(); } opos = outV.currentTime * FPS; }
+  function otick(){
+    if (outside && !busyOut && !auto && !odrag) {
+      if (Math.abs(ovel) > 0.05) { opos += ovel; ovel *= 0.92; oseek(opos); }
+      else if (Date.now() - idleT > 6000 && oready && !calm.matches) startAuto();
+    }
+    requestAnimationFrame(otick);
+  }
+  stage.classList.add('out');
+  stage.addEventListener('pointerdown', e => {
+    if (!outside || busyOut || e.target.closest('button')) return;
+    e.preventDefault(); stopAuto(); ovel = 0;
+    odrag = { x: e.clientX, p: opos, t: performance.now(), lx: e.clientX, moved: 0 };
+    stage.setPointerCapture(e.pointerId); stage.classList.add('drag');
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!odrag) return;
+    const per = N / 2 / stage.clientWidth;            // 화면 폭만큼 끌면 반 바퀴
+    odrag.moved = Math.max(odrag.moved, Math.abs(e.clientX - odrag.x));
+    if (odrag.moved < 6) return;
+    hint.classList.add('off');
+    opos = odrag.p + (e.clientX - odrag.x) * per;   // 손을 미는 방향으로 차가 돈다 (운영자 요청 2026-12-12)
+    const now = performance.now(), dt = Math.max(1, now - odrag.t);
+    ovel = (e.clientX - odrag.lx) * per * (16 / dt); odrag.t = now; odrag.lx = e.clientX;
+    oseek(opos);
+  });
+  const oend = () => {
+    if (!odrag) return;
+    const tap = odrag.moved < 6; odrag = null; stage.classList.remove('drag'); idleT = Date.now();
+    if (tap) { ovel = 0; getIn(); } else ovel = Math.max(-12, Math.min(12, ovel));
+  };
+  stage.addEventListener('pointerup', oend); stage.addEventListener('pointercancel', oend);
+  stage.addEventListener('keydown', e => {
+    if (!outside || busyOut) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); getIn(); return; }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); stopAuto(); ovel = e.key === 'ArrowLeft' ? 3 : -3; idleT = Date.now(); hint.classList.add('off');
+  });
+  stage.tabIndex = 0; stage.setAttribute('aria-label', 'W202 바깥. 좌우로 끌어 둘러보고, 차를 누르거나 Enter 키로 타기');
+
+  /* 차를 누르면: 운전석 쪽(0프레임)으로 가까운 방향으로 돌아온다 → 타는 영상 첫 장면과 겹쳐 바꾼다 → 탄다 */
+  function getIn(){
+    if (!outside || busyOut) return;
+    busyOut = true; stopAuto(); hint.classList.add('off');
+    const from = owrap(opos), to = from > N / 2 ? N : 0, dist = Math.abs(to - from);
+    const ms = Math.min(1800, 250 + dist * 6);
+    film.currentTime = 0; film.pause();
+    let t0 = 0;
+    const turn = now => {
+      if (!t0) t0 = now;
+      const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      opos = from + (to - from) * e; oseek(opos);
+      if (k < 1) requestAnimationFrame(turn); else settle();
+    };
+    const settle = () => {
+      if (fOf(outV.currentTime) !== 0 || outV.seeking) { opos = 0; oseek(0); setTimeout(settle, 40); return; }
+      swapIn();
+    };
+    if (dist < 1) settle(); else requestAnimationFrame(turn);
+  }
+  function swapIn(){
+    /* 타는 영상 첫 장면을 360° 크기로 키워 겹친 뒤, 원래 크기로 천천히 물러나며 문을 연다 */
+    film.style.transition = 'none'; film.style.transform = matchSpin(film); void film.offsetWidth; film.style.transition = 'opacity .4s';
+    film.classList.add('on');
+    setTimeout(() => {
+      outside = false; stage.classList.remove('out'); outV.classList.add('gone');
+      film.style.transition = 'opacity .4s, transform 1s cubic-bezier(.45,0,.25,1)'; film.style.transform = 'none';
+      setTimeout(() => {
+        plainBox(film);
+        film.muted = !soundOn;
+        film.play().catch(() => { film.muted = true; film.play().catch(end); });
+        setTimeout(() => windowSound(false), 2500);  /* 문을 열고 몸이 차 안으로 들어서는 때(영상 2.5초쯤)에 차 안 소리로 */
+        busyOut = false;
+      }, 1000);
+    }, 420);
+  }
+
+  /* 내리는 영상이 끝나면: 마지막 장면을 360° 크기로 키우고, 같은 그림인 360° 첫 장면으로 겹쳐 바꾼다 */
+  function backOutside(){
+    busyOut = true;
+    windowSound(true);   /* 노래는 끄지 않고, 차 밖에서 듣는 소리로 바꾼다 */
+    opos = 0; outV.pause(); outV.currentTime = 0.5 / FPS;
+    exitV.style.transition = 'none'; fullBox(exitV); exitV.style.transform = 'none'; void exitV.offsetWidth;
+    exitV.style.transition = 'opacity .4s, transform .9s cubic-bezier(.45,0,.25,1)';
+    exitV.style.transform = matchSpin(exitV);
+    setTimeout(() => {
+      outV.classList.remove('gone'); film.classList.remove('on'); plainBox(film);
+      exitV.style.opacity = 0;
+      setTimeout(() => {
+        exitV.classList.remove('on'); plainBox(exitV); exitV.style.opacity = '';
+        hold.classList.remove('on'); ALL.forEach(v => v.classList.remove('on'));
+        looking = false; leaving = false; target = pos = 0; drag = null;
+        stage.classList.remove('look', 'drag'); stage.classList.add('out');
+        handle.classList.remove('show'); fresh.classList.remove('show'); audioSpot.classList.remove('show');
+        stage.setAttribute('aria-label', 'W202 바깥. 좌우로 끌어 둘러보고, 차를 누르거나 Enter 키로 타기');
+        hint.textContent = D.outside.hint; hint.classList.remove('off');
+        outside = true; busyOut = false; idleT = Date.now() - 3000;
+      }, 450);
+    }, 950);
+  }
+  /* 내리는 동안 미리 360° 첫 장면을 준비해 둔다. 그리고 문이 '탁' 닫히는 순간(영상 3.1초, 소리로 잰 값) 창문 밖 소리로 바로 바꾼다 */
+  const DOOR_SLAM = 3.1;
+  exitV.addEventListener('play', () => {
+    outV.pause(); outV.currentTime = 0.5 / FPS;
+    const watch = () => {
+      if (!exitV.classList.contains('on')) return;
+      if (exitV.currentTime >= DOOR_SLAM) { windowSound(true, true); return; }
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+  });
+
+  outV.addEventListener('canplay', () => { if (!oready) { oready = true; } }, { once: true });
+  requestAnimationFrame(otick);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A CAR EVENING — 방향제 구독</title>
+<meta name="claude:search" content="Subscription page for a vintage car magazine's monthly car air freshener club: a die-cut hanging freshener with a sunset illustration, what each box holds, monthly, bimonthly or quarterly plans, and scent names.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* VOICE brochure page, calm · IDEA a 1990s accessory brochure page · PICTURE the freshener itself · COLOUR white, ink, City red, Motocompo yellow flag · TYPE Pretendard + Archivo narrow */
+:root{--ink:#141312;--mute:#6a6763;--line:#e3e0db;--panel:#f4f2ee;--red:#d42a1f;--yel:#f2c318}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Pretendard,'Noto Sans KR',system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+.lat{font-family:Archivo,sans-serif;font-stretch:72%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.flag{display:inline-block;background:var(--yel);color:var(--ink);font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;margin-left:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header style="border-bottom:1px solid var(--line)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-block:18px">
+    <a href="../index.html" aria-label="A CAR EVENING 처음으로"><img src="../assets/logo-ink.png" alt="A CAR EVENING" style="height:24px;display:block"></a>
+    <a href="../index.html" style="font-weight:700;font-size:15px;text-decoration:none">← 차로 돌아가기</a>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hang{background:var(--panel);display:flex;justify-content:center;padding:48px 24px 40px;position:relative}
+.hang::before{content:'';position:absolute;top:0;left:50%;width:2px;height:58px;background:#2a2724}
+.hang img{width:min(300px,70%);display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25));transform-origin:50% 4%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hero h1{margin:0 0 16px;font-size:clamp(32px,4.2vw,50px);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.hero p{margin:0 0 24px;font-size:17px;color:#4a4744;max-width:520px}
+.box{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.box li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.box .k{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:17px;color:var(--red);min-width:36px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="wrap hero">
+  <div class="hang"><img src="../assets/freshener-sl.png" alt="남산타워 앞 노을 길을 달리는 은색 벤츠 컨버터블 그림이 담긴 아카이브닝 걸이형 방향제"></div>
+  <div>
+    <h1>차 안에 걸어 두는<br>한 달치 이야기</h1>
+    <p>방향제 하나, 그달의 아카이브 카드 한 장, 구독자에게만 여는 글 한 편이 함께 도착한다. 받는 주기는 매월, 격월, 분기 중에 고르면 된다.</p>
+    <ul class="box">
+      <li><span class="k">01</span><span><b>걸이형 방향제</b> · 그달의 이야기에서 출발한 그림과 향</span></li>
+      <li><span class="k">02</span><span><b>아카이브 카드</b> · 브로슈어와 광고에서 골라 낸 한 장</span></li>
+      <li><span class="k">03</span><span><b>구독자 전용 글</b> · 인스타그램에 올리지 않는 긴 이야기</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.plans{background:var(--panel);padding-block:clamp(36px,6vw,72px)}
+.plans h2,.scents h2{margin:0 0 24px;font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.02em}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.plan{position:relative;display:block;cursor:pointer}
+.plan input{position:absolute;opacity:0;inset:0}
+.plan span{display:flex;flex-direction:column;gap:4px;min-height:112px;padding:20px;background:#fff;border:2px solid var(--line);border-radius:6px;transition:border-color .2s}
+.plan b{font-size:20px}
+.plan small{font-size:14px;color:var(--mute)}
+.plan input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.plan input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{min-height:52px;padding:0 30px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#msg{font-size:15px;color:var(--mute)}
+@media (max-width:640px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="plans">
+  <div class="wrap">
+    <h2>받는 주기 고르기 <span class="flag">예시</span></h2>
+    <form id="sub">
+      <div class="pgrid" role="radiogroup" aria-label="구독 주기">
+        <label class="plan"><input type="radio" name="plan" value="매월" checked><span><b>매월</b><small>한 달에 한 번 · [가격]</small></span></label>
+        <label class="plan"><input type="radio" name="plan" value="격월"><span><b>격월</b><small>두 달에 한 번 · [가격]</small></span></label>
+        <label class="plan"><input type="radio" name="plan" value="분기"><span><b>분기</b><small>석 달에 한 번 · [가격]</small></span></label>
+      </div>
+      <div class="cta"><button class="btn" type="submit">구독 신청하기</button><span id="msg" role="status"></span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.scents{padding-block:clamp(36px,6vw,72px)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc{border:1.5px solid var(--line);padding:18px;display:flex;gap:14px;align-items:center}
+.sc i{width:44px;height:44px;flex:none}
+.sc b{font-size:16px}
+@media (max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap scents">
+  <h2>향의 이름들 <span class="flag">예시</span></h2>
+  <div class="sgrid">
+    <div class="sc"><i style="background:#5a3a28"></i><b>W124 가죽 시트</b></div>
+    <div class="sc"><i style="background:#22253a"></i><b>새벽 주유소</b></div>
+    <div class="sc"><i style="background:#8fb3bb"></i><b>한강 카밋</b></div>
+    <div class="sc"><i style="background:#d42a1f"></i><b>1981 시티</b></div>
+  </div>
+</section>
+</main>
+
+<footer style="background:var(--ink);color:#f1eee9">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:32px;font-size:14px">
+    <span>For the people who love every classical things.</span>
+    <span><a href="https://instagram.com/acarevening" style="color:#f1eee9">@acarevening</a> · acarevening@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+{
+  const f = document.getElementById('sub'), msg = document.getElementById('msg');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p = new FormData(f).get('plan');
+    msg.textContent = p + ' 구독은 결제 연결 후 열려요. 지금은 미리보기예요.';
+  });
+}
+</script>
+</body>
+</html>

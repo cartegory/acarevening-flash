@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아카이브닝 가라지</title>
+<meta name="claude:search" content="빈티지 자동차 매거진 아카이브닝의 가라지 시안. 이달의 차 메르세데스-벤츠 W202 실사 측면 사진에 1997년 컬러표의 순정 컬러를 입혀 보고, 조합을 휴대폰·PC 월페이퍼로 저장하거나 관련 기사로 이어서 읽는다. 1990년대 자동차 브로슈어처럼 흰 바탕에 컬러 칩과 스펙 띠가 들어간 차량 컨피규레이터.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE everyday magazine showroom: precise, a little playful
+   IDEA a 1990s Mercedes brochure spread: one car side-on, colour chips with paint codes, a spec band
+   PICTURE a real W202 photographed side-on, cut out and repainted live from the brochure colour chart
+   COLOUR white ground, ink #141312, City red #d42a1f for focus and accent, Motocompo yellow #f2c318 as the small "확인 중" flag
+   TYPE Archivo condensed for codes and model names + Pretendard for Korean
+   LAYOUT laptop: title row, full-width stage, chip row, three control columns, articles; phone: title, sticky stage, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#141312,#f1eee9);--mute:light-dark(#6a6763,#a8a39c);--line:light-dark(#e3e0db,#2d2b28);--panel:light-dark(#f4f2ee,#1c1b19);--stage:light-dark(#eeece8,#1b1a18);--floor:light-dark(#dedad3,#262421);--red:#d42a1f;--yel:#f2c318}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.lat{font-family:Archivo,Pretendard,sans-serif;font-stretch:72%}
+.small{font-size:13px;color:var(--mute)}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.top img{height:22px;width:auto;display:block}
+.lg-w{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-i{display:none!important}:root:not([data-theme=light]) .lg-w{display:block!important}}
+:root[data-theme=dark] .lg-i{display:none!important}:root[data-theme=dark] .lg-w{display:block!important}
+.month{font-weight:700;font-size:14px}
+.month b{color:var(--red)}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-top:clamp(22px,3vw,40px)}
+.head h1{font-size:clamp(30px,4.2vw,48px);font-weight:800}
+.head p{margin:8px 0 0;color:var(--mute);max-width:56ch}
+.spec{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:.95;text-align:left;white-space:nowrap}
+.spec span{display:block;font-weight:500;font-size:15px;color:var(--mute);margin-top:6px}
+.stagewrap{background:var(--stage);margin-top:18px;border-block:1px solid var(--line)}
+.fig{position:relative;aspect-ratio:1240/470;max-height:430px;margin:0 auto;max-width:1240px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .tag{position:absolute;left:max(5vw,16px);top:12px;font-size:13px;font-weight:700}
+@media(max-width:700px){.stagewrap{position:sticky;top:0;z-index:5}.fig .tag{display:none}}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px 10px;padding-block:20px 8px}
+.chip small{display:block;font-size:12px;color:var(--mute);font-family:Archivo,sans-serif;font-stretch:80%}
+.chip.orig i{background-image:url(assets/w202.png)!important;background-size:240%;background-position:45% 30%}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.wopt img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block}
+.wopt[disabled]{cursor:default;opacity:.7;border-style:dashed}
+.wopt .ph{width:52px;height:52px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:11px;color:var(--mute);text-align:center;line-height:1.2}
+.soon{border:1.5px dashed var(--line);border-radius:8px;padding:16px 18px;align-self:start}
+.soon ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.chip{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;border:0;background:none;cursor:pointer;text-align:left}
+.chip i{display:block;height:46px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chip b{font-size:14px;line-height:1.2}
+.chip span{font-family:Archivo,sans-serif;font-stretch:80%;font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:2px}
+.flag{display:inline-block;background:var(--yel);color:#141312;font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;padding:0 6px;border-radius:3px;margin-left:4px}
+@media(max-width:600px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.soon{grid-column:auto!important}}
+.ctrls{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:24px 32px;padding-block:22px 28px}
+.ctrls h2{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:10px;letter-spacing:-.01em}
+.ctrls h2 b{color:var(--ink)}
+.wl{display:grid;gap:8px}
+.wopt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px 8px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;text-align:left;min-height:66px}
+.wopt svg{width:52px;height:52px}
+.wopt b{display:block;font-size:15px}
+.wopt span{font-size:13px;color:var(--mute)}
+.wopt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pill{min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
+.pill[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.grp{font-size:13px;color:var(--mute);margin:12px 0 6px}
+.grp:first-of-type{margin-top:0}
+.note{font-size:13px;color:var(--mute);margin:-12px 0 18px}
+.btn,.wopt,.pill,.chip{-webkit-tap-highlight-color:transparent}
+.btn:focus-visible,.pill:focus-visible,.wopt:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:960px){.ctrls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctrls>div:first-child{grid-column:1/-1}.wl{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media(max-width:600px){.ctrls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.ctrls>.hcol{grid-column:1/-1!important}}
+.acts{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-block:18px 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.acts .small{flex-basis:100%}
+.acts .btn{white-space:nowrap;flex:0 0 auto}
+.ms{display:none}
+html.embed .top,html.embed .foot{display:none}
+html.noreq .req{display:none}
+@media(max-width:600px){.acts{gap:6px}.acts .btn{flex:1 1 auto;min-width:0;padding:0 4px;font-size:13px;min-height:40px;letter-spacing:-.02em}.mh{display:none}.ms{display:inline}}
+@media(max-width:380px){.acts .btn{font-size:12px;letter-spacing:-.04em}}
+.reads{background:var(--panel);padding-block:clamp(30px,4vw,56px)}
+.reads h2,.arch h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:6px;overflow:hidden;background:var(--bg);text-decoration:none}
+.cover{min-height:190px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.cover .k{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;font-size:15px}
+.cover h3{font-size:21px;font-weight:800}
+.card.link{color:inherit;transition:transform .15s}.card.link:hover{transform:translateY(-2px)}.card.link:hover h3{text-decoration:underline}
+.card .go{margin:0 16px 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.card p{margin:0;padding:12px 16px 16px;font-size:14px;color:var(--mute)}
+.card .st{display:inline-block;margin:0 16px 14px;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 9px;align-self:flex-start}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}.cover{min-height:130px}}
+.arch{padding-block:clamp(30px,4vw,48px)}
+.arow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.req{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);max-width:760px}
+.req label{display:block;margin-bottom:10px;font-size:16px}
+.reqrow{display:flex;gap:10px;align-items:stretch}
+.req textarea{flex:1;min-width:0;resize:vertical;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;line-height:1.5}
+.req textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
+.req .btn{flex:0 0 auto;align-self:flex-start;min-height:52px;padding:0 22px}
+.req .btn[disabled]{opacity:.5;cursor:default}
+#reqMsg{min-height:1.4em;margin-top:8px}
+@media(max-width:600px){.reqrow{flex-direction:column}.req .btn{align-self:stretch}}
+.ai{display:flex;gap:12px;align-items:center;padding:10px 16px;border:1.5px solid var(--ink);border-radius:8px}
+.ai b{font-family:Archivo,sans-serif;font-stretch:72%;font-size:20px}
+.foot{background:#141312;color:#f1eee9;padding-block:34px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.foot img{height:28px;width:auto;display:block}
+.foot p{margin:8px 0 0;color:#a8a39c;font-size:14px}
+dialog{border:0;border-radius:10px;padding:0;max-width:min(94vw,980px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,10,10,.6)}
+.dl{padding:18px;display:grid;gap:12px}
+.dl img{max-width:100%;max-height:68vh;display:block;margin:0 auto;border:1px solid var(--line)}
+.dl header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1}
+
+/* ---------- 360° 둘러보기 ---------- */
+.spinsec{background:#fff;border-bottom:1px solid var(--line)}
+.spin{position:relative;aspect-ratio:1920/822;max-width:1600px;margin:0 auto;overflow:hidden;background:#fff;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.spin.drag{cursor:grabbing}
+.spin video,.spin img.poster{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.spin .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(20,19,18,.82);color:#fff;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.spin .hint.off{opacity:0}
+.spin .load{position:absolute;right:14px;top:12px;font-size:12px;color:#6a6763}
+.spin .deg{position:absolute;left:max(2vw,14px);top:12px;font:800 15px Archivo,sans-serif;font-stretch:72%;color:#141312}
+.spin .ride{position:absolute;right:max(2vw,14px);bottom:14px;min-height:40px;padding:0 16px;font-size:14px;background:#141312;color:#fff;border-color:#141312}
+@media(max-width:700px){@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>/* ?embed=1: 아임웹 등 다른 사이트에 넣을 때 위쪽 바와 아래 푸터를 숨긴다 */
+if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img class="lg-i" src="assets/logo-ink.png" alt="A CAR EVENING">
+  <img class="lg-w" src="assets/logo-white.png" alt="A CAR EVENING">
+  <span class="month">가라지 · <b id="month"></b> 이달의 차</span>
+</div></header>
+
+<main>
+<section class="spinsec" aria-label="360도 둘러보기">
+  <div class="spin" id="spin">
+    <img class="poster" src="assets/spin-poster.jpg" alt="">
+    <video id="spinV" src="assets/spin.mp4" muted playsinline preload="auto" aria-label="베릴 블루 W202를 한 바퀴 돌려 보는 영상"></video>
+    <span class="deg" id="spinDeg">0°</span>
+    <span class="load" id="spinLoad">영상을 불러오는 중…</span>
+    <span class="hint" id="spinHint">← 끌어서 한 바퀴 돌려 보세요 →</span>
+    <a class="btn ride" href="../index.html">차에 타기</a>
+  </div>
+</section>
+<section>
+  <div class="wrap head">
+    <div><h1 id="title">이달의 차</h1><p id="intro"></p></div>
+    <div class="spec" id="spec"></div>
+  </div>
+  <div class="stagewrap"><div class="fig" id="fig"><span class="tag lat" id="figtag"></span><canvas id="car" role="img" aria-label="꾸미기 결과 미리보기"></canvas></div></div>
+  <div class="wrap">
+    <div class="chips" id="paints" aria-label="순정 컬러"></div>
+    <div class="ctrls">
+      <div><h2>휠 <b id="wheelName"></b></h2><div class="wl" id="wheels"></div></div>
+      <div style="grid-column:span 2" class="hcol"><h2>차고 <b id="heightName"></b></h2><div class="seg" id="heights" aria-label="차고"></div></div>
+    </div>
+    <div class="acts">
+      <button class="btn ghost" type="button" id="wPhone"><span class="mh">휴대폰</span><span class="ms">폰</span>&nbsp;월페이퍼</button>
+      <button class="btn ghost" type="button" id="wPc">PC 월페이퍼</button>
+      <button class="btn ghost" type="button" id="shuffle">랜덤 색</button>
+      <button class="btn ghost" type="button" id="reset">원래 색<span class="mh">으로</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="reads"><div class="wrap">
+  <h2>이 조합과 함께 읽기</h2>
+  <div class="cards" id="reads"></div>
+</div></section>
+
+<section class="arch"><div class="wrap">
+  <h2>이달의 차 아카이브</h2>
+  <div class="arow" id="archive"></div>
+  <form class="req" id="req" autocomplete="off">
+    <label for="reqText"><b id="reqLead"></b></label>
+    <div class="reqrow">
+      <textarea id="reqText" rows="2" maxlength="300" required></textarea>
+      <button class="btn" type="submit" id="reqBtn"></button>
+    </div>
+    <p class="small" id="reqMsg" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div><img src="assets/logo-white.png" alt="A CAR EVENING"><p>For the people who love every classical things.</p></div>
+</div></footer>
+
+<dialog id="dlg"><div class="dl">
+  <header><b id="dlgTitle">월페이퍼</b><button class="btn ghost" type="button" id="dlgClose">닫기</button></header>
+  <img id="dlgImg" alt="저장할 월페이퍼 미리보기">
+  <p class="small">휴대폰에서는 이미지를 길게 눌러, PC에서는 오른쪽 클릭해 저장하세요.</p>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="spin.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const G=window.GARAGE,F=G.photo,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='acar-garage-'+G.car.id+'-photo';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const base={paint:G.paints[0].id,wheel:(G.wheels.find(w=>w.inPhoto)||G.wheels[0]).id,height:G.heights[0].id};
+let st={...base,...(load()||{})};
+if(!G.paints.some(p=>p.id===st.paint))st.paint=base.paint;
+const P=()=>G.paints.find(p=>p.id===st.paint)||G.paints[0];
+const W=()=>G.wheels.find(w=>w.id===st.wheel)||G.wheels[0];
+const Hh=()=>G.heights.find(h=>h.id===st.height)||G.heights[0];
+const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+
+/* ---------- photo repaint ---------- */
+const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+let src=null,msk=null,out=null,outVer=0,glum=null;const wimg={};
+const loadWheel=w=>w.img?(wimg[w.id]||(wimg[w.id]=img(w.img))):null;
+async function prep(){
+  const [a,b]=await Promise.all([img(F.src),img(F.mask)]);
+  const c=document.createElement('canvas');c.width=F.w;c.height=F.h;const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(a,0,0);src=x.getImageData(0,0,F.w,F.h);
+  x.clearRect(0,0,F.w,F.h);x.drawImage(b,0,0);msk=x.getImageData(0,0,F.w,F.h).data;
+  out=document.createElement('canvas');out.width=F.w;out.height=F.h;
+  // 광택용 밝기: 원본 밝기를 살짝 흐려 반사 속 잔무늬(점·얼룩)를 지운다 (가로·세로 상자 흐림 2번)
+  const N=F.w*F.h,S=src.data;let A=new Float32Array(N),B=new Float32Array(N);
+  for(let j=0;j<N;j++)A[j]=.3*S[j*4]+.59*S[j*4+1]+.11*S[j*4+2];
+  const r=2,box=(I,O,dx,dy,len,stride,count)=>{for(let c=0;c<count;c++){const o0=c*(dx?F.w:1);let acc=0,n=0;
+    for(let k=-r;k<=r;k++)if(k>=0&&k<len){acc+=I[o0+k*stride];n++}
+    for(let k=0;k<len;k++){O[o0+k*stride]=acc/n;const a=k-r,b=k+r+1;if(a>=0){acc-=I[o0+a*stride];n--}if(b<len){acc+=I[o0+b*stride];n++}}}};
+  for(let pass=0;pass<2;pass++){box(A,B,1,0,F.w,1,F.h);box(B,A,0,1,F.h,F.w,F.w)}
+  glum=A;
+}
+/* 밝은 색(실버·화이트)일수록 반사광을 약하게, 기본 밝기를 조금 낮춰 하얗게 날아가지 않게 한다 (lt = 고른 색의 밝기 0~1) */
+function shade(t,L,ref,lt){
+  const f=L/ref,lw=Math.max(0,lt-.45)/.55;
+  const tb=t*(1-.10*lw);
+  if(f<=1)return tb*Math.pow(f,.85+.25*lw);
+  const k1=.45*(1-lw)+.12*lw,k2=.45*(1-lw)+.22*lw;
+  const g=Math.max(0,Math.min(1,(f-1.15)/.7));
+  const v=tb*(1+(f-1)*k1)+(255-tb)*g*g*k2;
+  return v>235?235+(v-235)*.35:v;
+}
+function repaint(){
+  if(!src)return;
+  const p=P(),o=out.getContext('2d'),d=new ImageData(new Uint8ClampedArray(src.data),F.w,F.h),D=d.data;
+  if(!p.original){
+    const t=rgb(p.hex),tc=t,refC=(F.lumaBody+F.lumaClad)/2,lt=(.3*t[0]+.59*t[1]+.11*t[2])/255;
+    /* 어두운 색 광택: 색이 어두울수록(dk) 원본의 밝은 반사 자리에 흰 광택을 얹고, 그늘은 조금 더 깊게 */
+    const dk=Math.max(0,Math.min(1,(.42-lt)/.3)),G0=F.gloss||{};
+    const gk=(G0.light??.55)+(1-(G0.light??.55))*dk;      // 밝은 색도 광택을 넣되 어두운 색보다는 약하게
+    const gs=(G0.strength??.6)*gk,gd=1-(G0.depth??.22)*gk,R0=F.lumaBody,GT=232+18*(1-dk);   // GT: 광택 최고 밝기 (밝은 색은 더 하얗게)
+    for(let i=0;i<D.length;i+=4){
+      const wb=msk[i]/255,wc=msk[i+1]/255;if(!wb&&!wc)continue;
+      const L=msk[i+2]||F.lumaBody;
+      const Ls=glum[i>>2];                            // 원본 사진의 (살짝 흐린) 밝기: 하늘이 비친 자리만 골라 광택으로
+      const s=gs?Math.pow(Math.max(0,Math.min(1,(Ls-(G0.from??182))/(G0.span??50))),1.6)*gs:0;
+      const sh=gs&&L<R0?Math.pow(L/R0,.35)*(1-gd)+gd:1;
+      for(let k=0;k<3;k++){
+        let v=D[i+k];
+        if(wb){let pv=shade(t[k],L,F.lumaBody,lt)*sh;pv+=Math.max(0,GT-pv)*s;v=v*(1-wb)+pv*wb}
+        if(wc)v=v*(1-wc)+shade(tc[k],L,refC,lt)*wc;
+        D[i+k]=v;
+      }
+    }
+  }
+  o.putImageData(d,0,0);outVer++;
+  const w=W(),pw=loadWheel(w);
+  if(pw)pw.then(im=>{if(W()!==w)return;for(const [hx,hy,r0] of F.hubs){const r=r0*w.inch/15;o.drawImage(im,hx-r,hy-r,r*2,r*2)}outVer++;draw()}).catch(()=>{});
+  draw();
+}
+const cv=$('#car');
+function draw(){
+  if(!out)return;
+  const dpr=Math.min(2,devicePixelRatio||1),Wd=cv.clientWidth,Hd=cv.clientHeight;if(!Wd)return;
+  cv.width=Wd*dpr;cv.height=Hd*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+  const cw=Math.min(Wd*.9,(Hd*.86)*F.w/F.h),ch=cw*F.h/F.w,ox=(Wd-cw)/2,oy=Hd-ch-Hd*.07;
+  x.fillStyle='rgba(20,15,10,.28)';x.filter='blur(8px)';x.beginPath();x.ellipse(Wd/2,oy+ch*.97,cw*.47,Math.max(5,ch*.03),0,0,7);x.fill();x.filter='none';
+  x.drawImage(view(),ox,oy,cw,ch);
+}
+/* 차고: 차체만 drop(mm)만큼 내리고 타이어·휠은 제자리. 내려온 펜더(도장·밝은 부분)는 타이어 앞에, 휠하우스 안쪽(어두운 곳)은 뒤에 */
+let lowC=null,lowKey='';
+function view(){
+  const dy=Math.round((Hh().look??Hh().drop??0)*F.pxPerMm);
+  if(!dy)return out;
+  const key=st.paint+'|'+st.wheel+'|'+dy+'|'+outVer;
+  if(lowC&&lowKey===key)return lowC;
+  const O=out.getContext('2d').getImageData(0,0,F.w,F.h).data,R=new Uint8ClampedArray(O.length);
+  const discK=(x,y)=>{for(let k=0;k<F.hubs.length;k++){const dx=x-F.hubs[k][0],dd=y-F.hubs[k][1];if(dx*dx+dd*dd<F.tyre[k]*F.tyre[k])return k}return -1};
+  const disc=(x,y)=>discK(x,y)>=0;
+  for(let y=0;y<F.h;y++)for(let x=0;x<F.w;x++){
+    const i=(y*F.w+x)*4,sy=y-dy,inD=disc(x,y);
+    let ba=0,bi=-1,fill=false;
+    if(sy>=0){
+      const k=discK(x,sy);
+      if(k<0){bi=(sy*F.w+x)*4;ba=O[bi+3]}
+      else{ // 내려온 자리 위쪽이 원래 타이어였으면: 바로 옆 휠하우스 안쪽(어두운 색)을 끌어와 틈을 메운다
+        const hx=F.hubs[k][0],hy=F.hubs[k][1],rr=F.tyre[k],dyy=sy-hy;
+        const xb=Math.round(hx+Math.sign(x-hx||1)*(Math.sqrt(Math.max(0,rr*rr-dyy*dyy))+1.5));
+        if(xb>=0&&xb<F.w){const j=(sy*F.w+xb)*4;if(O[j+3]>200&&O[j]+O[j+1]+O[j+2]<150){bi=j;ba=O[j+3];fill=true}}
+      }
+    }
+    if(!inD){if(bi>=0){R[i]=O[bi];R[i+1]=O[bi+1];R[i+2]=O[bi+2];R[i+3]=ba}continue}
+    const wa=O[i+3];
+    let front=false;
+    if(ba&&!fill){const pw=(msk[bi]+msk[bi+1])/255,lum=(O[bi]+O[bi+1]+O[bi+2])/3;front=pw>.15||lum>70}
+    // 위에 올 것(top)과 아래 깔 것(bot)을 정해 알파 합성
+    let t,ta,b2,bta;
+    if(front){t=bi;ta=ba;b2=i;bta=wa}else{t=i;ta=wa;b2=bi;bta=bi>=0?ba:0}
+    const a1=ta/255,a2=bta/255*(1-a1),A=a1+a2;
+    if(A<=0)continue;
+    for(let c=0;c<3;c++)R[i+c]=((t>=0?O[t+c]:0)*a1+(b2>=0?O[b2+c]:0)*a2)/A;
+    R[i+3]=A*255;
+  }
+  if(!lowC){lowC=document.createElement('canvas');lowC.width=F.w;lowC.height=F.h}
+  lowC.getContext('2d').putImageData(new ImageData(R,F.w,F.h),0,0);lowKey=key;
+  return lowC;
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(cv);
+
+/* ---------- render ---------- */
+const codeLine=p=>`${esc(p.code)} · ${esc(p.en)}`;
+const specText=()=>{const p=P(),w=W();return `${G.car.make} ${G.car.chassis} · ${p.name+' '+p.code+(p.glasurit?' ('+p.glasurit+')':'')} · ${w.name} ${w.inch}인치`+(Hh().drop?` · 차고 ${Hh().name}`:'')};
+let wheelThumb='';
+function render(){
+  const p=P(),w=W();
+  $('#figtag').textContent=`${p.code} · ${p.en}`;
+  $('#paints').innerHTML=G.paints.map(c=>`<button class="chip${c.original?' orig':''}" type="button" data-paint="${esc(c.id)}" aria-pressed="${c.id===st.paint}"><i style="background:${esc(c.hex)}"></i><b>${esc(c.name)}</b><span>${codeLine(c)}</span>${c.glasurit?`<small>Glasurit ${esc(c.glasurit)}</small>`:''}</button>`).join('');
+  $('#wheels').innerHTML=G.wheels.map(x=>x.inPhoto
+    ?`<button class="wopt" type="button" data-wheel="${esc(x.id)}" aria-pressed="${x.id===st.wheel}">${x.img?`<img src="${esc(x.img)}" alt="">`:wheelThumb?`<img src="${wheelThumb}" alt="">`:'<span class="ph"></span>'}<div><b>${esc(x.name)} <span class="lat" style="font-size:14px">${x.inch}″</span></b><span>${esc(x.era)}</span></div></button>`
+    :`<button class="wopt" type="button" disabled><span class="ph">사진 대기</span><div><b>${esc(x.name)} <span class="lat" style="font-size:14px">${x.inch}″</span></b><span>${esc(x.era)}</span></div></button>`).join('');
+  $('#wheelName').textContent=w.name;
+  const hh=Hh();$('#heightName').textContent=hh.name;
+  $('#heights').innerHTML=G.heights.map(h=>`<button class="pill" type="button" data-height="${esc(h.id)}" aria-pressed="${h.id===hh.id}">${esc(h.name)}</button>`).join('');
+  $('#spec').innerHTML=`${esc(G.car.chassis)}<span>${esc(G.car.make)} ${esc(G.car.model)} · ${esc(G.car.years)}</span>`;
+  renderReads();save();
+}
+const COV={INSIGHT:'#8a1d17',ARCHIVE:'#1f3b5c','올드카 사전':'#141312'};
+function renderReads(){
+  const keys=['always','wheel:'+st.wheel];
+  let list=G.articles.filter(a=>keys.includes(a.when));
+  for(const a of G.articles){if(list.length>=3)break;if(!list.includes(a))list.push(a)}
+  $('#reads').innerHTML=list.slice(0,3).map(a=>{
+    const inner=`<div class="cover" style="background:${COV[a.series]||'#141312'}"><span class="k">${esc(a.series)}</span><h3>${esc(a.title)}</h3></div><p>${esc(a.teaser)}</p>`;
+    const ok=/^https:\/\//.test(a.url||'');
+    return ok?`<a class="card link" href="${esc(a.url)}" target="_blank" rel="noopener">${inner}<span class="go">읽으러 가기 →</span></a>`:`<div class="card">${inner}</div>`;
+  }).join('');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-paint],[data-wheel],[data-height]');if(!b||b.disabled)return;
+  if(b.dataset.height){st.height=b.dataset.height;render();draw();return}
+  if(b.dataset.paint){st.paint=b.dataset.paint;render();repaint()}
+  if(b.dataset.wheel){st.wheel=b.dataset.wheel;render();repaint()}
+});
+$('#reset').onclick=()=>{st={...base};render();repaint()};
+$('#shuffle').onclick=()=>{const list=G.paints.filter(p=>!p.original&&p.id!==st.paint);st.paint=list[Math.floor(Math.random()*list.length)].id;render();repaint()};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+if($('#copy'))$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(specText());toast('조합을 복사했어요. 큐레이션 의뢰서에 붙여 넣어 주세요.')}catch(err){toast(specText())}};
+
+/* ---------- wallpaper ---------- */
+async function wallpaper(kind){
+  const [Wd,Ht]=kind==='phone'?[1080,1920]:[2560,1440];
+  const c=document.createElement('canvas');c.width=Wd;c.height=Ht;const x=c.getContext('2d');
+  try{await document.fonts.ready}catch(e){}
+  const p=P(),w=W(),band=Math.round(Ht*.2),m=kind==='phone'?72:96;
+  const fl=x.createLinearGradient(0,0,0,Ht-band);fl.addColorStop(0,'#ffffff');fl.addColorStop(.6,'#f1efeb');fl.addColorStop(1,'#e2ded7');x.fillStyle=fl;x.fillRect(0,0,Wd,Ht-band);
+  const cw=kind==='phone'?Wd*.94:Wd*.66,ch=cw*F.h/F.w,cx=(Wd-cw)/2,cy=(Ht-band)*(kind==='phone'?.62:.6)-ch/2;
+  x.fillStyle='rgba(20,15,10,.3)';x.filter='blur(14px)';x.beginPath();x.ellipse(Wd/2,cy+ch*.97,cw*.47,ch*.035,0,0,7);x.fill();x.filter='none';
+  x.drawImage(view(),cx,cy,cw,ch);
+  const logo=await img('assets/logo-ink.png'),lw=kind==='phone'?Wd*.42:Wd*.16,lh=lw*logo.height/logo.width;
+  x.drawImage(logo,m,m*.8,lw,lh);
+  x.fillStyle='#141312';x.textAlign='right';x.font=`700 ${kind==='phone'?34:36}px Pretendard,sans-serif`;
+  x.fillText(`이달의 차 ${G.archive[0].month}`,Wd-m,m*.8+lh*.62);
+  x.fillStyle=p.original?'#8fb3bb':p.hex;x.fillRect(0,Ht-band-14,Wd,14);
+  x.fillStyle='#141312';x.fillRect(0,Ht-band,Wd,band);
+  x.textAlign='left';x.fillStyle='#f1eee9';x.font=`900 ${kind==='phone'?118:120}px Archivo,sans-serif`;x.fillText(G.car.chassis,m,Ht-band+band*.46);
+  x.font=`600 ${kind==='phone'?36:38}px Pretendard,sans-serif`;x.fillStyle='#d9d5cf';
+  x.fillText(`${G.car.make} ${G.car.model} · ${G.car.years}`,m,Ht-band+band*.62);
+  x.fillText(`${p.name+' '+p.code+' · '+p.en} · ${w.name} ${w.inch}″`+(Hh().drop?` · ${Hh().name}`:''),m,Ht-band+band*.8);
+  return c.toDataURL('image/png');
+}
+async function openWall(kind){
+  if(!out){toast('사진을 불러오는 중이에요.');return}
+  toast('월페이퍼를 만들고 있어요…');
+  try{const url=await wallpaper(kind);$('#dlgImg').src=url;$('#dlgTitle').textContent=kind==='phone'?'휴대폰 월페이퍼 1080 × 1920':'PC 월페이퍼 2560 × 1440';$('#dlg').showModal()}
+  catch(err){toast('월페이퍼를 만들지 못했어요. 다시 눌러 주세요.')}
+}
+$('#wPhone').onclick=()=>openWall('phone');
+$('#wPc').onclick=()=>openWall('pc');
+$('#dlgClose').onclick=()=>$('#dlg').close();
+
+/* ---------- start ---------- */
+$('#month').textContent=G.month;
+$('#title').textContent=`이달의 차, ${G.car.make} ${G.car.chassis}`;
+$('#intro').textContent=G.car.intro;
+$('#archive').innerHTML=G.archive.map(a=>`<div class="ai"><span class="small">${esc(a.month)}</span><b>${esc(a.name)}</b>${a.current?'<span class="flag" style="background:var(--red);color:#fff">이번 달</span>':''}</div>`).join('')+`<span class="small">${esc(G.nextNote)}</span>`;
+render();
+/* ---------- 다른 사이트에 넣었을 때: 높이를 부모 페이지에 알려 iframe 높이를 자동으로 ---------- */
+if(window.parent!==window){
+  let last=0;const tell=()=>{const hh=Math.ceil(document.documentElement.scrollHeight);if(hh!==last){last=hh;parent.postMessage({type:'acar-garage-height',h:hh},'*')}};
+  new ResizeObserver(tell).observe(document.body);addEventListener('load',tell);setTimeout(tell,1500);
+}
+/* ---------- 다음 차 요청 ---------- */
+(function(){
+  if(!(window.claude&&claude.use)){document.documentElement.classList.add('noreq');return}   // claude.ai 밖(깃허브 페이지·아임웹)에서는 상자를 숨기고 아임웹 입력폼을 쓴다
+  const R=G.request||{};
+  $('#reqLead').textContent=R.lead||'';$('#reqText').placeholder=R.placeholder||'';$('#reqBtn').textContent=R.button||'보내기';
+  const msg=t=>{$('#reqMsg').textContent=t};
+  let dbP=null;const getDb=()=>dbP||(dbP=(window.claude&&claude.use?Promise.all([claude.use('db'),claude.use('user')]):Promise.resolve([null,null])));
+  $('#req').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const text=$('#reqText').value.trim();if(!text)return;
+    const btn=$('#reqBtn');btn.disabled=true;msg('보내는 중이에요…');
+    try{
+      const [db,user]=await Promise.race([getDb(),new Promise(r=>setTimeout(()=>r([null,null]),10000))]);
+      if(!db||!user)throw new Error('unavailable');
+      const id=await user.id();
+      const ref=db.doc('requests/'+id);
+      const snap=await ref.get();
+      const prev=snap.exists&&Array.isArray(snap.data().items)?snap.data().items.slice(-19):[];
+      await ref.set({items:[...prev,{text:text.slice(0,300),car:G.car.chassis,month:G.month,at:new Date().toISOString()}],updatedAt:new Date().toISOString()});
+      $('#reqText').value='';msg(R.thanks||'보냈어요.');
+    }catch(err){msg(R.unavailable||'지금은 보낼 수 없어요.')}
+    finally{btn.disabled=false}
+  });
+})();
+prep().then(()=>{
+  const t=document.createElement('canvas'),[hx,hy,r]=F.thumb||[F.hubs[0][0],F.hubs[0][1],F.rim+.5];t.width=t.height=120;
+  const tx=t.getContext('2d');tx.beginPath();tx.arc(60,60,60,0,7);tx.clip();
+  const tmp=document.createElement('canvas');tmp.width=F.w;tmp.height=F.h;tmp.getContext('2d').putImageData(src,0,0);
+  tx.drawImage(tmp,hx-r,hy-r,r*2,r*2,0,0,120,120);wheelThumb=t.toDataURL('image/png');
+  repaint();render();
+}).catch(()=>toast('사진을 불러오지 못했어요.'));
+}
+</script>
+</body>
+</html>
