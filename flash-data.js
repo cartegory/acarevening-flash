@@ -34,7 +34,7 @@ window.ACAR_FLASH = {
       { n: 1, title: 'Provider', artist: '', src: 'assets/music/1.mp3' },
       { n: 2, title: 'hEARTSPACE', artist: '', src: 'assets/music/2.mp3' },
       { n: 3, title: 'Ciel', artist: '', src: 'assets/music/3.mp3' },
-      { n: 4, title: 'Radio Los Santos', artist: '', src: 'assets/music/4.mp3', radio: true, kbps: 64 },
+      { n: 4, title: 'Radio Los Santos', artist: '', src: 'assets/music/4.mp3', radio: true, kbps: 48 },
       { n: 5, title: 'METH ATTACK', artist: '', src: 'assets/music/5.mp3' },
       { n: 6, title: 'Lil Foreign', artist: '', src: 'assets/music/6.mp3' }
     ],

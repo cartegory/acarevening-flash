@@ -106,24 +106,24 @@ html.embed .below{display:none}
 <div id="stage" aria-label="W202 실내">
   <video id="outV" src="garage/assets/spin.mp4" poster="garage/assets/spin-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><!-- 바깥 360° (첫 장면 = 타는 영상 첫 장면과 같은 운전석 쪽 옆모습) -->
   <video id="film" src="assets/enter.mp4" playsinline preload="auto"></video>
-  <video id="lookL" src="assets/look-left.mp4" muted playsinline preload="auto"></video>
-  <video id="lookR" src="assets/look-right.mp4" muted playsinline preload="auto"></video>
-  <video id="rearL" src="assets/rear-left.mp4" muted playsinline preload="auto"></video><!-- 왼쪽 뒤: 문 → 뒷문 (2026-12-11 ①번 영상) -->
-  <video id="rearR" src="assets/rear-right.mp4" muted playsinline preload="auto"></video><!-- 오른쪽 뒤: 조수석 문 → 뒷문 (2026-12-11) -->
-  <video id="exit" src="assets/exit.mp4" playsinline preload="auto"></video>
+  <video id="lookL" src="assets/look-left.mp4" muted playsinline preload="none" data-lazy></video>
+  <video id="lookR" src="assets/look-right.mp4" muted playsinline preload="none" data-lazy></video>
+  <video id="rearL" src="assets/rear-left.mp4" muted playsinline preload="none" data-lazy></video><!-- 왼쪽 뒤: 문 → 뒷문 (2026-12-11 ①번 영상) -->
+  <video id="rearR" src="assets/rear-right.mp4" muted playsinline preload="none" data-lazy></video><!-- 오른쪽 뒤: 조수석 문 → 뒷문 (2026-12-11) -->
+  <video id="exit" src="assets/exit.mp4" playsinline preload="none" data-lazy></video>
   <img id="hold" class="still" draggable="false" src="assets/last.jpg" alt="W202 운전석에서 본 실내 정면">
-  <video id="approach" src="assets/approach.mp4" muted playsinline preload="auto"></video><!-- 정면에서 오디오로 다가가는 영상 (2026-12-11) -->
-  <video id="approachBack" src="assets/approach-back.mp4" muted playsinline preload="auto"></video><!-- 같은 영상을 거꾸로: 오디오에서 정면으로 물러난다 -->
+  <video id="approach" src="assets/approach.mp4" muted playsinline preload="none" data-lazy></video><!-- 정면에서 오디오로 다가가는 영상 (2026-12-11) -->
+  <video id="approachBack" src="assets/approach-back.mp4" muted playsinline preload="none" data-lazy></video><!-- 같은 영상을 거꾸로: 오디오에서 정면으로 물러난다 -->
   <button id="go" type="button" aria-label="차에 타기"></button>
   <div id="frame">
     <button id="handle" class="spot" type="button" aria-label="문을 열고 내리기"><span class="tip">문 열고 내리기</span></button>
-    <button id="fresh" class="fresh idle" type="button" aria-label="방향제 흔들기"><span class="cord"></span><img src="assets/freshener-sl.png" alt=""><span class="tip">한 번 더 누르면 방향제 구독</span></button>
+    <button id="fresh" class="fresh idle" type="button" aria-label="방향제 흔들기"><span class="cord"></span><img src="assets/freshener-sl.png" alt="" loading="lazy"><span class="tip">한 번 더 누르면 방향제 구독</span></button>
     <button id="audioSpot" class="spot" type="button" aria-label="오디오 가까이 보기"><span class="tip">오디오</span></button>
   </div>
   <div id="deck" aria-label="알파인 카세트 데크">
-    <div class="box"><img src="assets/deck/rest.jpg" alt="알파인 7524 카세트 데크" draggable="false"></div>
+    <div class="box"><img loading="lazy" src="assets/deck/rest.jpg" alt="알파인 7524 카세트 데크" draggable="false"></div>
     <div class="shade"></div>
-    <button class="tape" type="button" aria-label="카세트를 다시 넣기"><img src="assets/deck/cassette.png" alt="ACAR evening SOUNDS VOL.01 카세트 테이프 (AE 60)" draggable="false"></button>
+    <button class="tape" type="button" aria-label="카세트를 다시 넣기"><img loading="lazy" src="assets/deck/cassette.png" alt="ACAR evening SOUNDS VOL.01 카세트 테이프 (AE 60)" draggable="false"></button>
     <button class="back" type="button">돌아가기</button>
     <div class="now" aria-live="polite"></div>
   </div>
@@ -712,8 +712,15 @@ html.embed .below{display:none}
   stage.tabIndex = 0; stage.setAttribute('aria-label', 'W202 바깥. 좌우로 끌어 둘러보고, 차를 누르거나 Enter 키로 타기');
 
   /* 차를 누르면: 운전석 쪽(0프레임)으로 가까운 방향으로 돌아온다 → 타는 영상 첫 장면과 겹쳐 바꾼다 → 탄다 */
+  /* 실내 영상들은 처음에 받지 않고, 차를 누르는 순간부터 받는다 (첫 화면을 가볍게) */
+  let lazyDone = false;
+  function loadInside(){
+    if (lazyDone) return; lazyDone = true;
+    document.querySelectorAll('video[data-lazy]').forEach(v => { v.preload = 'auto'; try { v.load(); } catch (e) {} });
+  }
   function getIn(){
     if (!outside || busyOut) return;
+    loadInside();
     busyOut = true; stopAuto(); hint.classList.add('off');
     const from = owrap(opos), to = from > N / 2 ? N : 0, dist = Math.abs(to - from);
     const ms = Math.min(1800, 250 + dist * 6);
