@@ -98,8 +98,18 @@ button{font:inherit;color:inherit}
 @media (max-width:700px){#stage{aspect-ratio:auto;height:60svh}}
 /* 다른 사이트(아임웹 등)에 끼워 넣었을 때: 끼운 상자를 화면이 꽉 채우고, 아래 크레딧 줄과 스크롤바는 숨긴다 */
 html.embed,html.embed body{height:100%;overflow:hidden}
-html.embed #stage{aspect-ratio:auto;height:100vh;max-height:none}
+/* 끼운 상자 모양이 달라도 차가 잘리지 않게: 화면 비율 그대로 상자 안에 맞추고 남는 곳은 배경색으로 (바깥은 흰색, 차 안은 검정) */
+html.embed body{display:flex;align-items:center;justify-content:center;background:#fff;transition:background .4s}
+html.embed.inside body{background:#0c0b0a}
+html.embed #stage{width:min(100vw, calc(100vh * 2206 / 946));height:auto;aspect-ratio:2206/946;max-height:100vh}
 html.embed .below{display:none}
+/* 작게 끼웠을 때(휴대폰 등 높이 420px 이하): 위 로고·소리 버튼과 안내 문구를 작게 */
+@media (max-height:420px){
+  .top{padding:8px 10px}.top img{height:14px;padding:6px 10px}
+  .pill{min-height:30px;padding:0 12px;font-size:12px}
+  .hint{bottom:8px;font-size:12px;padding:6px 12px}
+  #deck .back{left:10px;bottom:8px;min-height:30px;padding:0 12px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -744,6 +754,7 @@ html.embed .below{display:none}
     film.classList.add('on');
     setTimeout(() => {
       outside = false; stage.classList.remove('out'); outV.classList.add('gone');
+      document.documentElement.classList.add('inside');
       film.style.transition = 'opacity .4s, transform 1s cubic-bezier(.45,0,.25,1)'; film.style.transform = 'none';
       setTimeout(() => {
         plainBox(film);
@@ -774,6 +785,7 @@ html.embed .below{display:none}
         handle.classList.remove('show'); fresh.classList.remove('show'); audioSpot.classList.remove('show');
         stage.setAttribute('aria-label', 'W202 바깥. 좌우로 끌어 둘러보고, 차를 누르거나 Enter 키로 타기');
         hint.textContent = D.outside.hint; hint.classList.remove('off');
+        document.documentElement.classList.remove('inside');
         outside = true; busyOut = false; idleT = Date.now() - 3000;
       }, 450);
     }, 950);
