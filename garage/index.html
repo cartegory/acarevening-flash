@@ -139,7 +139,10 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
 @media(max-width:700px){@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>/* ?embed=1: 아임웹 등 다른 사이트에 넣을 때 위쪽 바와 아래 푸터를 숨긴다 */
-if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
+if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');
+/* ?hero=0: 메인 사이트 아래에 붙일 때 위쪽 360° 둘러보기(메인과 겹침)를 뺀다 (2026-12-16) */
+if(/[?&]hero=0/.test(location.search))document.documentElement.classList.add('nohero');</script>
+<style>html.nohero .spinsec{display:none}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -159,6 +162,7 @@ if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('e
     <a class="btn ride" href="../index.html">차에 타기</a>
   </div>
 </section>
+<script>if(document.documentElement.classList.contains('nohero')){const v=document.getElementById('spinV');v.preload='none';v.removeAttribute('src');}</script>
 <section>
   <div class="wrap head">
     <div><h1 id="title">이달의 차</h1><p id="intro"></p></div>
