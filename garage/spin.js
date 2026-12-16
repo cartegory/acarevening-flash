@@ -36,9 +36,9 @@
   spin.addEventListener('pointermove', e => {
     if (!drag) return;
     const per = N / 2 / spin.clientWidth; // 화면 폭만큼 끌면 반 바퀴
-    pos = drag.p - (e.clientX - drag.x) * per;
+    pos = drag.p + (e.clientX - drag.x) * per;   // 손을 미는 방향으로 차가 돈다 (실내와 같게, 운영자 요청 2026-12-16)
     const now = performance.now(), dt = Math.max(1, now - drag.t);
-    vel = -(e.clientX - drag.lx) * per * (16 / dt); drag.t = now; drag.lx = e.clientX;
+    vel = (e.clientX - drag.lx) * per * (16 / dt); drag.t = now; drag.lx = e.clientX;
     seekTo(pos);
   });
   const end = () => { if (!drag) return; drag = null; spin.classList.remove('drag'); idleT = Date.now(); vel = Math.max(-12, Math.min(12, vel)); };
@@ -57,4 +57,12 @@
   }, { once: true });
   v.addEventListener('error', () => { const l = $('#spinLoad'); if (l) l.textContent = '영상을 불러오지 못했어요'; });
   requestAnimationFrame(tick);
+  /* 트렁크(trunk.js)가 쓰는 손잡이: 지금 각도, 멈추기, 특정 각도에서 다시 시작 */
+  window.__spin = {
+    frame: () => frameOf(v.currentTime),
+    ready: () => ready,
+    hold: f => { stopAuto(); vel = 0; drag = null; pos = f; idleT = Infinity; v.currentTime = (f + 0.5) / FPS; },
+    resume: f => { pos = f; vel = 0; idleT = Date.now(); v.currentTime = (f + 0.5) / FPS; },
+    video: v
+  };
 })();

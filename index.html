@@ -18,8 +18,13 @@ button{font:inherit;color:inherit}
 #stage{position:relative;width:100%;aspect-ratio:2206/946;max-height:100svh;overflow:hidden;background:#f1f0ee}
 #stage video,#stage img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #hold,#lookL,#lookR,#rearL,#rearR,#exit,#approach,#approachBack{visibility:hidden}
-#hold.on,#lookL.on,#lookR.on,#rearL.on,#rearR.on,#exit.on,#approach.on,#approachBack.on{visibility:visible}
+#hold.on,#lookL.on,#lookR.on,#rearL.on,#rearR.on,#exit.on,#approach.on,#approachBack.on{visibility:visible;z-index:1}
+/* 깜빡임 정리(2026-12-16): 숨겨 둔 영상은 브라우저가 새 장면을 그려 두지 않는다. 바꿔 보이기 직전에 지금 화면 '아래'에
+   먼저 보이게 깔아(pre) 새 장면이 실제로 그려진 것을 확인한 뒤 위로 올린다. 그래서 예전 장면이 번쩍이지 않는다 */
+#lookL.pre,#lookR.pre,#rearL.pre,#rearR.pre,#exit.pre,#approach.pre,#approachBack.pre{visibility:visible;z-index:0}
 #frame{position:absolute;z-index:2;pointer-events:none}
+#keySpot{left:38.2%;top:41%;width:3.2%;height:9%}
+#blinkSpot{left:10.9%;top:48.6%;width:5%;height:7%}
 .spot{position:absolute;pointer-events:auto;border:0;padding:0;background:transparent;cursor:pointer;border-radius:6px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .spot.show{opacity:1;visibility:visible}
 .spot::before{content:'';position:absolute;inset:0;border-radius:6px;border:1.5px solid rgba(255,255,255,0);transition:border-color .2s,background .2s}
@@ -76,6 +81,7 @@ button{font:inherit;color:inherit}
 #deck .back{position:absolute;left:24px;bottom:22px;z-index:2;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.9);font-weight:700;font-size:14px;cursor:pointer}
 /* 바깥(360° 둘러보기): 타고 내릴 때 같은 자리에서 겹쳐 바뀐다 */
 #film{opacity:0;transition:opacity .4s}#film.on{opacity:1}
+#film.warm:not(.on){opacity:.002;transition:none}   /* 타기 전에 첫 장면을 미리 그려 둔다 (지난번 마지막 장면 번쩍임 방지) */
 #exit{transition:opacity .4s}
 #outV.gone{visibility:hidden}
 #stage.out{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -90,17 +96,17 @@ button{font:inherit;color:inherit}
 #go[hidden]{display:none}
 .top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;pointer-events:none}
 .top img{height:22px;display:block;box-sizing:content-box;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.85)}
-.pill{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:rgba(255,255,255,.85);font-weight:700;font-size:14px;cursor:pointer}
-.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.pill{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.85);color:#141312;font-weight:700;font-size:14px;cursor:pointer}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.85);color:#141312;white-space:nowrap;pointer-events:none;transition:opacity .3s}
 .hint.off{opacity:0}
 .below{max-width:1240px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
 .below a{color:var(--ink)}
 @media (max-width:700px){#stage{aspect-ratio:auto;height:60svh}}
 /* 다른 사이트(아임웹 등)에 끼워 넣었을 때: 끼운 상자를 화면이 꽉 채우고, 아래 크레딧 줄과 스크롤바는 숨긴다 */
 html.embed,html.embed body{height:100%;overflow:hidden}
-/* 끼운 상자 모양이 달라도 차가 잘리지 않게: 화면 비율 그대로 상자 안에 맞추고 남는 곳은 배경색으로 (바깥은 흰색, 차 안은 검정) */
+/* 끼운 상자 모양이 달라도 차가 잘리지 않게: 화면 비율 그대로 상자 안에 맞추고 남는 곳은 흰색으로 */
 html.embed body{display:flex;align-items:center;justify-content:center;background:#fff;transition:background .4s}
-html.embed.inside body{background:#0c0b0a}
+html.embed.inside body{background:#fff}   /* 운영자 요청(2026-12-16): 차 안에서도 화면 밖은 흰색 */
 html.embed #stage{width:min(100vw, calc(100vh * 2206 / 946));height:auto;aspect-ratio:2206/946;max-height:100vh}
 html.embed .below{display:none}
 /* 작게 끼웠을 때(휴대폰 등 높이 420px 이하): 위 로고·소리 버튼과 안내 문구를 작게 */
@@ -110,11 +116,49 @@ html.embed .below{display:none}
   .hint{bottom:8px;font-size:12px;padding:6px 12px}
   #deck .back{left:10px;bottom:8px;min-height:30px;padding:0 12px;font-size:12px}
 }
+/* 트렁크 (2026-12-16): 뒷모습에서 뚜껑을 누르면 열리고, 모자·방향제를 들어 볼 수 있다 */
+.vbox{position:absolute;pointer-events:none;z-index:3}
+#lidTip{position:absolute;z-index:3;pointer-events:none;left:50%;top:64px;transform:translateX(-50%);color:#141312;background:rgba(255,255,255,.85);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s}
+#lidTip.on{opacity:1}
+#stage.out.lidhover{cursor:pointer}
+#trunk{position:absolute;inset:0;z-index:3;display:none}
+#trunk.show{display:block}
+#trunk .vbox{pointer-events:auto}
+#trunk video,#trunk img.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;opacity:0}
+#trunk video.on{opacity:1}
+#trunk img.scene{transition:opacity .4s linear}
+#trunk #trunkRear{transition:none}
+#trunk img.scene.on{opacity:1}
+#trunk.open img.scene{filter:brightness(.35) blur(3px)}
+#trunk .tspot{position:absolute;background:transparent;padding:0;margin:0;-webkit-appearance:none;appearance:none;border:0;border-radius:10px;cursor:pointer;display:none;transition:border-color .2s}
+#trunk.ready .tspot{display:block}
+#trunk .tspot:hover,#trunk .tspot:focus-visible{outline:none}
+#trunk .tspot span{position:absolute;left:50%;top:-36px;transform:translateX(-50%);background:rgba(255,255,255,.85);color:#141312;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s}
+#trunk .tspot:hover span,#trunk .tspot:focus-visible span{opacity:1}
+#trunk .pop{position:absolute;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+#trunk .tb{position:absolute;z-index:5;min-height:38px;padding:0 15px;border-radius:999px;font:700 14px Pretendard,system-ui,sans-serif;cursor:pointer;display:none}
+#trunk .close{left:max(2vw,14px);bottom:14px;background:rgba(255,255,255,.85);color:#141312;border:0}
+#trunk.ready .close{display:inline-block}
+#trunk .drop{right:max(2vw,14px);top:60px;background:rgba(255,255,255,.85);color:#141312;border:0}
+#trunk.open .drop{display:inline-block}
 </style>
 </head>
 <body>
 <div id="stage" aria-label="W202 실내">
   <video id="outV" src="garage/assets/spin.mp4" poster="garage/assets/spin-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><!-- 바깥 360° (첫 장면 = 타는 영상 첫 장면과 같은 운전석 쪽 옆모습) -->
+  <div class="vbox" id="outBox"></div><span id="lidTip">트렁크를 눌러 보세요</span>
+  <div id="trunk" aria-label="트렁크">
+    <div class="vbox" id="trunkBox">
+      <video id="trunkIn" src="garage/assets/trunk/in.mp4" playsinline preload="auto"></video>
+      <video id="trunkOut" src="garage/assets/trunk/out.mp4" playsinline preload="auto"></video>
+      <img class="scene" id="trunkRear" src="garage/assets/trunk/rear.jpg" alt="" draggable="false">
+      <img class="scene" id="trunkScene" src="garage/assets/trunk/scene.jpg" alt="쿠션 2개와 모자, 방향제가 실린 트렁크" draggable="false">
+      <button class="tspot" type="button" data-img="garage/assets/trunk/pop-cap.png" style="left:34%;top:66%;width:10.2%;height:23.4%" aria-label="모자 들어 보기"><span>모자</span></button>
+      <button class="tspot" type="button" data-img="garage/assets/trunk/pop-package.png" style="left:56%;top:69.5%;width:8.6%;height:23.4%" aria-label="방향제 들어 보기"><span>방향제</span></button>
+    </div>
+    <button class="tb drop" type="button" id="trunkDrop">내려놓기</button>
+    <button class="tb close" type="button" id="trunkClose">트렁크 닫기</button>
+  </div>
   <video id="film" src="assets/enter.mp4" playsinline preload="auto"></video>
   <video id="lookL" src="assets/look-left.mp4" muted playsinline preload="auto"></video>
   <video id="lookR" src="assets/look-right.mp4" muted playsinline preload="auto"></video>
@@ -129,6 +173,8 @@ html.embed .below{display:none}
     <button id="handle" class="spot" type="button" aria-label="문을 열고 내리기"><span class="tip">문 열고 내리기</span></button>
     <button id="fresh" class="fresh idle" type="button" aria-label="방향제 흔들기"><span class="cord"></span><img src="assets/freshener-sl.png" alt=""><span class="tip">한 번 더 누르면 방향제 구독</span></button>
     <button id="audioSpot" class="spot" type="button" aria-label="오디오 가까이 보기"><span class="tip">오디오</span></button>
+    <button id="keySpot" class="spot" type="button" aria-label="시동 걸기"><span class="tip">시동 걸기</span></button>
+    <button id="blinkSpot" class="spot" type="button" aria-label="깜빡이 켜기"><span class="tip">깜빡이 켜기</span></button>
   </div>
   <div id="deck" aria-label="알파인 카세트 데크">
     <div class="box"><img src="assets/deck/rest.jpg" alt="알파인 7524 카세트 데크" draggable="false"></div>
@@ -161,11 +207,22 @@ html.embed .below{display:none}
   let soundOn = true;
   hint.textContent = D.outside.hint;
 
+  /* 영상이 새 장면을 실제로 화면에 그린 뒤에 cb를 부른다. 그 전에 보이게 하면 그 영상이 마지막에 멈춰 있던
+     다른 장면이 잠깐 번쩍 보인다 (2026-12-16 깜빡임 정리). 오래 걸리면 0.8초 뒤에라도 부른다 */
+  function vFrame(v, cb){
+    v.classList.add('pre');   /* 지금 화면 아래에 깔아서 새 장면을 그리게 한다 */
+    let done = false; const go = () => { if (!done) { done = true; v.classList.remove('pre'); cb(); } };
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener('playing', go, { once: true });
+    setTimeout(go, 800);
+  }
+
   /* 1. 차에 타기: 한 번 재생하고 마지막 정면 장면에서 멈춘다 */
   go.hidden = true; /* 타기는 아래 '0. 바깥' 에서: 360°로 둘러보다 차를 누르면 탄다 */
   film.addEventListener('ended', end);
   sound.addEventListener('click', () => {
     soundOn = !soundOn; film.muted = !soundOn; document.getElementById('exit').muted = !soundOn; document.getElementById('music').muted = !soundOn;
+    if (window.__engMute) window.__engMute();
+    if (window.__blinkMute) window.__blinkMute();
     sound.textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
     sound.setAttribute('aria-pressed', soundOn);
   });
@@ -191,13 +248,15 @@ html.embed .below{display:none}
   let leaving = false;
   handle.addEventListener('click', () => {
     if (leaving) return; leaving = true;
+    if (window.__engStop) window.__engStop();   /* 내리기 전에 시동을 끈다 */
+    if (window.__blinkStop) window.__blinkStop();
     handle.classList.remove('show'); fresh.classList.remove('show'); hint.classList.add('off');
     stage.classList.remove('look', 'drag'); drag = null;
     /* 끝까지 돌아가지 않았으면 먼저 문 쪽으로 마저 고개를 돌린 뒤 내린다 */
     const leave = () => {
       looking = false;
-      exitV.muted = !soundOn; exitV.currentTime = 0; exitV.classList.add('on');
-      const start = () => { [lookL, lookR, $('rearL'), $('rearR')].forEach(v => v.classList.remove('on')); hold.classList.remove('on'); };
+      exitV.muted = !soundOn; exitV.currentTime = 0;
+      const start = () => vFrame(exitV, () => { exitV.classList.add('on'); [lookL, lookR, $('rearL'), $('rearR')].forEach(v => v.classList.remove('on')); hold.classList.remove('on'); });
       exitV.play().then(start).catch(() => { exitV.muted = true; exitV.play().then(start).catch(toGarage); });
     };
     if (wrap(pos) > -0.995) {
@@ -229,6 +288,31 @@ html.embed .below{display:none}
     Object.assign(dbox.style, { width: w + 'px', height: h + 'px', left: (W - w) / 2 + 'px', top: (H - h) / 2 + 'px' });
   };
   window.layoutDeck();
+  /* 카세트 효과음 (2026-12-16, Epidemic): 넣기 = Grundig Car 2002 Compact Cassette Insert(1.0초부터, 쿵 1.1초),
+     꺼내기 = Grundig Car 2002 Compact Cassette Eject, 감기 = Philips N2415 Fast Forward(0.12초부터 1.2초). 테이프 잡음은 넣지 않음(운영자 결정) */
+  const FX = {}, FXN = { insert: 'insert.mp3', eject: 'eject.mp3', wind: 'wind.mp3' };
+  let fxG = null;
+  function fxOut(){
+    if (fxG) return fxG;
+    fxG = actx.createGain(); fxG.gain.value = 1;
+    /* 아이폰 무음 스위치에 막히지 않게 <audio>로 내보낸다 (시동 소리와 같은 방식) */
+    try { const md = actx.createMediaStreamDestination(), el = new Audio(); el.srcObject = md.stream; el.setAttribute('playsinline', ''); const pl = el.play(); if (pl) pl.catch(() => {}); fxG.connect(md); fxG._el = el; }
+    catch (e) { fxG.connect(actx.destination); }
+    return fxG;
+  }
+  function fxLoad(){
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    fxOut();
+    Object.keys(FXN).forEach(k => { if (FX[k] !== undefined) return; FX[k] = null;
+      fetch('assets/deck/sfx/' + FXN[k]).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => actx.decodeAudioData(b, ok, no))).then(d => { FX[k] = d; }).catch(() => { delete FX[k]; }); });
+  }
+  function fx(k, rate){
+    if (!soundOn || !actx || !FX[k]) return false;
+    actx.resume(); const o = fxOut(); if (o._el && o._el.paused) o._el.play().catch(() => {});
+    const src = actx.createBufferSource(); src.buffer = FX[k]; if (rate) src.playbackRate.value = rate;
+    src.connect(o); src.start(); return true;
+  }
+  window.__fx = () => Object.fromEntries(Object.keys(FXN).map(k => [k, !!FX[k]]));   /* 점검용 */
   function click(){
     if (!soundOn) return;
     try {
@@ -309,11 +393,100 @@ html.embed .below{display:none}
     set(CN.comp.ratio, m.ratio); set(CN.out.gain, m.vol);
     CN.sat.curve = shapeCurve(m.drive);
   }
+  /* 시선 p(-2~2, 0=정면, -1=운전석 문, +1=조수석 문, ±2=뒷좌석)에 따라 소리 방향을 바꾼다 */
+  const PAN = { side: 0.75, rearCut: 3200 };   /* side: 옆을 볼 때 한쪽으로 쏠리는 정도(0~1), rearCut: 뒤를 볼 때 고음을 자르는 높이(Hz) */
+  function soundAt(p){
+    if (!actx || soundOutside) return;
+    const t = actx.currentTime, a = p * Math.PI / 2, pv = -Math.sin(a) * PAN.side;
+    const back = (1 - Math.cos(a)) / 2, hz = 20000 * Math.pow(PAN.rearCut / 20000, back);   /* back: 0 = 앞, 1 = 완전히 뒤 */
+    /* 엔진도 차 앞에 있으니 음악과 같이 돈다 */
+    [CN, EN].forEach(n => { if (!n) return; if (n.pan) n.pan.pan.setTargetAtTime(pv, t, 0.08); n.head.frequency.setTargetAtTime(hz, t, 0.12); });
+  }
+  /* 시동 걸기 (2026-12-16): 열쇠 자리를 누르면 시동 → 공회전, 한 번 더 누르면 끈다.
+     소리 = Epidemic "Mercedes Benz C Class W201 1982, Turn On, Idle, Turn Off, Interior Perspective"
+     start.mp3(0~3.4초: 0.06초 스타터, 0.62초 시동 걸림), idle.wav(16.4초부터 14초, 끝과 처음을 0.6초 겹쳐 이어 붙인 반복용), off.mp3(31.2초부터) */
+  const ENG = { vol: 1.0, idleAt: 2.9, catchAt: 0.62 };
+  let EN = null, EN_EL = null, engOn = false, engBusy = false, engIdle = null, engT = [];
+  const engBuf = {};
+  function engLoad(){
+    if (!actx) return Promise.resolve();
+    return Promise.all(['start.mp3', 'idle.wav', 'off.mp3'].map(f => engBuf[f] ? 0 : fetch('assets/engine/' + f).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => actx.decodeAudioData(b, ok, no))).then(d => { engBuf[f] = d; })));
+  }
+  function engChain(){
+    if (EN) return EN;
+    const c = actx, g = c.createGain(), pan = c.createStereoPanner ? c.createStereoPanner() : null, head = c.createBiquadFilter();
+    head.type = 'lowpass'; head.frequency.value = 20000; head.Q.value = 0.5; g.gain.value = 0;
+    /* 아이폰은 무음 스위치가 켜져 있으면 Web Audio 소리를 막는다. 엔진 소리를 <audio>(미디어 재생)로 내보내면 무음 스위치와 상관없이 들린다 */
+    const meter = c.createAnalyser(); meter.fftSize = 2048;
+    let dest = c.destination;
+    try { const md = c.createMediaStreamDestination(), el = new Audio(); el.srcObject = md.stream; el.setAttribute('playsinline', ''); const pl = el.play(); if (pl) pl.catch(() => {}); dest = md; EN_EL = el; } catch (e) {}
+    if (pan) g.connect(pan).connect(head).connect(dest); else g.connect(head).connect(dest);
+    head.connect(meter);
+    return EN = { g, pan, head, meter };
+  }
+  function engPlay(name, at, loop){ const s = actx.createBufferSource(); s.buffer = engBuf[name]; s.loop = !!loop; const g = actx.createGain(); s.connect(g).connect(EN.g); s.start(at); return { s, g }; }
+  const keySpot = $('keySpot');
+  function engLabel(){ const t = engOn ? '시동 끄기' : '시동 걸기'; keySpot.querySelector('.tip').textContent = t; keySpot.setAttribute('aria-label', t); }
+  function engStart(){
+    if (engOn || engBusy) return; engBusy = true;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { engBusy = false; return; }
+    engChain(); soundAt(wrap(pos)); if (EN_EL && EN_EL.paused) EN_EL.play().catch(() => {});
+    engLoad().then(() => {
+      const t = actx.currentTime + 0.05;
+      EN.g.gain.cancelScheduledValues(t); EN.g.gain.setValueAtTime(soundOn ? ENG.vol : 0, t);
+      engPlay('start.mp3', t);
+      const id = engPlay('idle.wav', t + ENG.idleAt, true); id.g.gain.setValueAtTime(0, t); id.g.gain.setValueAtTime(0, t + ENG.idleAt); id.g.gain.linearRampToValueAtTime(1, t + ENG.idleAt + 0.5);
+      engIdle = id;
+      engOn = true; engBusy = false; engLabel();
+    }).catch(() => { engBusy = false; });
+  }
+  function engStop(quick){
+    if (!engOn) return; engOn = false; engLabel();
+    engT.forEach(clearTimeout); engT = [];
+    const t = actx.currentTime;
+    if (engIdle) { engIdle.g.gain.cancelScheduledValues(t); engIdle.g.gain.setValueAtTime(engIdle.g.gain.value, t); engIdle.g.gain.linearRampToValueAtTime(0, t + (quick ? 0.4 : 0.25)); engIdle.s.stop(t + 0.5); engIdle = null; }
+    if (!quick) engPlay('off.mp3', t);
+  }
+  keySpot.addEventListener('click', () => { if (!looking || inDeck) return; engOn ? engStop() : engStart(); });
+  window.__engMute = () => { if (EN && engOn) EN.g.gain.setTargetAtTime(soundOn ? ENG.vol : 0, actx.currentTime, 0.05); };
+  window.__engStop = () => engStop();
+  window.__engine = () => ({ on: engOn, gain: EN && +EN.g.gain.value.toFixed(2), level: EN && (() => { const a = new Float32Array(EN.meter.fftSize); EN.meter.getFloatTimeDomainData(a); return +Math.sqrt(a.reduce((x, y) => x + y * y, 0) / a.length).toFixed(4); })(), pan: EN && EN.pan && +EN.pan.pan.value.toFixed(2) });   /* 점검용 */
+
+  /* 깜빡이 (2026-12-16): 핸들 왼쪽 레버를 누르면 켜고, 다시 누르면 끈다.
+     소리 = Epidemic "Mercedes Benz E Class W124 1984, Turn Indicator" (운영자 선택, W202 녹음 없음)
+     1.48초부터 딸깍-똑 4번(2.912초, 한 번 0.728초)을 잘라 끊김 없이 반복(assets/engine/blink.wav). 엔진처럼 고개 따라 돈다 */
+  let blinkOn = false, blinkSrc = null, blinkG = null, blinkBuf = null;
+  const blinkSpot = $('blinkSpot');
+  function blinkLabel(){ const t = blinkOn ? '깜빡이 끄기' : '깜빡이 켜기'; blinkSpot.querySelector('.tip').textContent = t; blinkSpot.setAttribute('aria-label', t); }
+  function blinkStart(){
+    if (blinkOn) return;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { return; }
+    engChain(); soundAt(wrap(pos)); if (EN_EL && EN_EL.paused) EN_EL.play().catch(() => {});
+    if (!blinkG) { blinkG = actx.createGain(); blinkG.connect(EN.pan || EN.head); }
+    blinkOn = true; blinkLabel(); click();
+    const go = () => {
+      if (!blinkOn || blinkSrc) return;
+      const t = actx.currentTime + 0.12;
+      blinkG.gain.cancelScheduledValues(t); blinkG.gain.setValueAtTime(soundOn ? 0.9 : 0, t);
+      blinkSrc = actx.createBufferSource(); blinkSrc.buffer = blinkBuf; blinkSrc.loop = true; blinkSrc.connect(blinkG); blinkSrc.start(t);
+    };
+    if (blinkBuf) go(); else fetch('assets/engine/blink.wav').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => actx.decodeAudioData(b, ok, no))).then(d => { blinkBuf = d; go(); }).catch(() => { blinkOn = false; blinkLabel(); });
+  }
+  function blinkStop(){
+    if (!blinkOn) return; blinkOn = false; blinkLabel();
+    if (blinkSrc) { const t = actx.currentTime; blinkG.gain.setTargetAtTime(0, t, 0.02); blinkSrc.stop(t + 0.15); blinkSrc = null; }
+  }
+  blinkSpot.addEventListener('click', () => { if (!looking || inDeck) return; if (blinkOn) { click(); blinkStop(); } else blinkStart(); });
+  window.__blinkMute = () => { if (blinkG && blinkOn) blinkG.gain.setTargetAtTime(soundOn ? 0.9 : 0, actx.currentTime, 0.05); };
+  window.__blinkStop = () => blinkStop();
+  window.__blink = () => ({ on: blinkOn, playing: !!blinkSrc, gain: blinkG && +blinkG.gain.value.toFixed(2), level: EN && (() => { const a = new Float32Array(EN.meter.fftSize); EN.meter.getFloatTimeDomainData(a); return +Math.max(...a.map(Math.abs)).toFixed(3); })() });   /* 점검용 */
+  window.__sound = () => CN && [CN.pan ? +CN.pan.pan.value.toFixed(2) : null, Math.round(CN.head.frequency.value)];   /* 점검용 */
+  function soundCenter(){ if (!actx) return; const t = actx.currentTime; [CN, EN].forEach(n => { if (!n) return; if (n.pan) n.pan.pan.setTargetAtTime(0, t, 0.1); n.head.frequency.setTargetAtTime(20000, t, 0.1); }); }
   /* 내리면 차 밖에서 듣는 소리(창문 밖)로 바꾸고, 다시 타면 고른 모드로 돌아온다. 고른 모드는 저장된 그대로 */
   let soundOutside = false;
   function windowSound(out, snap){
     if (!CN || soundOutside === out) return;
-    soundOutside = out;
+    soundOutside = out; if (out) soundCenter();
     const w = MODES.findIndex(m => m.name === '창문 밖');
     if (snap) applyMode(out && w >= 0 ? w : modeIx, true, true); else applyMode(out && w >= 0 ? w : modeIx, false, true, true);
     /* 차 밖에서는 음량을 20%로. 다시 타면 고른 모드의 음량 100%로 돌아온다 */
@@ -334,8 +507,11 @@ html.embed .below{display:none}
     ll.connect(mg, 0, 0); rl.connect(mg, 0, 0); lr.connect(mg, 0, 1); rr.connect(mg, 0, 1);
     const inp = c.createGain();
     inp.connect(hp1).connect(hp2).connect(boom).connect(mud).connect(cone).connect(air).connect(lp1).connect(lp2).connect(sat).connect(comp).connect(sp);
-    mg.connect(out);
-    CN = { hp1, hp2, boom, mud, cone, air, lp1, lp2, sat, comp, ll, lr, rl, rr, out };
+    /* 고개를 돌리면 소리도 돈다 (2026-12-16): 데크는 늘 차 앞 가운데에 있으니, 왼쪽(운전석 문)을 보면 소리가 오른쪽으로,
+       오른쪽을 보면 왼쪽으로 옮겨 간다. 뒤를 돌아보면 소리가 등 뒤에서 들리도록 고음을 조금 줄인다 */
+    const pan = c.createStereoPanner ? c.createStereoPanner() : null, head = f('lowpass', 20000, 0.5);
+    if (pan) mg.connect(pan).connect(head).connect(out); else mg.connect(head).connect(out);
+    CN = { hp1, hp2, boom, mud, cone, air, lp1, lp2, sat, comp, ll, lr, rl, rr, out, pan, head };
     applyMode(modeIx, true);
     carIn = inp; return carIn;
   }
@@ -344,7 +520,7 @@ html.embed .below{display:none}
     try { const node = carChain(); actx.createMediaElementSource(music).connect(node); carWired = true; actx.resume(); } catch (e) {}
   }
   function playTrack(t){
-    wireCar(); hint.classList.add('off'); clearTimeout(hintT);
+    wireCar(); if (looking) soundAt(wrap(pos)); hint.classList.add('off'); clearTimeout(hintT);
     if (current && current.n === t.n) { if (music.paused) music.play().catch(() => {}); else music.pause(); return; }
     current = t; music.src = t.src; music.muted = !soundOn;
     if (t.radio) music.addEventListener('loadedmetadata', () => {
@@ -395,7 +571,8 @@ html.embed .below{display:none}
   };
   function ejectOut(){
     busy = true; music.pause(); current = null; nowText(); hint.classList.add('off');
-    setTimeout(() => { door.classList.add('open'); click(); }, 140);
+    const ejs = fx('eject');
+    setTimeout(() => { door.classList.add('open'); if (!ejs) click(); }, 140);
     setTimeout(() => {
       tape.style.transition = 'none'; tape.style.transform = tapeAtSlot(); tape.classList.add('show'); void tape.offsetWidth; tape.style.transition = '';
       requestAnimationFrame(() => { tape.style.transform = tapeAtCenter(); shade.classList.add('show'); });
@@ -407,14 +584,15 @@ html.embed .below{display:none}
     tapeOut = false; shade.classList.remove('show');
     if (instant) { tape.classList.remove('show'); tape.style.transform = ''; door.classList.remove('open'); return; }
     busy = true; tape.style.transform = tapeAtSlot();
+    const ins = fx('insert');   /* 녹음 속 '철컥'이 1.1초쯤: 덮개가 닫히는 1.08초와 맞는다 */
     setTimeout(() => { tape.classList.remove('show'); door.classList.remove('open'); }, 720);
-    setTimeout(() => { click(); busy = false; }, 1080);
+    setTimeout(() => { if (!ins) click(); busy = false; }, 1080);
   }
   ej.addEventListener('pointerenter', () => { ej.classList.add('down'); click(); setTimeout(() => ej.classList.remove('down'), 140); });
   ej.addEventListener('click', () => {
     if (busy) return;
     ej.classList.add('down'); setTimeout(() => ej.classList.remove('down'), 160);
-    if (tapeOut) tapeIn(); else { click(); ejectOut(); }
+    if (tapeOut) tapeIn(); else ejectOut();
   });
   tape.addEventListener('click', () => { if (!busy) tapeIn(); });
   window.addEventListener('resize', () => { if (tapeOut) { tape.style.transition = 'none'; tape.style.transform = tapeAtCenter(); void tape.offsetWidth; tape.style.transition = ''; } });
@@ -444,18 +622,20 @@ html.embed .below{display:none}
   let spinning = false;
   async function spin(dir){
     if (spinning) return; spinning = true;
-    if (!current || !music.src) { whirr(dir); setTimeout(() => { spinning = false; }, 300); return; }
+    if (!current || !music.src) { if (!fx('wind', dir < 0 ? 0.94 : 1)) whirr(dir); setTimeout(() => { spinning = false; }, 300); return; }
     const wasPlaying = !music.paused, t = music.currentTime, SEG = 3;
     const bps = (current.kbps || 128) * 125, from = dir < 0 ? Math.max(0, t - SEG) : t;
     let buf = null;
-    try {
+    const wound = fx('wind', dir < 0 ? 0.94 : 1);   /* 실제 카세트 감기 소리가 있으면 곡 소리로 감는 흉내는 하지 않는다 */
+    if (!wound) try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
       const r = await fetch(current.src, { headers: { Range: `bytes=${Math.floor(from * bps)}-${Math.floor((from + SEG) * bps)}` } });
       if (r.status === 206) buf = await actx.decodeAudioData(await r.arrayBuffer()); else if (r.body) r.body.cancel();
     } catch (e) { buf = null; }
     music.pause();
-    const dur = 0.9;
-    if (buf && soundOn) {
+    const dur = wound ? 1.1 : 0.9;
+    if (wound) { /* 이미 재생 중 */ }
+    else if (buf && soundOn) {
       if (dir < 0) for (let c = 0; c < buf.numberOfChannels; c++) buf.getChannelData(c).reverse();
       const src = actx.createBufferSource(); src.buffer = buf;
       const g = actx.createGain(); src.connect(g).connect(carIn || actx.destination);
@@ -493,15 +673,16 @@ html.embed .below{display:none}
   function goDeck(){
     if (inDeck || !looking) return; inDeck = true; looking = false;
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
+    fxLoad();
     target = pos = 0; show(0);
     stage.classList.remove('look', 'drag'); drag = null; hint.classList.add('off');
-    audioSpot.classList.remove('show'); handle.classList.remove('show');
+    audioSpot.classList.remove('show'); handle.classList.remove('show'); $('keySpot').classList.remove('show'); $('blinkSpot').classList.remove('show');
     const ap = $('approach');
     const arrive = () => { deck.classList.add('show'); hint.textContent = A.hint || ''; if (!current || music.paused) hint.classList.remove('off'); };
     if (ap.duration > 0 && !ap.error) {
       /* 실제로 몸을 숙여 다가가는 영상을 재생하고, 끝나면 고화질 데크 장면으로 겹쳐 바꾼다 */
-      ap.currentTime = 0; ap.classList.add('on'); ap.playbackRate = 1.25;
-      ap.play().then(() => hold.classList.remove('on')).catch(() => zoomIn(arrive));
+      ap.currentTime = 0; ap.playbackRate = 1.25;
+      ap.play().then(() => vFrame(ap, () => { ap.classList.add('on'); hold.classList.remove('on'); })).catch(() => zoomIn(arrive));
       ap.onended = arrive;
     } else zoomIn(arrive);
   }
@@ -523,14 +704,14 @@ html.embed .below{display:none}
     const done = () => {
       hold.classList.add('on'); ap.classList.remove('on'); apb.classList.remove('on');
       hold.classList.remove('zooming'); ['inset', 'left', 'top', 'width', 'height', 'transform', 'transformOrigin'].forEach(k => { hold.style[k] = ''; });
-      inDeck = false; looking = true; stage.classList.add('look'); audioSpot.classList.add('show'); stage.focus();
+      inDeck = false; looking = true; stage.classList.add('look'); audioSpot.classList.add('show'); $('keySpot').classList.add('show'); $('blinkSpot').classList.add('show'); stage.focus();
       hint.textContent = D.inside.hint;
     };
     if (ap.classList.contains('on') && apb.duration > 0 && !apb.error) {
       /* 거꾸로 만든 영상을 그대로 재생해 정면으로 물러난다 (기기와 상관없이 부드럽다) */
-      apb.currentTime = 0; apb.classList.add('on'); apb.playbackRate = 1.25;
+      apb.currentTime = 0; apb.playbackRate = 1.25;
       apb.onended = done;
-      apb.play().then(() => ap.classList.remove('on')).catch(() => { apb.classList.remove('on'); rewind(); });
+      apb.play().then(() => vFrame(apb, () => { apb.classList.add('on'); ap.classList.remove('on'); })).catch(() => { apb.classList.remove('on'); rewind(); });
     } else if (ap.classList.contains('on') && ap.duration > 0) rewind();
     else { hold.style.transform = ''; setTimeout(done, 950); }
     function rewind(){
@@ -564,7 +745,7 @@ html.embed .below{display:none}
   const wrap = (p) => full() ? ((p + 2) % 4 + 4) % 4 - 2 : Math.max(ok(rearL) ? -2 : -1, Math.min(ok(rearR) ? 2 : 1, p));
   let looking = false, target = 0, pos = 0, drag = null, raf = 0;
   function end(){
-    hold.classList.add('on'); looking = true; document.getElementById('fresh').classList.add('show'); document.getElementById('audioSpot').classList.add('show');
+    hold.classList.add('on'); looking = true; document.getElementById('fresh').classList.add('show'); document.getElementById('audioSpot').classList.add('show'); document.getElementById('keySpot').classList.add('show'); document.getElementById('blinkSpot').classList.add('show');
     stage.classList.add('look'); stage.tabIndex = 0;
     stage.setAttribute('aria-label', 'W202 실내. 좌우로 끌거나 화살표 키로 둘러보기');
     hint.textContent = D.inside.hint; hint.classList.remove('off');
@@ -575,9 +756,29 @@ html.embed .below{display:none}
     const seg = SEG.find(g => (p - g.from) * (g.to - g.from) >= 0 && Math.abs(p - g.from) <= 1.0001);
     if (!seg || !ok(seg.v)) return;
     const k = Math.min(1, Math.abs(p - seg.from)), d = seg.v.duration - 0.05, t = k * d;
-    if (Math.abs(seg.v.currentTime - t) > 0.02) seg.v.currentTime = t;
+    if (!seg.v.seeking && Math.abs(seg.v.currentTime - t) > 0.02) seg.v.currentTime = t;   /* 탐색 중엔 새로 감지 않는다: 끝나면 seeked에서 다시 맞춘다 */
+    /* 새 구간 영상이 아직 그 자리 장면을 못 찾았으면(탐색 중) 바꾸지 않고 지금 화면을 그대로 둔다.
+       바로 바꾸면 그 영상이 지난번에 멈춰 있던 다른 장면이 번쩍 보인다 */
+    const ready = seg.v.readyState >= 2 && !seg.v.seeking && Math.abs(seg.v.currentTime - t) < 0.15;
+    if (!seg.v.classList.contains('on')) {
+      /* 새 구간 영상: 아래에 깔아 그 자리 장면이 실제로 그려진 뒤에만 위로 올린다 */
+      ALL.forEach(v => { if (v !== seg.v) v.classList.remove('pre'); });
+      if (!seg.v.classList.contains('pre')) {
+        seg.v.classList.add('pre');
+        if (!seg.v.seeking) seg.v.currentTime = t;   /* 숨어 있던 영상이 새 장면을 한 번 그리게 한다 */
+        if (!ALL.some(v => v.classList.contains('on'))) hold.classList.add('on');
+        const v = seg.v;
+        const up = () => { if (v.classList.contains('pre')) show(pos); };
+        if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => requestAnimationFrame(() => { v.dataset.painted = '1'; up(); }));
+        setTimeout(() => { v.dataset.painted = '1'; up(); }, 400);
+        v.dataset.painted = '';
+        return;
+      }
+      if (seg.v.dataset.painted !== '1') return;   /* 한 번 그려졌으면 올린다 (돌리는 중이라 계속 탐색 중이어도) */
+    }
+    seg.v.classList.remove('pre');
     ALL.forEach(v => v.classList.toggle('on', v === seg.v));
-    if (seg.v.readyState >= 2) hold.classList.remove('on');
+    if (ready) hold.classList.remove('on');
   }
   /* 손잡이 자리: 고개를 왼쪽으로 돌리는 동안 영상 속 손잡이를 따라간다 */
   const TRACK = D.handleTrack || [];
@@ -624,8 +825,11 @@ html.embed .below{display:none}
     if (Math.abs(target - pos) < 0.002) pos = target;
     show(pos);
     const p = wrap(pos);
+    if (looking) soundAt(p);
     placeHandle(p);
     fresh.classList.toggle('show', looking && Math.abs(p) < 0.05);
+    keySpot.classList.toggle('show', looking && !inDeck && Math.abs(p) < 0.05);
+    $('blinkSpot').classList.toggle('show', looking && !inDeck && Math.abs(p) < 0.05);
     placeAudio(p);
     raf = pos === target ? 0 : requestAnimationFrame(tick);
   }
@@ -633,7 +837,7 @@ html.embed .below{display:none}
     target = full() ? p : wrap(p);
     if (!raf) raf = requestAnimationFrame(tick);
   }
-  ALL.forEach(v => v.addEventListener('seeked', () => { if (v.classList.contains('on')) hold.classList.remove('on'); if (v === lookL) placeHandle(wrap(pos)); if (v === lookL || v === lookR) placeAudio(wrap(pos)); }));
+  ALL.forEach(v => v.addEventListener('seeked', () => { if (looking) show(pos); if (v.classList.contains('on') && !v.seeking) hold.classList.remove('on'); if (v === lookL) placeHandle(wrap(pos)); if (v === lookL || v === lookR) placeAudio(wrap(pos)); }));
 
   stage.addEventListener('pointerdown', (e) => {
     if (!looking || e.target.closest('button')) return;
@@ -707,11 +911,112 @@ html.embed .below{display:none}
     ovel = (e.clientX - odrag.lx) * per * (16 / dt); odrag.t = now; odrag.lx = e.clientX;
     oseek(opos);
   });
-  const oend = () => {
+  const oend = (e) => {
     if (!odrag) return;
     const tap = odrag.moved < 6; odrag = null; stage.classList.remove('drag'); idleT = Date.now();
-    if (tap) { ovel = 0; getIn(); } else ovel = Math.max(-12, Math.min(12, ovel));
+    if (tap) { ovel = 0; if (!(e && trunkTap(e))) getIn(); } else ovel = Math.max(-12, Math.min(12, ovel));
   };
+
+  /* ---------- 트렁크 (2026-12-16) ----------
+     뒷모습(spin.mp4 433번째 프레임 ±24)에서 뚜껑을 누르면: 433으로 맞춘 뒤 in.mp4(열기 3초 + 다가가기 3초)
+     → 끝 0.4초 동안 선명한 정지 화면(scene.jpg)으로 넘어감 → 모자·방향제를 누르면 들려 나옴
+     → '트렁크 닫기' = out.mp4(in을 거꾸로) → 다시 뒷모습 360° */
+  const REAR = 433, NEAR = 24, TFADE = 0.4;
+  const LID = { x0: .33, x1: .67, y0: .30, y1: .62 };   // 433번째 프레임에서 뚜껑 자리 (영상 기준 비율)
+  const outBox = $('outBox'), lidTip = $('lidTip'), trunk = $('trunk'), tBox = $('trunkBox');
+  const tIn = $('trunkIn'), tOut = $('trunkOut'), tScene = $('trunkScene'), tRear = $('trunkRear');
+  let tstate = 'closed', tpop = null;
+  /* 영상이 화면에 그려진 실제 자리(object-fit:cover)에 상자를 맞춘다 */
+  function fitVBox(el){
+    const W = stage.clientWidth, H = stage.clientHeight, k = Math.max(W / 1920, H / 822);
+    Object.assign(el.style, { left: (W - 1920 * k) / 2 + 'px', top: (H - 822 * k) / 2 + 'px', width: 1920 * k + 'px', height: 822 * k + 'px' });
+  }
+  const fitAll = () => { fitVBox(outBox); fitVBox(tBox); };
+  fitAll(); addEventListener('resize', fitAll);
+  const nearRear = () => outV.readyState >= 2 && Math.abs(((fOf(outV.currentTime) - REAR + N / 2) % N + N) % N - N / 2) <= NEAR;
+  const onLid = e => { const r = outBox.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    return x >= LID.x0 && x <= LID.x1 && y >= LID.y0 && y <= LID.y1; };
+  setInterval(() => lidTip.classList.toggle('on', outside && !busyOut && tstate === 'closed' && nearRear()), 150);
+  stage.addEventListener('pointermove', e => { if (!e.buttons) stage.classList.toggle('lidhover', outside && !busyOut && tstate === 'closed' && nearRear() && onLid(e)); });
+  const onFrame = (v, cb) => v.requestVideoFrameCallback ? v.requestVideoFrameCallback(() => cb()) : v.addEventListener('playing', cb, { once: true });
+  function trunkTap(e){
+    if (!outside || busyOut || tstate !== 'closed' || !nearRear() || !onLid(e)) return false;
+    busyOut = true; tstate = 'opening'; stopAuto(); hint.classList.add('off'); lidTip.classList.remove('on'); stage.classList.remove('lidhover');
+    const from = opos, d = ((REAR - owrap(from) + N / 2) % N + N) % N - N / 2, ms = Math.min(600, 120 + Math.abs(d) * 12);
+    let t0 = 0;
+    const turn = now => { if (!t0) t0 = now; const k = Math.min(1, (now - t0) / ms); opos = from + d * k; oseek(opos);
+      if (k < 1) requestAnimationFrame(turn); else settle(); };
+    let tries = 0;
+    const settle = () => { if ((Math.abs(fOf(outV.currentTime) - REAR) > 1 || outV.seeking) && tries++ < 25) { opos = REAR; oseek(REAR); setTimeout(settle, 40); return; } play(); };
+    const play = () => {
+      fitAll(); trunk.className = 'show';
+      tIn.currentTime = 0; tIn.muted = !soundOn; tScene.classList.remove('on'); tOut.classList.remove('on');
+      onFrame(tIn, () => tIn.classList.add('on'));
+      tIn.play().catch(() => { tIn.muted = true; tIn.play(); });
+    };
+    requestAnimationFrame(turn);
+    return true;
+  }
+  tIn.addEventListener('timeupdate', () => { if (tstate === 'opening' && tIn.duration && tIn.currentTime >= tIn.duration - TFADE - 0.05) tScene.classList.add('on'); });
+  tIn.addEventListener('ended', () => {
+    if (tstate !== 'opening') return;
+    tScene.classList.add('on'); tstate = 'inside'; trunk.classList.add('ready');
+    setTimeout(() => tIn.classList.remove('on'), TFADE * 1000);
+  });
+  function tLift(spot){
+    if (tpop) return tDrop();
+    const img = new Image(); img.src = spot.dataset.img; img.className = 'pop'; img.alt = '';
+    img.onload = () => {
+      const B = tBox.getBoundingClientRect(), S = stage.getBoundingClientRect(), r = spot.getBoundingClientRect(), ar = img.naturalWidth / img.naturalHeight;
+      // 보이는 화면(stage) 가운데에 화면 높이의 82%로 띄운다
+      // 화면에 실제로 보이는 부분(stage와 브라우저 창이 겹치는 곳) 안에 여백을 두고 다 들어가게 띄운다
+      const vt = Math.max(S.top, 0), vb = Math.min(S.bottom, innerHeight), vl = Math.max(S.left, 0), vr = Math.min(S.right, innerWidth);
+      const VH = vb - vt, VW = vr - vl;
+      let H = VH * .72, W = H * ar; if (W > VW * .8) { W = VW * .8; H = W / ar; }
+      const fx = (vl - B.left) + (VW - W) / 2, fy = (vt - B.top) + (VH - H) / 2;
+      Object.assign(img.style, { left: fx + 'px', top: fy + 'px', width: W + 'px', height: H + 'px' });
+      const from = `translate(${r.left - B.left + r.width / 2 - (fx + W / 2)}px,${r.top - B.top + r.height / 2 - (fy + H / 2)}px) scale(${Math.min(r.width / W, r.height / H)})`;
+      tBox.appendChild(img); trunk.classList.add('open'); spot.style.visibility = 'hidden';
+      tpop = { img, spot, from };
+      img.animate([{ transform: from, opacity: .6 }, { transform: 'translate(0,-3%) scale(1.06)', opacity: 1, offset: .75 }, { transform: 'none', opacity: 1 }],
+        { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+    };
+  }
+  function tDrop(done){
+    if (!tpop) { if (done) done(); return; }
+    const { img, spot, from } = tpop; tpop = null;
+    const a = img.animate([{ transform: 'none' }, { transform: from, opacity: .6 }], { duration: 450, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    trunk.classList.remove('open');
+    a.onfinish = () => { img.remove(); spot.style.visibility = ''; if (done) done(); };
+  }
+  trunk.querySelectorAll('.tspot').forEach(s => s.addEventListener('click', e => { e.stopPropagation(); if (tstate === 'inside') tLift(s); }));
+  $('trunkDrop').addEventListener('click', e => { e.stopPropagation(); tDrop(); });
+  trunk.addEventListener('click', () => tDrop());
+  trunk.addEventListener('pointerdown', e => e.stopPropagation());   // 트렁크 안에서는 360° 끌기·타기를 막는다
+  trunk.addEventListener('pointerup', e => e.stopPropagation());
+  $('trunkClose').addEventListener('click', e => {
+    e.stopPropagation();
+    if (tstate !== 'inside') return;
+    tDrop(() => {
+      tstate = 'closing'; trunk.classList.remove('ready');
+      tOut.currentTime = 0; tOut.muted = !soundOn;
+      onFrame(tOut, () => { tOut.classList.add('on'); tScene.classList.remove('on'); });
+      tOut.play().catch(() => { tOut.muted = true; tOut.play(); });
+    });
+  });
+  tOut.addEventListener('ended', () => {
+    if (tstate !== 'closing') return;
+    /* 오래 가려져 있던 360° 영상은 브라우저가 잠깐 비워 둘 수 있다. 닫는 영상 마지막 장면과 같은 사진(433번째 장면)을
+       덮어 둔 채 360°를 다시 그리게 하고, 충분히 기다린 뒤에 트렁크를 치운다 (그 사이 빈 화면이 번쩍이지 않게) */
+    tRear.classList.add('on'); tOut.classList.remove('on');
+    outV.currentTime = (REAR + 0.5) / FPS;
+    let done = false;
+    const reveal = () => { if (done) return; done = true;
+      opos = REAR; idleT = Date.now();
+      tstate = 'closed'; trunk.className = ''; tRear.classList.remove('on'); busyOut = false; };
+    onFrame(outV, () => setTimeout(reveal, 120)); setTimeout(reveal, 700);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') tDrop(); });
   stage.addEventListener('pointerup', oend); stage.addEventListener('pointercancel', oend);
   stage.addEventListener('keydown', e => {
     if (!outside || busyOut) return;
@@ -727,7 +1032,10 @@ html.embed .below{display:none}
     busyOut = true; stopAuto(); hint.classList.add('off');
     const from = owrap(opos), to = from > N / 2 ? N : 0, dist = Math.abs(to - from);
     const ms = Math.min(1800, 250 + dist * 6);
-    film.currentTime = 0; film.pause();
+    film.pause(); film.dataset.warm = ''; film.classList.add('warm');
+    if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(() => { film.dataset.warm = '1'; });
+    film.currentTime = 0;
+    setTimeout(() => { film.dataset.warm = '1'; }, 900);
     let t0 = 0;
     const turn = now => {
       if (!t0) t0 = now;
@@ -743,8 +1051,9 @@ html.embed .below{display:none}
   }
   function swapIn(){
     /* 타는 영상 첫 장면을 360° 크기로 키워 겹친 뒤, 원래 크기로 천천히 물러나며 문을 연다 */
+    if (film.dataset.warm !== '1') { setTimeout(swapIn, 40); return; }   /* 첫 장면이 실제로 그려진 뒤에 겹친다 (번쩍임 방지) */
     film.style.transition = 'none'; film.style.transform = matchSpin(film); void film.offsetWidth; film.style.transition = 'opacity .4s';
-    film.classList.add('on');
+    film.classList.add('on'); film.classList.remove('warm');
     setTimeout(() => {
       outside = false; stage.classList.remove('out'); outV.classList.add('gone');
       document.documentElement.classList.add('inside');
@@ -764,6 +1073,7 @@ html.embed .below{display:none}
     busyOut = true;
     windowSound(true);   /* 노래는 끄지 않고, 차 밖에서 듣는 소리로 바꾼다 */
     opos = 0; outV.pause(); outV.currentTime = 0.5 / FPS;
+    outV.classList.remove('gone');   /* 내리는 영상이 덮고 있는 동안 360°를 미리 그려 둔다 (나중에 드러날 때 빈 화면 번쩍임 방지) */
     exitV.style.transition = 'none'; fullBox(exitV); exitV.style.transform = 'none'; void exitV.offsetWidth;
     exitV.style.transition = 'opacity .4s, transform .9s cubic-bezier(.45,0,.25,1)';
     exitV.style.transform = matchSpin(exitV);
@@ -775,7 +1085,7 @@ html.embed .below{display:none}
         hold.classList.remove('on'); ALL.forEach(v => v.classList.remove('on'));
         looking = false; leaving = false; target = pos = 0; drag = null;
         stage.classList.remove('look', 'drag'); stage.classList.add('out');
-        handle.classList.remove('show'); fresh.classList.remove('show'); audioSpot.classList.remove('show');
+        handle.classList.remove('show'); fresh.classList.remove('show'); audioSpot.classList.remove('show'); $('keySpot').classList.remove('show'); $('blinkSpot').classList.remove('show');
         stage.setAttribute('aria-label', 'W202 바깥. 좌우로 끌어 둘러보고, 차를 누르거나 Enter 키로 타기');
         hint.textContent = D.outside.hint; hint.classList.remove('off');
         document.documentElement.classList.remove('inside');
@@ -796,6 +1106,7 @@ html.embed .below{display:none}
   });
 
   outV.addEventListener('canplay', () => { if (!oready) { oready = true; } }, { once: true });
+  if (outV.readyState >= 3) oready = true;   /* 스크립트보다 영상이 먼저 준비된 경우(캐시 등)에도 놓치지 않게 */
   requestAnimationFrame(otick);
 }
 </script>
