@@ -87,6 +87,7 @@ a{color:inherit}
 .ms{display:none}
 html.embed .top,html.embed .foot{display:none}
 html.noreq .req{display:none}
+html.noreq .arch{display:none}   /* 운영자 요청(2026-12-20): 이달의 차 아카이브 제거, 요청 상자도 없으면 칸째 숨김 */
 @media(max-width:600px){.acts{gap:6px}.acts .btn{flex:1 1 auto;min-width:0;padding:0 4px;font-size:13px;min-height:40px;letter-spacing:-.02em}.mh{display:none}.ms{display:inline}}
 @media(max-width:380px){.acts .btn{font-size:12px;letter-spacing:-.04em}}
 .reads{background:var(--panel);padding-block:clamp(30px,4vw,56px)}
@@ -190,8 +191,6 @@ if(/[?&]hero=0/.test(location.search))document.documentElement.classList.add('no
 </div></section>
 
 <section class="arch"><div class="wrap">
-  <h2>이달의 차 아카이브</h2>
-  <div class="arow" id="archive"></div>
   <form class="req" id="req" autocomplete="off">
     <label for="reqText"><b id="reqLead"></b></label>
     <div class="reqrow">
@@ -414,7 +413,7 @@ $('#dlgClose').onclick=()=>$('#dlg').close();
 $('#month').textContent=G.month;
 $('#title').textContent=`이달의 차, ${G.car.make} ${G.car.chassis}`;
 $('#intro').textContent=G.car.intro;
-$('#archive').innerHTML=G.archive.map(a=>`<div class="ai"><span class="small">${esc(a.month)}</span><b>${esc(a.name)}</b>${a.current?'<span class="flag" style="background:var(--red);color:#fff">이번 달</span>':''}</div>`).join('')+`<span class="small">${esc(G.nextNote)}</span>`;
+if($('#archive'))$('#archive').innerHTML=G.archive.map(a=>`<div class="ai"><span class="small">${esc(a.month)}</span><b>${esc(a.name)}</b>${a.current?'<span class="flag" style="background:var(--red);color:#fff">이번 달</span>':''}</div>`).join('')+`<span class="small">${esc(G.nextNote)}</span>`;
 render();
 /* ---------- 다른 사이트에 넣었을 때: 높이를 부모 페이지에 알려 iframe 높이를 자동으로 ---------- */
 if(window.parent!==window){

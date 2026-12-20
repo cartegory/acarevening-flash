@@ -480,7 +480,7 @@ html.embed .below{display:none}
   window.__blinkMute = () => { if (blinkG && blinkOn) blinkG.gain.setTargetAtTime(soundOn ? 0.9 : 0, actx.currentTime, 0.05); };
   window.__blinkStop = () => blinkStop();
   window.__blink = () => ({ on: blinkOn, playing: !!blinkSrc, gain: blinkG && +blinkG.gain.value.toFixed(2), level: EN && (() => { const a = new Float32Array(EN.meter.fftSize); EN.meter.getFloatTimeDomainData(a); return +Math.max(...a.map(Math.abs)).toFixed(3); })() });   /* 점검용 */
-  window.__sound = () => CN && [CN.pan ? +CN.pan.pan.value.toFixed(2) : null, Math.round(CN.head.frequency.value)];   /* 점검용 */
+  window.__sound = () => CN && [CN.pan ? +CN.pan.pan.value.toFixed(2) : null, Math.round(CN.head.frequency.value), soundOutside, +CN.out.gain.value.toFixed(2)];   /* 점검용 */
   function soundCenter(){ if (!actx) return; const t = actx.currentTime; [CN, EN].forEach(n => { if (!n) return; if (n.pan) n.pan.pan.setTargetAtTime(0, t, 0.1); n.head.frequency.setTargetAtTime(20000, t, 0.1); }); }
   /* 내리면 차 밖에서 듣는 소리(창문 밖)로 바꾸고, 다시 타면 고른 모드로 돌아온다. 고른 모드는 저장된 그대로 */
   let soundOutside = false;
@@ -1098,7 +1098,8 @@ html.embed .below{display:none}
   exitV.addEventListener('play', () => {
     outV.pause(); outV.currentTime = 0.5 / FPS;
     const watch = () => {
-      if (!exitV.classList.contains('on')) return;
+      /* 내리기 영상은 첫 장면이 그려진 뒤에야 'on'이 붙는다(번쩍임 방지). 'on' 대신 내리는 중(leaving)인지로 본다 (2026-12-17) */
+      if (!leaving) return;
       if (exitV.currentTime >= DOOR_SLAM) { windowSound(true, true); return; }
       requestAnimationFrame(watch);
     };
