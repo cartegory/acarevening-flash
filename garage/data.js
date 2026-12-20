@@ -28,7 +28,6 @@ window.GARAGE = {
     { id: '149', name: '폴라 화이트', en: 'Polar White', code: '149', glasurit: 'MB-149', hex: '#f4f4f2' },
     { id: '189', name: '블랙 오팔', en: 'Black Opal Met', code: '189', glasurit: 'MB-189', hex: '#283240' },
     { id: '269', name: '브릴리언트 에메랄드', en: 'Brilliant Emerald Mica', code: '269', glasurit: 'MB-269', hex: '#1a2f3b' },
-    { id: '272', name: '사이프러스', en: 'Cypress Met', code: '272', glasurit: 'MB-272', hex: '#233b3d' },
     { id: '339', name: '로열 인디고', en: 'Royal Indigo Met', code: '339', glasurit: 'MB-339', hex: '#22253a' },
     { id: '366', name: '아주어 블루', en: 'Azure Blue Met', code: '366', glasurit: 'MB-366', hex: '#161f3e' },
     { id: '572', name: '루비', en: 'Ruby Met', code: '572', glasurit: 'MB-572', hex: '#52222c' },

@@ -58,6 +58,7 @@ a{color:inherit}
 .chip span{font-family:Archivo,sans-serif;font-stretch:80%;font-size:13px;color:var(--mute)}
 .chip[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:2px}
 .flag{display:inline-block;background:var(--yel);color:#141312;font-family:Pretendard,sans-serif;font-size:12px;font-weight:700;padding:0 6px;border-radius:3px;margin-left:4px}
+@media(max-width:960px){.chips{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 8px}.chip b{font-size:12.5px}.chip span,.chip small{font-size:11px}}
 @media(max-width:600px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.soon{grid-column:auto!important}}
 .ctrls{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:22px 26px}
 .ctrls h2{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:10px;letter-spacing:-.01em}
