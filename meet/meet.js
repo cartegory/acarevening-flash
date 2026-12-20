@@ -162,12 +162,13 @@ $('#acmForm').addEventListener('submit',function(e){
     var tries=0;
     (function ready(){
       if(done)return;var w,d;try{w=fr.contentWindow;d=fr.contentDocument}catch(e){}
-      var f=d&&d.querySelector('#post_form');
-      if(!(f&&w&&w.FroalaEditor&&d.querySelector('#post_body'))){if(++tries>40)return manual('frame not ready');return setTimeout(ready,250)}
+      var f=d&&d.querySelector('#post_form'),ed=null;
+      try{(w.FroalaEditor.INSTANCES||[]).forEach(function(x){if(x&&x.html&&x.el&&(x.el.id==='post_body'||x.$oel&&x.$oel[0]&&x.$oel[0].id==='post_body'))ed=x})}catch(e){}
+      if(!(f&&ed)){if(++tries>60)return manual('frame not ready');return setTimeout(ready,250)}
       setTimeout(function(){
         try{
           f.querySelector('input[name=subject]').value=subj;
-          w.FroalaEditor('#post_body').html.set(html);
+          ed.html.set(html);
           var b=[].filter.call(d.querySelectorAll('a,button'),function(x){return x.textContent.trim()==='작성'})[0];
           if(!b)return manual('no button');b.click();
         }catch(err){return manual('fill: '+err.message)}
