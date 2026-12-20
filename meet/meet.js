@@ -67,11 +67,12 @@ function links(html){
   return out.slice(0,CFG.max);
 }
 
-var POSTS=[],filter='up',q='';
+var POSTS=[],filter='up',q='',WRITE='';
 function load(){
   var ck='acm-cache-v1';
   try{var c=JSON.parse(sessionStorage.getItem(ck));if(c&&Date.now()-c.t<120000){POSTS=c.p.map(function(p){p.d=new Date(p.d);return p});render();return}}catch(e){}
   fetch(CFG.board,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
+    try{var wd=new DOMParser().parseFromString(h,'text/html'),wa=wd.querySelector('a[href*="bmode=write"]');if(wa)WRITE=new URL(wa.getAttribute('href'),location.origin+CFG.board).href;try{sessionStorage.setItem('acm-write',WRITE)}catch(e){}}catch(e){}
     var L=links(h);if(!L.length){POSTS=[];render();return}
     var out=[],i=0;
     function next(){
@@ -131,7 +132,7 @@ $('#acmForm').addEventListener('submit',function(e){
   e.preventDefault();
   var g=function(id){return $(id).value.trim()},mx=g('#acmMax');
   var t='날짜: '+g('#acmDate')+'\n시간: '+g('#acmTime')+'\n주소: '+g('#acmAddr')+'\n모이는 차: '+g('#acmCars')+'\n인원: '+(mx==='0'?'제한 없음':mx)+'\n분위기: '+g('#acmMood')+'\n닉네임: '+g('#acmName')+'\n내 차: '+g('#acmMy')+'\n메모: '+g('#acmMemo').replace(/\n/g,' ');
-  var go=function(){toast('복사했어요. 글쓰기 창 본문에 붙여 넣어 주세요');setTimeout(function(){location.href=CFG.write},900)};copy(t).then(go,go);
+  var go=function(){toast('복사했어요. 글쓰기 창 본문에 붙여 넣어 주세요');setTimeout(function(){var w=WRITE;try{w=w||sessionStorage.getItem('acm-write')}catch(e){}location.href=w||CFG.write},900)};copy(t).then(go,go);
 });
 load();
 })();
