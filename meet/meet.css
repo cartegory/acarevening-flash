@@ -1,0 +1,82 @@
+#acm{--bg:#fff;--ink:#141312;--mute:#6b6760;--line:#e6e3dd;--soft:#f5f3ef;--hover:#faf9f7;--red:#d42a1f;color:var(--ink);font:15px/1.5 Pretendard,system-ui,sans-serif;background:var(--bg)}
+#acm *{box-sizing:border-box;min-width:0}
+#acm button,#acm input,#acm select,#acm textarea{font:inherit;color:inherit}
+#acm button{cursor:pointer;background:none;border:0;padding:0}
+#acm svg{display:block}
+#acm h1,#acm h2{letter-spacing:normal}
+#acm :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#acm .acm-page{max-width:1000px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,600px) 320px;gap:28px;justify-content:center;align-items:start}
+#acm .acm-tl{border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:60vh}
+@media(max-width:960px){#acm .acm-page{grid-template-columns:minmax(0,600px)}#acm .acm-side{display:none}}
+@media(max-width:640px){#acm .acm-page{padding:0}#acm .acm-tl{border:0}}
+#acm .acm-colhead{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#acm .acm-t{padding:12px 16px 4px;display:flex;align-items:baseline;gap:10px}
+#acm h1{margin:0;font-family:Archivo,sans-serif;font-weight:900;font-size:26px;line-height:1;color:var(--ink)}
+#acm .acm-t span{font-size:13px;color:var(--mute)}
+#acm .acm-tabs{display:flex}
+#acm .acm-tabs button{flex:1;min-height:50px;font-weight:600;color:var(--mute);position:relative}
+#acm .acm-tabs button:hover{background:var(--hover)}
+#acm .acm-tabs button.on{color:var(--ink);font-weight:800}
+#acm .acm-tabs button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:4px;background:var(--ink)}
+#acm .acm-compose{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 16px 10px;border-bottom:1px solid var(--line);margin:0}
+#acm .acm-av{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:12px;flex:none}
+#acm .acm-av.ghost{background:var(--soft);color:var(--mute)}
+#acm .acm-compose textarea{border:0;background:none;resize:none;width:100%;font-size:19px;line-height:1.4;padding:8px 0;min-height:44px;outline:0;box-shadow:none}
+#acm .acm-fields{display:grid;grid-template-columns:1.35fr 1.15fr 1fr .95fr;gap:6px;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+#acm .acm-fields label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 10px;min-height:38px;font-size:13px;color:var(--mute);margin:0}
+#acm .acm-fields label:focus-within{border-color:var(--ink);color:var(--ink)}
+#acm .acm-fields svg{flex:none;width:16px;height:16px}
+#acm .acm-fields input,#acm .acm-fields select{border:0;background:none;width:100%;font-size:14px;color:var(--ink);outline:0;padding:0;min-height:36px;height:auto;box-shadow:none}
+@media(max-width:560px){#acm .acm-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#acm .acm-crow{display:flex;align-items:center;gap:12px;padding-top:10px}
+#acm .acm-crow small{color:var(--mute);font-size:12px;margin-right:auto}
+#acm .acm-go{background:var(--ink);color:#fff;border-radius:999px;padding:0 20px;min-height:38px;font-weight:800;flex:none}
+#acm .acm-post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 16px 4px;border-bottom:1px solid var(--line);transition:background .15s,opacity .3s}
+#acm .acm-post:hover{background:var(--hover)}
+#acm .acm-pinline{grid-column:2;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:-6px}
+#acm .acm-pinline svg{width:14px;height:14px}
+#acm .acm-l1{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+#acm .acm-l1 b{font-weight:800}
+#acm .acm-l1 .sub{color:var(--mute)}
+#acm .acm-badge{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;transform:translateY(2px)}
+#acm .acm-badge svg{width:10px;height:10px}
+#acm .acm-official{font-size:12px;font-weight:700;color:var(--red)}
+#acm .acm-text{margin:2px 0 10px;white-space:pre-line}
+#acm .acm-wo{border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;display:block;color:inherit;text-decoration:none}
+#acm .acm-wo .bar{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-bottom:1px solid var(--line);font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:12px;color:var(--mute);letter-spacing:.04em}
+#acm .acm-post.pin .acm-wo{border-color:var(--red)}
+#acm .acm-post.pin .acm-wo .bar{background:var(--red);color:#fff;border-color:var(--red)}
+#acm .acm-spec{display:grid;grid-template-columns:1.1fr .8fr 1fr 1fr}
+#acm .acm-spec div{padding:10px 14px;border-right:1px solid var(--line)}
+#acm .acm-spec div:last-child{border-right:0}
+#acm .acm-spec small{display:block;font-size:11px;color:var(--mute);font-family:"Archivo Narrow",sans-serif;letter-spacing:.06em}
+#acm .acm-spec b{font-size:14px;line-height:1.3;display:block;font-weight:700}
+#acm .acm-spec .big{font-family:Archivo,sans-serif;font-size:24px;line-height:1.05;font-weight:900}
+@media(max-width:560px){#acm .acm-spec{grid-template-columns:repeat(2,minmax(0,1fr))}#acm .acm-spec div:nth-child(2){border-right:0}#acm .acm-spec div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+#acm .acm-done{position:absolute;right:12px;top:4px;font-family:Archivo,sans-serif;font-weight:900;font-size:13px;color:var(--mute);border:1.5px solid var(--mute);border-radius:4px;padding:0 6px;transform:rotate(-6deg)}
+#acm .acm-post.past{opacity:.6}
+#acm .acm-post.past:hover,#acm .acm-post.past:focus-within{opacity:1}
+#acm .acm-acts{display:flex;gap:28px;margin:4px 0 0 -8px}
+#acm .acm-acts a,#acm .acm-acts button{display:flex;align-items:center;gap:4px;min-height:40px;padding:0 8px;border-radius:999px;color:var(--mute);font-size:13px;text-decoration:none}
+#acm .acm-acts svg{width:19px;height:19px}
+#acm .acm-acts a:hover,#acm .acm-acts button:hover{background:var(--soft);color:var(--ink)}
+#acm .acm-empty{padding:40px 16px;text-align:center;color:var(--mute)}
+#acm .acm-side{position:sticky;top:12px;display:grid;gap:14px;padding-top:12px}
+#acm .acm-search{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:0 16px;min-height:44px;color:var(--mute);margin:0}
+#acm .acm-search input{border:0;background:none;outline:0;width:100%;font-size:15px;color:var(--ink);box-shadow:none}
+#acm .acm-box{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#acm .acm-box h2{font-size:19px;font-weight:800;margin:0;padding:12px 16px 4px;color:var(--ink)}
+#acm .acm-row{display:block;padding:10px 16px;text-decoration:none;color:inherit}
+#acm .acm-row:hover{background:var(--hover)}
+#acm .acm-row small{display:block;font-size:12px;color:var(--mute)}
+#acm .acm-row b{font-size:15px}
+#acm .acm-rule{font-size:13px;color:var(--mute);margin:0;padding:4px 16px 14px 34px}
+#acm .acm-rule li{margin:4px 0}
+#acm.mini .acm-page{grid-template-columns:minmax(0,760px)}#acm.mini .acm-side,#acm.mini .acm-compose,#acm.mini .acm-tabs{display:none}#acm.mini .acm-colhead{position:static}#acm.mini .acm-t{padding:16px}
+#acm .acm-more{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+#acm .acm-minifoot{display:flex;gap:8px;justify-content:center;padding:18px 16px 24px}
+#acm .acm-minifoot .acm-go{display:inline-flex;align-items:center;text-decoration:none}
+#acm .acm-ghost{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:0 20px;min-height:38px;font-weight:800;color:var(--ink);text-decoration:none}
+#acm .acm-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9999}
+#acm .acm-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#acm *{transition:none!important}}
