@@ -143,7 +143,7 @@ $('#acmForm').addEventListener('submit',function(e){
   busy=true;btn.disabled=true;btn.textContent='보내는 중…';
   var fr=null,done=false;
   function finish(ok,msg){if(done)return;done=true;busy=false;btn.disabled=false;btn.textContent=label;if(fr&&ok)fr.remove();toast(msg);if(ok){$('#acmForm').reset();$('#acmDate').value=ymd(new Date(today.getTime()+864e5));$('#acmTime').value='21:00';$('#acmMe').textContent='나';$('#acmMe').classList.add('ghost');try{sessionStorage.removeItem('acm-cache-v1')}catch(e){}load()}}
-  function manual(){ // 숨긴 창으로 안 되면: 내용 복사 후 아임웹 글쓰기 화면으로
+  function manual(why){try{console.warn('[MEET] manual:',why)}catch(e){} // 숨긴 창으로 안 되면: 내용 복사 후 아임웹 글쓰기 화면으로
     done=true;busy=false;btn.disabled=false;btn.textContent=label;if(fr)fr.remove();
     var go=function(){toast('복사했어요. 글쓰기 창 본문에 붙여 넣어 주세요');setTimeout(function(){location.href=WRITE||CFG.board},900)};copy(t).then(go,go);
   }
@@ -153,7 +153,7 @@ $('#acmForm').addEventListener('submit',function(e){
   }
   getBoard().then(function(h){
     findWrite(h);var before=ids(h);
-    if(!WRITE)return manual();
+    if(!WRITE)return manual('no write link');
     fr=document.createElement('iframe');
     fr.setAttribute('sandbox','allow-scripts allow-forms allow-same-origin allow-popups');
     fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
@@ -163,14 +163,14 @@ $('#acmForm').addEventListener('submit',function(e){
     (function ready(){
       if(done)return;var w,d;try{w=fr.contentWindow;d=fr.contentDocument}catch(e){}
       var f=d&&d.querySelector('#post_form');
-      if(!(f&&w&&w.FroalaEditor&&d.querySelector('#post_body'))){if(++tries>40)return manual();return setTimeout(ready,250)}
+      if(!(f&&w&&w.FroalaEditor&&d.querySelector('#post_body'))){if(++tries>40)return manual('frame not ready');return setTimeout(ready,250)}
       setTimeout(function(){
         try{
           f.querySelector('input[name=subject]').value=subj;
           w.FroalaEditor('#post_body').html.set(html);
           var b=[].filter.call(d.querySelectorAll('a,button'),function(x){return x.textContent.trim()==='작성'})[0];
-          if(!b)return manual();b.click();
-        }catch(err){return manual()}
+          if(!b)return manual('no button');b.click();
+        }catch(err){return manual('fill: '+err.message)}
         var n=0;
         (function poll(){
           if(done)return;n++;
@@ -181,7 +181,7 @@ $('#acmForm').addEventListener('submit',function(e){
         })();
       },600);
     })();
-  }).catch(manual);
+  }).catch(function(err){manual('board: '+(err&&err.message))});
 });
 load();
 })();
