@@ -185,10 +185,6 @@ if(/[?&]hero=0/.test(location.search))document.documentElement.classList.add('no
   </div>
 </section>
 
-<section class="reads"><div class="wrap">
-  <h2>이 조합과 함께 읽기</h2>
-  <div class="cards" id="reads"></div>
-</div></section>
 
 <section class="arch"><div class="wrap">
   <form class="req" id="req" autocomplete="off">
@@ -358,7 +354,7 @@ function renderReads(){
   const keys=['always','wheel:'+st.wheel];
   let list=G.articles.filter(a=>keys.includes(a.when));
   for(const a of G.articles){if(list.length>=3)break;if(!list.includes(a))list.push(a)}
-  $('#reads').innerHTML=list.slice(0,3).map(a=>{
+  if($('#reads'))$('#reads').innerHTML=list.slice(0,3).map(a=>{
     const inner=`<div class="cover" style="background:${COV[a.series]||'#141312'}"><span class="k">${esc(a.series)}</span><h3>${esc(a.title)}</h3></div><p>${esc(a.teaser)}</p>`;
     const ok=/^https:\/\//.test(a.url||'');
     return ok?`<a class="card link" href="${esc(a.url)}" target="_blank" rel="noopener">${inner}<span class="go">읽으러 가기 →</span></a>`:`<div class="card">${inner}</div>`;
