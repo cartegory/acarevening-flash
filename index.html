@@ -149,8 +149,8 @@ html.embed .below{display:none}
   <div class="vbox" id="outBox"></div><span id="lidTip">트렁크를 눌러 보세요</span>
   <div id="trunk" aria-label="트렁크">
     <div class="vbox" id="trunkBox">
-      <video id="trunkIn" src="garage/assets/trunk/in.mp4" playsinline preload="auto"></video>
-      <video id="trunkOut" src="garage/assets/trunk/out.mp4" playsinline preload="auto"></video>
+      <video id="trunkIn" src="garage/assets/trunk/in.mp4" muted playsinline preload="auto"></video>
+      <video id="trunkOut" src="garage/assets/trunk/out.mp4" muted playsinline preload="auto"></video>
       <img class="scene" id="trunkRear" src="garage/assets/trunk/rear.jpg" alt="" draggable="false">
       <img class="scene" id="trunkScene" src="garage/assets/trunk/scene.jpg" alt="쿠션 2개와 모자, 방향제가 실린 트렁크" draggable="false">
       <button class="tspot" type="button" data-img="garage/assets/trunk/pop-cap.png" style="left:34%;top:66%;width:10.2%;height:23.4%" aria-label="모자 들어 보기"><span>모자</span></button>
@@ -159,12 +159,12 @@ html.embed .below{display:none}
     <button class="tb drop" type="button" id="trunkDrop">내려놓기</button>
     <button class="tb close" type="button" id="trunkClose">트렁크 닫기</button>
   </div>
-  <video id="film" src="assets/enter.mp4" playsinline preload="auto"></video>
+  <video id="film" src="assets/enter.mp4" muted playsinline preload="auto"></video>
   <video id="lookL" src="assets/look-left.mp4" muted playsinline preload="auto"></video>
   <video id="lookR" src="assets/look-right.mp4" muted playsinline preload="auto"></video>
   <video id="rearL" src="assets/rear-left.mp4" muted playsinline preload="auto"></video><!-- 왼쪽 뒤: 문 → 뒷문 (2026-12-11 ①번 영상) -->
   <video id="rearR" src="assets/rear-right.mp4" muted playsinline preload="auto"></video><!-- 오른쪽 뒤: 조수석 문 → 뒷문 (2026-12-11) -->
-  <video id="exit" src="assets/exit.mp4" playsinline preload="auto"></video>
+  <video id="exit" src="assets/exit.mp4" muted playsinline preload="auto"></video>
   <img id="hold" class="still" draggable="false" src="assets/last.jpg" alt="W202 운전석에서 본 실내 정면">
   <video id="approach" src="assets/approach.mp4" muted playsinline preload="auto"></video><!-- 정면에서 오디오로 다가가는 영상 (2026-12-11) -->
   <video id="approachBack" src="assets/approach-back.mp4" muted playsinline preload="auto"></video><!-- 같은 영상을 거꾸로: 오디오에서 정면으로 물러난다 -->
@@ -207,6 +207,31 @@ html.embed .below{display:none}
   let soundOn = true;
   hint.textContent = D.outside.hint;
 
+  /* 2026-12-22 끊김·딜레이 정리
+     ① 아이폰은 소리 있는 영상이 재생을 시작하면 다른 소리(노래)를 멈춘다 → 내리거나 트렁크를 열면 노래가 끊겼다.
+        영상은 모두 소리 없이 재생하고, 문·트렁크 소리는 떼어 둔 파일(assets/sfx)을 Web Audio로 영상에 맞춰 낸다.
+     ② 전환 영상과 노래를 미리 통째로 받아 두어(BLOB) 재생 중 받느라 멈칫하거나, 버튼을 누르고 받느라 늦게 나오는 일을 없앤다 */
+  const BLOB = {};
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   /* 아이폰 무음 스위치와 상관없이 소리가 나게 */
+  const VS = {}, VSN = ['enter', 'exit', 'trunk-in', 'trunk-out'], vsLive = new Set();
+  function ac(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state !== 'running') actx.resume(); } catch (e) {} return actx; }
+  function vsLoad(){
+    if (!ac()) return;
+    VSN.forEach(k => { if (VS[k] !== undefined) return; VS[k] = null;
+      fetch('assets/sfx/' + k + '.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => actx.decodeAudioData(b, ok, no))).then(d => { VS[k] = d; }).catch(() => { delete VS[k]; }); });
+  }
+  function vSound(v, k){
+    if (!soundOn || !ac() || !VS[k]) return;
+    const off = Math.max(0, v.currentTime); if (off >= VS[k].duration) return;
+    const src = actx.createBufferSource(); src.buffer = VS[k]; src.playbackRate.value = v.playbackRate || 1;
+    src.connect(actx.destination); src.start(0, off); vsLive.add(src);
+    const stop = () => { if (v.ended) return; try { src.stop(); } catch (e) {} };   /* 영상이 중간에 멈추면 소리도 멈춘다 */
+    v.addEventListener('pause', stop, { once: true });
+    src.onended = () => { vsLive.delete(src); v.removeEventListener('pause', stop); };
+  }
+  window.__vsStop = () => vsLive.forEach(s => { try { s.stop(); } catch (e) {} });
+  window.__vs = () => Object.fromEntries(VSN.map(k => [k, !!VS[k]]));   /* 점검용 */
+
   /* 영상이 새 장면을 실제로 화면에 그린 뒤에 cb를 부른다. 그 전에 보이게 하면 그 영상이 마지막에 멈춰 있던
      다른 장면이 잠깐 번쩍 보인다 (2026-12-16 깜빡임 정리). 오래 걸리면 0.8초 뒤에라도 부른다 */
   function vFrame(v, cb){
@@ -220,7 +245,7 @@ html.embed .below{display:none}
   go.hidden = true; /* 타기는 아래 '0. 바깥' 에서: 360°로 둘러보다 차를 누르면 탄다 */
   film.addEventListener('ended', end);
   sound.addEventListener('click', () => {
-    soundOn = !soundOn; film.muted = !soundOn; document.getElementById('exit').muted = !soundOn; document.getElementById('music').muted = !soundOn;
+    soundOn = !soundOn; document.getElementById('music').muted = !soundOn; if (!soundOn && window.__vsStop) window.__vsStop();
     if (window.__engMute) window.__engMute();
     if (window.__blinkMute) window.__blinkMute();
     sound.textContent = soundOn ? '소리 켜짐' : '소리 꺼짐';
@@ -255,9 +280,9 @@ html.embed .below{display:none}
     /* 끝까지 돌아가지 않았으면 먼저 문 쪽으로 마저 고개를 돌린 뒤 내린다 */
     const leave = () => {
       looking = false;
-      exitV.muted = !soundOn; exitV.currentTime = 0;
+      exitV.currentTime = 0;
       const start = () => vFrame(exitV, () => { exitV.classList.add('on'); [lookL, lookR, $('rearL'), $('rearR')].forEach(v => v.classList.remove('on')); hold.classList.remove('on'); });
-      exitV.play().then(start).catch(() => { exitV.muted = true; exitV.play().then(start).catch(toGarage); });
+      exitV.play().then(() => { vSound(exitV, 'exit'); start(); }).catch(toGarage);
     };
     if (wrap(pos) > -0.995) {
       target = pos - (wrap(pos) + 1); if (!raf) raf = requestAnimationFrame(tick);
@@ -296,6 +321,8 @@ html.embed .below{display:none}
     if (fxG) return fxG;
     fxG = actx.createGain(); fxG.gain.value = 1;
     /* 아이폰 무음 스위치에 막히지 않게 <audio>로 내보낸다 (시동 소리와 같은 방식) */
+    /* audioSession을 지원하면(아이폰 16.4+) 무음 스위치 걱정이 없으니 바로 내보낸다. <audio>로 내보내면 그 재생이 노래를 멈출 수 있다 */
+    if (navigator.audioSession) { fxG.connect(actx.destination); return fxG; }
     try { const md = actx.createMediaStreamDestination(), el = new Audio(); el.srcObject = md.stream; el.setAttribute('playsinline', ''); const pl = el.play(); if (pl) pl.catch(() => {}); fxG.connect(md); fxG._el = el; }
     catch (e) { fxG.connect(actx.destination); }
     return fxG;
@@ -419,7 +446,7 @@ html.embed .below{display:none}
     /* 아이폰은 무음 스위치가 켜져 있으면 Web Audio 소리를 막는다. 엔진 소리를 <audio>(미디어 재생)로 내보내면 무음 스위치와 상관없이 들린다 */
     const meter = c.createAnalyser(); meter.fftSize = 2048;
     let dest = c.destination;
-    try { const md = c.createMediaStreamDestination(), el = new Audio(); el.srcObject = md.stream; el.setAttribute('playsinline', ''); const pl = el.play(); if (pl) pl.catch(() => {}); dest = md; EN_EL = el; } catch (e) {}
+    if (!navigator.audioSession) try { const md = c.createMediaStreamDestination(), el = new Audio(); el.srcObject = md.stream; el.setAttribute('playsinline', ''); const pl = el.play(); if (pl) pl.catch(() => {}); dest = md; EN_EL = el; } catch (e) {}
     if (pan) g.connect(pan).connect(head).connect(dest); else g.connect(head).connect(dest);
     head.connect(meter);
     return EN = { g, pan, head, meter };
@@ -521,11 +548,12 @@ html.embed .below{display:none}
   }
   function playTrack(t){
     wireCar(); if (looking) soundAt(wrap(pos)); hint.classList.add('off'); clearTimeout(hintT);
-    if (current && current.n === t.n) { if (music.paused) music.play().catch(() => {}); else music.pause(); return; }
-    current = t; music.src = t.src; music.muted = !soundOn;
+    if (current && current.n === t.n) { if (music.paused) { try { actx.resume(); } catch (e) {} music.play().catch(() => {}); } else music.pause(); return; }
+    current = t; music.src = BLOB[t.src] || t.src; music.muted = !soundOn;
     if (t.radio) music.addEventListener('loadedmetadata', () => {
       if (music.duration > 60) music.currentTime = Math.random() * (music.duration - 60);
     }, { once: true });
+    try { actx.resume(); } catch (e) {}
     music.play().catch(() => {});
     nowText();
   }
@@ -950,9 +978,9 @@ html.embed .below{display:none}
     const settle = () => { if ((Math.abs(fOf(outV.currentTime) - REAR) > 1 || outV.seeking) && tries++ < 25) { opos = REAR; oseek(REAR); setTimeout(settle, 40); return; } play(); };
     const play = () => {
       fitAll(); trunk.className = 'show';
-      tIn.currentTime = 0; tIn.muted = !soundOn; tScene.classList.remove('on'); tOut.classList.remove('on');
+      tIn.currentTime = 0; tScene.classList.remove('on'); tOut.classList.remove('on');
       onFrame(tIn, () => tIn.classList.add('on'));
-      tIn.play().catch(() => { tIn.muted = true; tIn.play(); });
+      tIn.play().then(() => vSound(tIn, 'trunk-in')).catch(() => {});
     };
     requestAnimationFrame(turn);
     return true;
@@ -999,9 +1027,9 @@ html.embed .below{display:none}
     if (tstate !== 'inside') return;
     tDrop(() => {
       tstate = 'closing'; trunk.classList.remove('ready');
-      tOut.currentTime = 0; tOut.muted = !soundOn;
+      tOut.currentTime = 0;
       onFrame(tOut, () => { tOut.classList.add('on'); tScene.classList.remove('on'); });
-      tOut.play().catch(() => { tOut.muted = true; tOut.play(); });
+      tOut.play().then(() => vSound(tOut, 'trunk-out')).catch(() => {});
     });
   });
   tOut.addEventListener('ended', () => {
@@ -1062,8 +1090,7 @@ html.embed .below{display:none}
       film.style.transition = 'opacity .4s, transform 1s cubic-bezier(.45,0,.25,1)'; film.style.transform = 'none';
       setTimeout(() => {
         plainBox(film);
-        film.muted = !soundOn;
-        film.play().catch(() => { film.muted = true; film.play().catch(end); });
+        film.play().then(() => vSound(film, 'enter')).catch(end);
         setTimeout(() => windowSound(false), 2500);  /* 문을 열고 몸이 차 안으로 들어서는 때(영상 2.5초쯤)에 차 안 소리로 */
         busyOut = false;
       }, 1000);
@@ -1117,6 +1144,7 @@ html.embed .below{display:none}
   let primed = false;
   function prime(){
     if (primed) return; primed = true;
+    ac(); vsLoad();
     document.querySelectorAll('video').forEach(v => {
       if (v === outV && auto) return;
       const m = v.muted, t = v.currentTime; v.muted = true;
@@ -1126,6 +1154,32 @@ html.embed .below{display:none}
     });
     if (outV.readyState < 2) try { outV.load(); } catch (e) {}
   }
+  /* 미리 받기: 바깥에서 바로 쓰는 영상(타기·내리기·트렁크) → 차에 타면 데크 영상과 노래. 받은 영상은 쓰지 않는 동안에만 바꿔 끼운다 */
+  const pend = [];
+  const idleOut = () => outside && !busyOut && tstate === 'closed';
+  const freeV = v => v.paused && !['on', 'pre', 'warm'].some(c => v.classList.contains(c));
+  function grab(url, type, v){
+    return fetch(url).then(r => (r.ok ? r.arrayBuffer() : null)).then(b => {
+      if (!b) return; const u = URL.createObjectURL(new Blob([b], { type })); BLOB[url] = u; if (v) pend.push([v, u]);
+    }).catch(() => {});
+  }
+  async function grabAll(list){ for (const [u, t, v] of list) await grab(u, t, v); }
+  setInterval(() => {
+    for (let i = pend.length - 1; i >= 0; i--) {
+      const [v, u] = pend[i], deckV = v.id === 'approach' || v.id === 'approachBack';
+      if (!freeV(v) || !(deckV ? !inDeck : idleOut())) continue;
+      v.src = u; v.load(); pend.splice(i, 1);
+    }
+  }, 400);
+  const AP = $('approach'), APB = $('approachBack'), TIN = $('trunkIn'), TOUT = $('trunkOut');
+  let grabbedIn = false;
+  setTimeout(() => grabAll([film, exitV, TIN, TOUT].map(v => [v.getAttribute('src'), 'video/mp4', v])), 2500);
+  setInterval(() => {
+    if (grabbedIn || !document.documentElement.classList.contains('inside')) return; grabbedIn = true;
+    grabAll([AP, APB].map(v => [v.getAttribute('src'), 'video/mp4', v]).concat((A.tracks || []).filter(t => !t.radio).map(t => [t.src, 'audio/mpeg'])));
+  }, 1000);
+  addEventListener('pointerup', () => { ac(); vsLoad(); }, true);
+  addEventListener('touchend', () => { ac(); vsLoad(); }, { capture: true, passive: true });
   addEventListener('touchstart', prime, { capture: true, passive: true });
   addEventListener('pointerdown', prime, true);
   requestAnimationFrame(otick);
