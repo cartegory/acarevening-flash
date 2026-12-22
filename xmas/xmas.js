@@ -27,6 +27,34 @@
   var st = document.createElement('style');
   st.textContent = '@keyframes acarSwing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@media (prefers-reduced-motion:reduce){#acarWreath{animation:none!important}}';
   document.head.appendChild(st);
+  var inkCache = {};
+  // 로고 그림을 따로(교차 출처 허용으로) 불러 글자가 있는 칸을 잰다. 재기 전에는 리스를 숨겨 둔다
+  function inkBox(img) {
+    var key = img.currentSrc || img.src;
+    if (inkCache[key]) return inkCache[key] === 'wait' ? null : inkCache[key];
+    inkCache[key] = 'wait';
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      var nw = im.naturalWidth, nh = im.naturalHeight, box = [0, nw, 0, nh];
+      try {
+        var c = document.createElement('canvas'), sc = Math.min(1, 600 / nw);
+        c.width = Math.max(1, Math.round(nw * sc)); c.height = Math.max(1, Math.round(nh * sc));
+        var g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height);
+        var d = g.getImageData(0, 0, c.width, c.height).data, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+        for (var y = 0; y < c.height; y++) for (var xx = 0; xx < c.width; xx++) {
+          var i = (y * c.width + xx) * 4;
+          if (d[i + 3] > 40 && (d[i] + d[i + 1] + d[i + 2]) < 600) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        }
+        if (x1 > 0) box = [x0 / sc, (x1 + 1) / sc, y0 / sc, (y1 + 1) / sc];
+      } catch (e) { /* 못 읽으면 그림 전체를 글자 칸으로 본다 */ }
+      inkCache[key] = [box[0] / nw, box[1] / nw, box[2] / nh, box[3] / nh];
+      place();
+    };
+    im.onerror = function () { inkCache[key] = [0, 1, 0, 1]; place(); };
+    im.src = key;
+    return null;
+  }
   function place() {
     var logos = [].slice.call(document.querySelectorAll('img.normal_logo')).filter(function (i) { var r = i.getBoundingClientRect(); return r.width > 20 && r.height > 4; });
     if (!logos.length) { // 로고를 못 찾으면 화면 왼쪽 아래 구석
@@ -35,15 +63,19 @@
       return;
     }
     var img = logos[0], r = img.getBoundingClientRect();
-    // 글자 로고 PNG는 양옆에 투명 여백이 있어 실제 글자 폭(가운데 54%)의 오른쪽 끝에 붙인다
-    var ink = r.width * 0.54, right = r.left + r.width / 2 + ink / 2;
-    // 크기: PC 62px, 휴대폰처럼 로고가 작으면 로고 높이에 맞춰 줄임(최소 34px)
-    var w = Math.round(Math.max(34, Math.min(62, r.height * 0.52))), h = Math.round(w * 66 / 64);
-    var x = Math.min(right + 4, window.innerWidth - w - 6);
+    // 로고 그림 안에서 글자가 실제로 있는 칸(투명 여백 제외)을 재서 그 오른쪽 끝에 붙인다
+    var k = inkBox(img);
+    if (!k) { el.style.visibility = 'hidden'; if (!el.parentNode) document.body.appendChild(el); return; }
+    el.style.visibility = 'visible';
+    var inkR = r.left + k[1] * r.width, inkT = r.top + k[2] * r.height, inkB = r.top + k[3] * r.height;
+    var inkH = inkB - inkT;
+    // 크기: 글자 높이의 0.58배(PC 62px), 최소 28px·최대 62px
+    var w = Math.round(Math.max(28, Math.min(62, inkH * 0.58))), h = Math.round(w * 66 / 64);
+    var x = Math.min(inkR + w * 0.12, window.innerWidth - w - 4);
     el.style.position = 'absolute';
     el.style.width = w + 'px'; el.style.height = h + 'px';
     el.style.left = (x + window.scrollX) + 'px';
-    el.style.top = (r.top + window.scrollY + r.height / 2 - h * 0.6) + 'px';
+    el.style.top = ((inkT + inkB) / 2 + window.scrollY - h * 0.55) + 'px';
     el.style.bottom = 'auto';
     if (!el.parentNode) document.body.appendChild(el);
   }
