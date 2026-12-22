@@ -23,9 +23,9 @@
   el.setAttribute('role', 'img');
   el.setAttribute('aria-label', '크리스마스 리스');
   el.innerHTML = svg;
-  el.style.cssText = 'position:absolute;width:62px;height:64px;z-index:2147483000;pointer-events:none;transform-origin:50% 0;animation:acarSwing 3.2s ease-in-out infinite';
+  el.style.cssText = 'position:absolute;width:62px;height:64px;z-index:2147482990;pointer-events:none;transform-origin:50% 0;animation:acarSwing 3.2s ease-in-out infinite';
   var st = document.createElement('style');
-  st.textContent = '@keyframes acarSwing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@media (prefers-reduced-motion:reduce){#acarWreath{animation:none!important}}';
+  st.textContent = '@keyframes acarSwing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@media (prefers-reduced-motion:reduce){#acarWreath{animation:none!important}}html.acar-land #acarWreath{display:none!important}';
   document.head.appendChild(st);
   var inkCache = {};
   // 로고 그림을 따로(교차 출처 허용으로) 불러 글자가 있는 칸을 잰다. 재기 전에는 리스를 숨겨 둔다
