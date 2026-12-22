@@ -99,14 +99,14 @@ button{font:inherit;color:inherit}
 .pill{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.85);color:#141312;font-weight:700;font-size:14px;cursor:pointer}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.85);color:#141312;white-space:nowrap;pointer-events:none;transition:opacity .3s}
 .hint.off{opacity:0}
-.tip{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.85);color:#141312;text-align:center;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:auto}
-.tip.rot{flex-direction:row;gap:7px;text-align:left}
-.tip .txt{display:flex;flex-direction:column;gap:1px}
-.tip.on{opacity:1;visibility:visible}
-:has(> .tip.on) > .hint{opacity:0}
-.tip .phone{display:none;width:7px;height:11px;border:1.2px solid #141312;border-radius:2px;margin:0;flex:none;animation:tipRot 2s ease-in-out infinite}
-.tip.rot .phone{display:block}
-.tip b{font-size:9px;font-weight:700}.tip span{font-size:8.5px;font-weight:500}.tip span:empty{display:none}
+.ftip{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.85);color:#141312;text-align:center;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;pointer-events:auto}
+.ftip.rot{flex-direction:row;gap:7px;text-align:left}
+.ftip .txt{display:flex;flex-direction:column;gap:1px}
+.ftip.on{opacity:1;visibility:visible}
+:has(> .ftip.on) > .hint{opacity:0}
+.ftip .phone{display:none;width:7px;height:11px;border:1.2px solid #141312;border-radius:2px;margin:0;flex:none;animation:tipRot 2s ease-in-out infinite}
+.ftip.rot .phone{display:block}
+.ftip b{font-size:9px;font-weight:700}.ftip span{font-size:8.5px;font-weight:500}.ftip span:empty{display:none}
 @keyframes tipRot{0%,20%{transform:rotate(0)}45%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 .below{max-width:1240px;margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
 .below a{color:var(--ink)}
@@ -125,7 +125,7 @@ html.embed .below{display:none}
   .top{padding:8px 10px}.top img{height:14px;padding:6px 10px}
   .pill{min-height:30px;padding:0 12px;font-size:12px}
   .hint{bottom:8px;font-size:12px;padding:6px 12px}
-  .tip{bottom:8px;padding:3px 9px}.tip.rot{gap:5px}.tip b{font-size:7.5px}.tip span{font-size:7px}.tip .phone{width:5px;height:8px;border-width:1px}
+  .ftip{bottom:8px;padding:3px 9px}.ftip.rot{gap:5px}.ftip b{font-size:7.5px}.ftip span{font-size:7px}.ftip .phone{width:5px;height:8px;border-width:1px}
   #deck .back{left:10px;bottom:8px;min-height:30px;padding:0 12px;font-size:12px}
 }
 /* 트렁크 (2026-12-16): 뒷모습에서 뚜껑을 누르면 열리고, 모자·방향제를 들어 볼 수 있다 */
@@ -202,7 +202,7 @@ html.embed .below{display:none}
     <button id="sound" class="pill" type="button" aria-pressed="true">소리 켜짐</button>
   </div>
   <div id="hint" class="hint"></div>
-  <div id="tip" class="tip" role="status"><i class="phone" aria-hidden="true"></i><span class="txt"><b class="t1"></b><span class="t2"></span></span></div>
+  <div id="tip" class="ftip" role="status"><i class="phone" aria-hidden="true"></i><span class="txt"><b class="t1"></b><span class="t2"></span></span></div>
 </div>
 
 <div class="below">
