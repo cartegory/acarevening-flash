@@ -14,7 +14,7 @@ header{padding:28px 0 8px;display:flex;justify-content:space-between;align-items
 .logo{height:22px;width:auto;display:block}
 .tag{font-size:12px;color:var(--soft)}
 h1{font-weight:300;font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.05em;margin:28px 0 6px}
-.stage{position:relative;width:100%;height:100vh;background:#fff;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.stage{position:relative;width:100%;height:100vh;background:#fff url(img/poster.jpg) center/cover no-repeat;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
 .stage.drag{cursor:grabbing}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .stage #door{opacity:0;transition:opacity .25s}
@@ -31,14 +31,16 @@ footer{padding:40px 0 60px;font-size:12px;color:var(--soft)}
 </head>
 <body>
 <div class="stage" id="stage">
-  <video id="spin" src="vid/spin.mp4" muted playsinline preload="auto" poster="img/poster.jpg"></video>
-  <video id="door" src="vid/door.mp4" muted playsinline preload="auto"></video>
-  <video id="look" src="vid/look.mp4" muted playsinline preload="auto"></video>
-  <video id="trunk" src="vid/trunk.mp4" muted playsinline preload="auto"></video>
+  <video id="spin" data-v="spin" muted playsinline preload="auto" poster="img/poster.jpg"></video>
+  <video id="door" data-v="door" muted playsinline preload="auto"></video>
+  <video id="look" data-v="look" muted playsinline preload="auto"></video>
+  <video id="trunk" data-v="trunk" muted playsinline preload="auto"></video>
   <div class="hint" id="hint">끌어서 둘러보고, 차를 눌러 타 보세요</div>
   <button class="pill" id="doorBtn" style="display:none">내리기</button>
 </div>
 <script>
+// 휴대폰은 가벼운 영상(가로 960, 약 1/4 크기)을 쓴다 (2026-12-28 모바일에서 누르면 하얗게 되고 멈추던 문제)
+(function(){var m=matchMedia('(max-width:900px),(pointer:coarse)').matches;document.querySelectorAll('video[data-v]').forEach(function(v){v.src=(m?'vid/m/':'vid/')+v.dataset.v+'.mp4'})})();
 // 효과음 (W202처럼 Web Audio, 첫 터치 때 준비)
 let actx=null;const SFX={},SFXN={open:'door-open.mp3',close:'door-close.mp3',click:'trunk-click.mp3'};
 function audioInit(){if(actx){actx.resume&&actx.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C();
@@ -55,6 +57,11 @@ spin.addEventListener('loadedmetadata',()=>{N=Math.round(spin.duration*FPS)||410
 function show(fr){fr=((fr%N)+N)%N;f=fr;want=fr;if(!seeking)seekNow()}
 function seekNow(){if(want===null)return;seeking=true;spin.currentTime=(want+0.5)/FPS;want=null}
 spin.addEventListener('seeked',()=>{seeking=false;if(want!==null)seekNow()});
+let seekT0=0;const _sn=seekNow;seekNow=function(){seekT0=performance.now();_sn()};
+setInterval(()=>{if(seeking&&performance.now()-seekT0>900){seeking=false;if(want!==null)seekNow()}},300);
+// 아이폰은 preload를 무시한다: 처음 누르는 순간 모든 영상을 소리 없이 잠깐 재생했다 멈춰 받아 두게 한다
+let primed=false;function prime(){if(primed)return;primed=true;document.querySelectorAll('video').forEach(v=>{const t=v.currentTime;let p;try{p=v.play()}catch(e){return}const back=()=>{if(v.dataset.live)return;v.pause();if(v===spin){if(!seeking&&want===null)show(f)}else try{v.currentTime=t}catch(e){}};if(p&&p.then)p.then(back,()=>{});else back()})}
+addEventListener('touchstart',prime,{capture:true,passive:true});addEventListener('pointerdown',prime,true);
 function down(x){if(busy||trunkOpen)return;hint.dataset.used='1';if(inside){if(!stage.classList.contains('looking'))return;dragging=true;lastX=x;lacc=0;stage.classList.add('drag');return}dragging=true;lastX=x;stage.classList.add('drag')}
 function move(x){if(!dragging)return;if(inside){lacc+=(x-lastX)*LN/stage.clientWidth*1.2;lastX=x;const t=Math.trunc(lacc);if(t){lacc-=t;lshow(lf-t)}return}acc+=(x-lastX)*N/stage.clientWidth*0.9;lastX=x;const s=Math.trunc(acc);if(s){acc-=s;show(f+s)}}
 function up(){dragging=false;stage.classList.remove('drag')}
@@ -76,7 +83,7 @@ stage.addEventListener('pointerup',e=>{if(e.target===btn||inside||busy||trunkOpe
  if(x>.06&&x<.94&&y>.08&&y<.95)getIn()});
 async function openTrunk(){busy=true;btn.style.display='none';
  while(f!==TR){show(f<TR?f+1:f-1);await new Promise(r=>setTimeout(r,16))}
- await new Promise(r=>setTimeout(r,60));trunk.currentTime=0;stage.classList.add('trunkon');sfx('click');
+ await new Promise(r=>setTimeout(r,60));trunk.dataset.live='1';trunk.currentTime=0;stage.classList.add('trunkon');sfx('click');
  const done=new Promise(r=>trunk.addEventListener('ended',r,{once:true}));await trunk.play().catch(()=>{});await done;
  trunkOpen=true;busy=false;upd()}
 async function closeTrunk(){busy=true;btn.style.display='none';trunk.pause();const t0=trunk.currentTime,st=performance.now();
@@ -85,8 +92,8 @@ async function closeTrunk(){busy=true;btn.style.display='none';trunk.pause();con
 setInterval(upd,150);
 async function getIn(){if(inside||busy)return;busy=true;hint.style.opacity=0;btn.style.display='none';
  while(Math.min(f,N-f)>0){show(f<N/2?f-1:f+1);await new Promise(r=>setTimeout(r,16))}
- door.currentTime=0;const done=new Promise(r=>door.addEventListener('ended',r,{once:true}));sfx('open');await door.play().catch(()=>{});stage.classList.add('inside');inside=true;await done;
- lshow(LF);await new Promise(r=>setTimeout(r,120));stage.classList.add('looking');btn.textContent='내리기';busy=false;upd()}
+ door.dataset.live='1';door.currentTime=0;const done=new Promise(r=>door.addEventListener('ended',r,{once:true}));sfx('open');await door.play().catch(()=>{});stage.classList.add('inside');inside=true;await done;
+ look.dataset.live='1';lshow(LF);await new Promise(r=>setTimeout(r,120));stage.classList.add('looking');btn.textContent='내리기';busy=false;upd()}
 async function getOut(){busy=true;btn.style.display='none';while(lf!==LF){lshow(lf<LF?lf+1:lf-1);await new Promise(r=>setTimeout(r,30))}await new Promise(r=>setTimeout(r,80));stage.classList.remove('looking');door.pause();
  const t0=door.currentTime,st=performance.now();
  let slam=false;await new Promise(res=>{function step(){const t=t0-(performance.now()-st)/1000;if(!slam&&t<=0.17){slam=true;sfx('close')}if(t<=0){door.currentTime=0;res();return}door.currentTime=t;requestAnimationFrame(step)}step()});

@@ -104,13 +104,14 @@ html,body{margin:0;background:#fff}
   .acr header img,.acr footer img{filter:invert(1)}
   .acr .ph .tag{color:#55524d}
 }
+.acr a.home{display:inline-block;line-height:0}
 </style>
 </head>
 <body>
 <div class="acr" id="acr">
   <div class="bar" id="acrbar"></div>
   <header>
-    <img src="logo-ink.png" alt="A CAR EVENING">
+    <a class="home" href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a>
     <span class="hr"><button class="lat snd" id="acrSnd" type="button" aria-pressed="false">SOUND OFF</button><span class="lat" id="acrSeries"></span></span>
   </header>
   <div class="cover"><h1 id="acrTitle"></h1><div class="who"><b id="acrWho"></b></div></div>
@@ -119,7 +120,7 @@ html,body{margin:0;background:#fff}
   <div class="col spec"><dl id="acrSpec"></dl></div>
   <div id="acrBody"></div>
   <div class="col closing" id="acrClosing"></div>
-  <footer><img src="logo-ink.png" alt="A CAR EVENING"></footer>
+  <footer><a class="home" href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a></footer>
 </div>
 <script src="content.js"></script>
 <script>
@@ -154,7 +155,7 @@ html,body{margin:0;background:#fff}
     else{var p=A.photos[keys[0]]||{ratio:keys[0]==='@w211'?2.34:1.5};if((p.ratio||1.5)<1)w.className='wide solo';w.appendChild(photo(keys[0]))}
     return w;
   }
-  $('acrSeries').appendChild(document.createTextNode(A.series));
+  (function(){var a=document.createElement('a');a.href='https://www.acarevening.com/INTERVIEW';a.target='_top';a.style.color='inherit';a.style.textDecoration='none';a.textContent=A.series;$('acrSeries').appendChild(a)})();
   // 배경 음악: 들어오면 바로 재생 시도, 브라우저가 막으면 첫 터치·클릭·키 입력 때 시작
   (function(){
     if(!A.music) return;
