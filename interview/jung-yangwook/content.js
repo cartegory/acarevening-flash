@@ -2,7 +2,7 @@
    사진: src에 사진 주소를 넣으면 빈 칸 대신 사진이 들어갑니다. ratio는 칸 비율(가로/세로). */
 window.ARTICLE = {
   series: "INTERVIEW",
-  music: { src: "audio/free.mp3", loop: true, volume: 0.8 },  // DJ Nate – Free
+  music: { src: "audio/memory-gospel.mp3", loop: true, volume: 0.8 },  // Moby – Memory Gospel
   title: ["취향만큼은", "일찍 은퇴했다"],
   subject: "비주얼 디렉터 정양욱",
 
@@ -12,7 +12,7 @@ window.ARTICLE = {
   ],
 
   spec: [
-    ["NAME", "정양욱"],
+    ["NAME", "정양욱", "https://www.instagram.com/yahnnk/"],
     ["ROLE", "Visual Director"],
     ["BASE", "Seoul"],
     ["CAR", "Mercedes-Benz W211 E350"],

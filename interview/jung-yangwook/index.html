@@ -176,7 +176,7 @@ html,body{margin:0;background:#fff}
   $('acrWho').textContent=A.subject;
   A.lede.forEach(function(t){$('acrLede').appendChild(tx('p','',t))});
   var hr=row([A.hero]);hr.removeAttribute('class');$('acrHero').appendChild(hr.firstChild);if((A.photos[A.hero]||{}).ratio<1)$('acrHero').className='wide solo';
-  A.spec.forEach(function(s){var r=el('div','row');r.appendChild(el('dt','lat',s[0]));r.appendChild(tx('dd','',s[1]));$('acrSpec').appendChild(r)});
+  A.spec.forEach(function(s){var r=el('div','row');r.appendChild(el('dt','lat',s[0]));var dd=tx('dd','',s[2]?'':s[1]);if(s[2]){var a=document.createElement('a');a.className='ln';a.href=s[2];a.target='_blank';a.rel='noopener';a.textContent=s[1];dd.appendChild(a)}r.appendChild(dd);$('acrSpec').appendChild(r)});
   A.sections.forEach(function(s,i){
     var sec=el('section','col'),sh=el('div','sh');
     sh.appendChild(el('span','lat',String(i+1).padStart(2,'0')));sh.appendChild(el('h2','',s.head));sec.appendChild(sh);
