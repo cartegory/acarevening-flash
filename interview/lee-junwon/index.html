@@ -138,6 +138,8 @@ html,body{margin:0;background:#fff}
 .acr h2{font-family:var(--serif);font-weight:300;font-size:clamp(24px,3vw,34px);letter-spacing:-.035em}
 .acr .q{font-family:var(--serif);font-weight:500;font-size:15px;column-span:all;max-width:620px}
 .acr .a{columns:2;column-gap:44px}
+.acr .a.one,.acr .lede.one{columns:1}
+.acr .a.one p,.acr .lede.one p{max-width:640px}
 .acr .a p{font-family:var(--serif);font-weight:300;font-size:15px;line-height:1.95;padding-left:0;orphans:3;widows:3}
 .acr blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.6vw,30px);max-width:700px}
 .acr blockquote::before{width:100%;max-width:880px;background:var(--line)}
@@ -246,6 +248,7 @@ html,body{margin:0;background:#fff}
   $('acrWho').textContent=A.subject;
   if(!A.lede.length){$('acrLede').style.display='none'}
   A.lede.forEach(function(t){$('acrLede').appendChild(tx('p','',t))});
+  if(A.lede.join('').length<520)$('acrLede').className='col lede one';
   var hr=row([A.hero]);hr.removeAttribute('class');$('acrHero').appendChild(hr.firstChild);if((A.photos[A.hero]||{}).ratio<1)$('acrHero').className='wide solo';
   (function(){var f=photo(A.hero);$('acrHeroB').appendChild(f)})();
   A.spec.forEach(function(s){var r=el('div','row');r.appendChild(el('dt','lat',s[0]));var dd=tx('dd','',s[2]?'':s[1]);if(s[2]){var a=document.createElement('a');a.className='ln';a.href=s[2];a.target='_blank';a.rel='noopener';a.textContent=s[1];dd.appendChild(a)}r.appendChild(dd);$('acrSpec').appendChild(r)});
@@ -255,7 +258,7 @@ html,body{margin:0;background:#fff}
     var ph=s.photos||{};
     s.qa.forEach(function(qa,qi){
       var q=el('div','q');q.appendChild(el('span','lat','Q'));q.appendChild(el('span','',qa[0]));sec.appendChild(q);
-      var a=el('div','a');qa[1].forEach(function(p){a.appendChild(tx('p','',p))});sec.appendChild(a);
+      var a=el('div','a');qa[1].forEach(function(p){a.appendChild(tx('p','',p))});if(qa[1].join('').length<520)a.className='a one';sec.appendChild(a);
       (ph[qi]||[]).forEach(function(r){var w=row(r);w.style.marginLeft=w.style.marginRight='calc(50% - 50vw)';w.style.width='100vw';w.style.maxWidth='none';
         var inner=el('div','wide'+(w.className.indexOf('solo')>-1?' solo':''));inner.style.margin='0 auto';while(w.firstChild)inner.appendChild(w.firstChild);w.className='bleed';w.appendChild(inner);
         if(A.items&&r.indexOf(A.items.after)>-1){var fg=inner.querySelector('figure'),it=items(fg);if(it)fg.appendChild(it)}sec.appendChild(w)});
