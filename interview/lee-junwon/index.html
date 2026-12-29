@@ -166,6 +166,37 @@ html,body{margin:0;background:#fff}
 .acr blockquote{margin-top:clamp(36px,4.5vw,56px)}
 .acr .cover{border-bottom:0!important;background:linear-gradient(var(--ink),var(--ink)) center bottom/calc(100% - 48px) 1px no-repeat}
 .acr blockquote{max-width:none!important}
+
+/* 2026-12-29 자동차 스타일: 구분선 줄이고 핀스트라이프(굵은 선+가는 선 두 줄)로 */
+.acr{--pin:linear-gradient(var(--ink),var(--ink)) 0 0/100% 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 5px/100% 1px no-repeat}
+.acr .cover{background:linear-gradient(var(--ink),var(--ink)) center bottom/calc(100% - 48px) 1px no-repeat!important}
+.acr .sh{border-top:0!important;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 1px no-repeat;padding-top:16px!important}
+.acr .spec dl{border-top:0!important;background:var(--chip,#f3f2ef);padding:18px 22px 14px;border-radius:2px}
+.acr .spec .row{border-bottom:0!important;padding:7px 0 6px!important}
+.acr blockquote::before{display:none!important}
+.acr .credits{border-top:0!important}
+.acr .credits .row{border-bottom:0!important;padding:5px 0!important}
+@media (prefers-color-scheme:dark){.acr{--chip:#1e1d1b}}
+
+/* DATA 카드: 브로슈어 스펙 칸 */
+.acr .spec::before{display:none!important}
+.acr .spec dl{position:relative;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"name age project" "car car rides" "before before listens";column-gap:32px!important;row-gap:22px;padding:52px 30px 28px!important}
+.acr .spec dl::before{content:"DATA";position:absolute;left:30px;top:22px;font-family:"Archivo Variable",Archivo,sans-serif;font-stretch:72%;font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--ink)}
+.acr .spec .row{display:block!important;padding:0!important}
+.acr .spec dt{display:block;font-size:9.5px!important;letter-spacing:.16em;margin-bottom:6px}
+.acr .spec dd{font-size:15px!important;line-height:1.45;letter-spacing:-.02em}
+.acr .spec [data-k=NAME]{grid-area:name}.acr .spec [data-k=AGE]{grid-area:age}.acr .spec [data-k=PROJECT]{grid-area:project}
+.acr .spec [data-k=CAR]{grid-area:car}.acr .spec [data-k=RIDES]{grid-area:rides}.acr .spec [data-k=BEFORE]{grid-area:before}.acr .spec [data-k=LISTENS]{grid-area:listens}
+@media (max-width:640px){.acr .spec dl{grid-template-columns:1fr 1fr!important;grid-template-areas:"name age" "car car" "before before" "rides listens" "project project";padding:46px 20px 22px!important;row-gap:18px;column-gap:20px!important}.acr .spec dl::before{left:20px;top:18px}}
+
+/* DATA 칸: 정양욱 기사와 같은 스펙 시트 */
+.acr .spec::before{display:none!important}
+.acr .spec dl{position:static!important;display:block!important;background:none!important;padding:0!important;border-radius:0!important;border-top:1px solid var(--ink)!important}
+.acr .spec dl::before{display:none!important}
+.acr .spec .row{display:grid!important;grid-template-columns:96px 1fr!important;gap:16px;padding:13px 0 12px!important;border-bottom:1px solid var(--line)!important;align-items:baseline}
+.acr .spec dt{font-size:10px!important;margin:0!important;letter-spacing:.14em}
+.acr .spec dd{font-size:14.5px!important;line-height:1.5}
+@media (max-width:640px){.acr .spec .row{grid-template-columns:76px 1fr!important}}
 </style>
 </head>
 <body>
@@ -263,7 +294,7 @@ html,body{margin:0;background:#fff}
   if(A.lede.join('').length<520)$('acrLede').className='col lede one';
   var hr=row([A.hero]);hr.removeAttribute('class');$('acrHero').appendChild(hr.firstChild);if((A.photos[A.hero]||{}).ratio<1)$('acrHero').className='wide solo';
   (function(){var f=photo(A.hero);$('acrHeroB').appendChild(f)})();
-  A.spec.forEach(function(s){var r=el('div','row');r.appendChild(el('dt','lat',s[0]));var dd=tx('dd','',s[2]?'':s[1]);if(s[2]){var a=document.createElement('a');a.className='ln';a.href=s[2];a.target='_blank';a.rel='noopener';a.textContent=s[1];dd.appendChild(a)}r.appendChild(dd);$('acrSpec').appendChild(r)});
+  A.spec.forEach(function(s){var r=el('div','row');r.setAttribute('data-k',s[0]);r.appendChild(el('dt','lat',s[0]));var dd=tx('dd','',s[2]?'':s[1]);if(s[2]){var a=document.createElement('a');a.className='ln';a.href=s[2];a.target='_blank';a.rel='noopener';a.textContent=s[1];dd.appendChild(a)}r.appendChild(dd);$('acrSpec').appendChild(r)});
   A.sections.forEach(function(s,i){
     var sec=el('section','col'),sh=el('div','sh');
     sh.appendChild(el('span','lat',String(i+1).padStart(2,'0')));sh.appendChild(el('h2','',s.head));sec.appendChild(sh);
