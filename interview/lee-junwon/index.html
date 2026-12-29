@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돌아온 패션학도 — 이준원</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<style>
+html,body{margin:0;background:#fff}
+.acr{
+  --ink:#141312; --body:#1f1d1b; --soft:#8a8783; --line:#e4e2df; --ph:#f4f3f1; --red:#d42a1f; --bg:#fff;
+  --col:600px; --wide:1080px;
+  background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  font-feature-settings:"tnum" 0; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+.acr *{box-sizing:border-box}
+.acr .lat{font-family:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:72%;font-variation-settings:"wdth" 72;letter-spacing:.14em;text-transform:uppercase;font-weight:500;font-variant-numeric:tabular-nums}
+.acr .bar{position:fixed;left:0;top:0;height:1px;width:0;background:var(--red);z-index:9}
+
+.acr header{max-width:var(--wide);margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.acr header img{height:18px;display:block}
+.acr header .lat{font-size:11px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.acr header .hr{display:flex;align-items:center;gap:22px}
+.acr .snd{all:unset;cursor:pointer;font-size:11px;color:var(--soft)}.acr .snd[aria-pressed=true]{color:var(--ink)}
+
+.acr .cover{max-width:var(--wide);margin:0 auto;padding:clamp(88px,14vw,168px) 24px clamp(56px,8vw,96px)}
+.acr h1{margin:0;font-weight:560;font-size:clamp(46px,8.4vw,104px);line-height:1.08;letter-spacing:-.052em;color:var(--ink)}
+.acr h1 span{display:block}
+.acr .who{margin-top:clamp(28px,4vw,44px);display:flex;gap:18px;align-items:baseline}
+.acr .who .lat{font-size:10.5px;color:var(--soft)}
+.acr .who b{font-weight:500;font-size:15px;letter-spacing:-.02em}
+
+.acr .col{max-width:calc(var(--col) + 48px);margin:0 auto;padding:0 24px}
+.acr .lede p{margin:0 0 1.1em;font-size:17px;line-height:1.9;letter-spacing:-.012em;color:var(--body)}
+.acr .lede p:first-child{font-size:clamp(19px,2.1vw,21px);line-height:1.78;letter-spacing:-.022em;font-weight:450;color:var(--ink)}
+
+.acr figure{margin:0}
+.acr .ph .dd{position:absolute;pointer-events:none;overflow:visible}
+.acr .ph .dd text{font-family:'acr-doodle',cursive;fill:#fff}
+.acr .ph .dd path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+
+.acr{overflow-x:clip}
+.acr .ph{position:relative;background:var(--ph);overflow:hidden}
+.acr .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.acr .ph .tag{position:absolute;left:14px;bottom:12px;font-size:9.5px;color:#b3b0ab}
+.acr figcaption{margin-top:12px;font-size:12px;line-height:1.6;color:var(--soft);letter-spacing:-.005em}
+.acr .wide{max-width:var(--wide);margin:clamp(64px,9vw,112px) auto;padding:0 24px}
+.acr .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acr .solo{max-width:calc(720px + 48px)}
+.acr .bleed{margin:clamp(56px,7vw,88px) 0}
+.acr .bleed .wide{padding:0 24px}
+.acr .ph img{opacity:0;transition:opacity .6s ease}.acr .ph img.on{opacity:1}
+
+.acr .spec{margin:0 auto clamp(72px,10vw,120px)}
+.acr .spec dl{margin:0;border-top:1px solid var(--ink)}
+.acr .spec .row{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:13px 0 12px;border-bottom:1px solid var(--line);align-items:baseline}
+.acr .spec dt{font-size:10px;color:var(--soft)}
+.acr .spec dd{margin:0;font-size:14.5px;letter-spacing:-.015em;color:var(--ink)}
+
+.acr section{margin:clamp(72px,10vw,128px) auto 0}
+.acr .sh{display:flex;gap:20px;align-items:baseline;padding-bottom:22px;margin-bottom:clamp(40px,5vw,56px);border-bottom:1px solid var(--ink)}
+.acr .sh .lat{font-size:11px;color:var(--red);letter-spacing:.06em}
+.acr h2{margin:0;font-size:clamp(23px,2.6vw,28px);font-weight:580;letter-spacing:-.04em;line-height:1.3}
+.acr .q{margin:clamp(44px,5vw,60px) 0 18px;display:grid;grid-template-columns:22px 1fr;font-size:15.5px;line-height:1.65;font-weight:600;letter-spacing:-.022em;color:var(--ink)}
+.acr .q:first-of-type{margin-top:0}
+.acr .q .lat{font-size:11px;letter-spacing:0;padding-top:4px;color:var(--ink)}
+.acr .a p{margin:0 0 1.15em;padding-left:22px;font-size:17px;line-height:1.92;letter-spacing:-.012em;color:var(--body)}
+.acr blockquote{margin:clamp(56px,7vw,80px) 0 0;padding:0;font-size:clamp(23px,2.9vw,30px);line-height:1.5;font-weight:300;letter-spacing:-.04em;color:var(--ink);position:relative}
+.acr blockquote::before{content:"";display:block;width:24px;height:1px;background:var(--ink);margin-bottom:28px}
+
+.acr .closing{margin-top:clamp(88px,12vw,144px)}
+.acr .closing p{margin:0 0 1.15em;font-size:17px;line-height:1.92;letter-spacing:-.012em;color:var(--body)}
+.acr .final{margin:clamp(56px,7vw,80px) 0 0;font-size:clamp(25px,3.3vw,34px);line-height:1.45;font-weight:500;letter-spacing:-.045em;color:var(--ink)}
+.acr .credits{margin:clamp(72px,9vw,104px) 0 0;border-top:1px solid var(--ink)}
+.acr .credits .row{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:13px 0 12px;border-bottom:1px solid var(--line);align-items:baseline}
+.acr .credits dt{font-size:10px;color:var(--soft)}
+.acr .credits dd{margin:0;font-size:13.5px;letter-spacing:-.01em}
+.acr a.ln{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
+.acr a.ln:hover{border-color:var(--ink)}
+.acr .ph.lab{container-type:inline-size}
+.acr .lb{position:absolute;color:rgba(255,255,255,.9);font-size:max(7.5px,1.25cqw);letter-spacing:.12em;white-space:nowrap;line-height:1.3;pointer-events:none;text-shadow:0 0 6px rgba(0,0,0,.35)}
+.acr .lb b{font-weight:500;margin-right:.7em;opacity:.65}
+.acr .car3{background:#fff}.acr .car3 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.acr .items{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.acr .items li{display:grid;grid-template-columns:22px 1fr;font-size:12px;line-height:1.6;letter-spacing:-.01em;color:var(--ink)}
+.acr .items li .lat{font-size:9.5px;padding-top:2px}
+.acr .items.spec li{grid-template-columns:64px 1fr}
+.acr .items li .nm{display:block;font-size:9.5px;margin-bottom:2px}
+.acr footer{max-width:var(--wide);margin:0 auto;padding:clamp(96px,12vw,144px) 24px 56px;display:flex;justify-content:center}
+.acr footer img{height:14px;display:block;opacity:.9}
+
+@media (max-width:640px){
+  .acr .pair{grid-template-columns:1fr;gap:10px}
+  .acr .lede p,.acr .a p,.acr .closing p{font-size:16px;line-height:1.88}
+  .acr .a p{padding-left:0}
+  .acr .q{grid-template-columns:18px 1fr;font-size:15px}
+  .acr .spec .row,.acr .credits .row{grid-template-columns:76px 1fr}
+  .acr .wide,.acr .bleed .wide{padding:0}
+  .acr .wide figcaption{padding:0 24px}
+  .acr .items{grid-template-columns:1fr;padding:0 24px}
+}
+@media (prefers-color-scheme:dark){
+  html,body{background:#0f0e0d}
+  .acr{--ink:#edebe7;--body:#d9d6d1;--soft:#86827c;--line:#2a2825;--ph:#1a1917;--bg:#0f0e0d}
+  .acr header img,.acr footer img{filter:invert(1)}
+  .acr .ph .tag{color:#55524d}
+}
+.acr a.home{display:inline-block;line-height:0}
+
+/* ── 브로슈어 판: 1990년대 자동차 브로슈어처럼 ── */
+.acr{--red:#141312;--serif:"Noto Serif KR","Nanum Myeongjo",serif}
+.acr header{max-width:1280px}
+.acr .hero-b{max-width:1280px;margin:28px auto 0;padding:0 24px}
+.acr .hero-b .ph{aspect-ratio:16/10!important}.acr .hero-b .ph img{object-position:50% 64%}
+.acr .cover{max-width:1280px;padding:clamp(40px,5vw,64px) 24px clamp(48px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;border-bottom:1px solid var(--ink);margin-bottom:clamp(56px,7vw,88px)}
+.acr h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.4vw,68px);line-height:1.18;letter-spacing:-.035em}
+.acr .who{margin:0;justify-self:end;flex-direction:column;align-items:flex-end;gap:6px}
+.acr .who b{font-family:var(--serif);font-weight:500;font-size:15px}
+.acr .who::before{content:"Interview";font-family:"Archivo Variable",Archivo,sans-serif;font-stretch:72%;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.acr .lede,.acr .closing,.acr section.col{max-width:calc(880px + 48px)}
+.acr .lede{columns:2;column-gap:44px}
+.acr .lede p{font-family:var(--serif);font-weight:300;font-size:15.5px;line-height:1.95;letter-spacing:-.01em;orphans:3;widows:3}
+.acr .lede p:first-child{font-family:var(--serif);font-size:15.5px;line-height:1.95;font-weight:500;letter-spacing:-.01em}
+.acr .lede p:first-child::first-letter{font-size:3.1em;float:left;line-height:.9;margin:.06em .1em 0 0;font-weight:500}
+.acr #acrHero{display:none}
+.acr .spec{max-width:calc(880px + 48px);margin-top:clamp(48px,6vw,72px)}
+.acr .spec::before{content:"Data";display:block;font-family:"Archivo Variable",Archivo,sans-serif;font-stretch:72%;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.acr .spec dl{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;border-top:1px solid var(--ink)}
+.acr .spec .row{grid-template-columns:72px 1fr;padding:10px 0 9px}
+.acr .spec dd{font-size:13px}
+.acr .sh{border-bottom:0;border-top:1px solid var(--ink);padding:14px 0 0;margin-bottom:clamp(36px,4vw,48px);justify-content:space-between;flex-direction:row-reverse}
+.acr .sh .lat{color:var(--soft);font-size:10.5px;letter-spacing:.14em}
+.acr h2{font-family:var(--serif);font-weight:300;font-size:clamp(24px,3vw,34px);letter-spacing:-.035em}
+.acr .q{font-family:var(--serif);font-weight:500;font-size:15px;column-span:all;max-width:620px}
+.acr .a{columns:2;column-gap:44px}
+.acr .a p{font-family:var(--serif);font-weight:300;font-size:15px;line-height:1.95;padding-left:0;orphans:3;widows:3}
+.acr blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.6vw,30px);max-width:700px}
+.acr blockquote::before{width:100%;max-width:880px;background:var(--line)}
+.acr .closing p{font-family:var(--serif);font-weight:300;font-size:15.5px;line-height:1.95;max-width:620px}
+.acr .final{font-family:var(--serif)!important;font-weight:300!important;font-size:clamp(24px,3vw,34px)!important;max-width:760px!important}
+.acr .credits{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.acr .wide{max-width:1280px}
+.acr .solo{max-width:calc(760px + 48px)}
+@media (max-width:760px){
+  .acr .cover{grid-template-columns:1fr}.acr .who{justify-self:start;align-items:flex-start}
+  .acr .lede,.acr .a{columns:1}
+  .acr .spec dl,.acr .credits{grid-template-columns:1fr}
+  .acr .hero-b{padding:0}.acr .hero-b .ph{aspect-ratio:4/5!important}
+}
+</style>
+</head>
+<body>
+<div class="acr" id="acr">
+  <div class="bar" id="acrbar"></div>
+  <header>
+    <a class="home" href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a>
+    <span class="hr"><button class="lat snd" id="acrSnd" type="button" aria-pressed="false">SOUND OFF</button><span class="lat" id="acrSeries"></span></span>
+  </header>
+  <div class="hero-b" id="acrHeroB"></div>
+  <div class="cover"><h1 id="acrTitle"></h1><div class="who"><b id="acrWho"></b></div></div>
+  <div class="col lede" id="acrLede"></div>
+  <div class="wide" id="acrHero"></div>
+  <div class="col spec"><dl id="acrSpec"></dl></div>
+  <div id="acrBody"></div>
+  <div class="col closing" id="acrClosing"></div>
+  <footer><a class="home" href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a></footer>
+</div>
+<script src="content.js"></script>
+<script>
+(function(){
+  var A=window.ARTICLE, $=function(id){return document.getElementById(id)};
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+  var n=0, L=A.links||{}, LK=Object.keys(L).sort(function(a,b){return b.length-a.length});
+  var LRE=LK.length?new RegExp('('+LK.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')','g'):null;
+  /* 글을 넣되 links에 있는 단어는 인스타그램 링크로 */
+  function tx(t,c,s){var e=el(t,c);if(!LRE){e.textContent=s;return e}
+    s.split(LRE).forEach(function(p){if(L.hasOwnProperty(p)){var a=document.createElement('a');a.className='ln';a.href=L[p];a.target='_blank';a.rel='noopener';a.textContent=p;e.appendChild(a)}else if(p)e.appendChild(document.createTextNode(p))});return e}
+  /* 책상 사진: 사진 위에 번호·이름, 아래에 설명 목록 */
+  function items(fig){var I=A.items;if(!I)return null;var box=fig.querySelector('.ph');box.classList.add('lab');
+    var ol=el('ol','items');
+    I.list.forEach(function(x,i){var no=String(i+1).padStart(2,'0');
+      (x.at||[{x:x.x,y:x.y,name:x.name}]).forEach(function(a){var lb=el('span','lb lat');lb.style.left=a.x+'%';lb.style.top=a.y+'%';lb.appendChild(el('b','',no));lb.appendChild(document.createTextNode(a.name.split(' — ')[0]));box.appendChild(lb)});
+      var li=el('li');li.appendChild(el('span','lat',no));var d=el('div');d.appendChild(el('span','nm lat',x.name));if(x.note)d.appendChild(tx('span','',x.note));li.appendChild(d);ol.appendChild(li)});
+    return ol}
+
+  /* 손그림 낙서: 사진이 화면에 실제로 그려진 자리(object-fit cover)에 맞춰 SVG를 얹는다 */
+  function doodle(box,im,key,W,H){var D=(A.doodles||{})[key];if(!D)return;var NS='http://www.w3.org/2000/svg';
+    var s=document.createElementNS(NS,'svg');s.setAttribute('class','dd');s.setAttribute('viewBox','0 0 '+W+' '+H);
+    var fid='w'+key+Math.random().toString(36).slice(2,6);
+    s.innerHTML='<defs><filter id="'+fid+'" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>';
+    var g=document.createElementNS(NS,'g');g.setAttribute('filter','url(#'+fid+')');s.appendChild(g);
+    function sm(p){var d='M'+p[0][0]+' '+p[0][1];if(p.length===2)return d+' L'+p[1][0]+' '+p[1][1];for(var i=1;i<p.length-1;i++){var mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;d+=' Q'+p[i][0]+' '+p[i][1]+' '+(i===p.length-2?p[i+1][0]+' '+p[i+1][1]:mx+' '+my)}return d}
+    function path(d){var e=document.createElementNS(NS,'path');e.setAttribute('d',d);g.appendChild(e)}
+    D.forEach(function(o){
+      if(o.t==='text'){var t=document.createElementNS(NS,'text');t.setAttribute('x',o.x);t.setAttribute('y',o.y);t.setAttribute('font-size',o.size);if(o.r)t.setAttribute('transform','rotate('+o.r+' '+o.x+' '+o.y+')');t.textContent=o.s;g.appendChild(t)}
+      else if(o.t==='line')path(sm(o.p));
+      else if(o.t==='arrow'){path(sm(o.p));var a=o.p[o.p.length-1],b=o.p[o.p.length-2],ang=Math.atan2(a[1]-b[1],a[0]-b[0]),L=34;
+        path('M'+(a[0]-L*Math.cos(ang-0.5))+' '+(a[1]-L*Math.sin(ang-0.5))+' L'+a[0]+' '+a[1]+' L'+(a[0]-L*Math.cos(ang+0.5))+' '+(a[1]-L*Math.sin(ang+0.5)))}
+      else if(o.t==='ring'){var n=28,d='',r=(o.r||0)*Math.PI/180;for(var i=0;i<=n+3;i++){var th=i/n*Math.PI*2-0.6,k=1+0.04*Math.sin(i*1.7),x=o.rx*k*Math.cos(th),y=o.ry*k*Math.sin(th);
+        var X=o.cx+x*Math.cos(r)-y*Math.sin(r),Y=o.cy+x*Math.sin(r)+y*Math.cos(r);d+=(i?' L':'M')+X.toFixed(1)+' '+Y.toFixed(1)}path(d)}
+    });
+    box.appendChild(s);
+    function fit(){var bw=box.clientWidth,bh=box.clientHeight;if(!bw||!bh)return;var k=Math.max(bw/W,bh/H),dw=W*k,dh=H*k;
+      var op=getComputedStyle(im).objectPosition.split(' '),px=parseFloat(op[0])/100,py=parseFloat(op[1]||op[0])/100;if(isNaN(px))px=.5;if(isNaN(py))py=.5;
+      s.style.left=((bw-dw)*px)+'px';s.style.top=((bh-dh)*py)+'px';s.style.width=dw+'px';s.style.height=dh+'px'}
+    fit();window.addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(box)}
+  function photo(key){
+    if(key==='@w211'){var f0=el('figure'),b0=el('div','ph car3');b0.style.aspectRatio='1920/822';var fr=document.createElement('iframe');fr.src='w211/index.html';fr.title='W211 E350 360';fr.loading='lazy';fr.setAttribute('allow','autoplay');b0.appendChild(fr);f0.appendChild(b0);if(A.carInfo){var ol=el('ol','items spec');A.carInfo.forEach(function(r){var li=el('li');li.appendChild(el('span','lat',r[0]));li.appendChild(tx('span','',r[1]));ol.appendChild(li)});f0.appendChild(ol)}return f0}
+    var p=A.photos[key]||{ratio:3/2};n++;
+    var f=el('figure'),box=el('div','ph');box.style.aspectRatio=String(p.ratio||1.5);
+    if(p.src){var im=new Image();im.alt=p.cap||'';im.loading='lazy';im.decoding='async';
+      im.onload=function(){im.className='on';if(!box.querySelector('.dd'))doodle(box,im,key,im.naturalWidth,im.naturalHeight)};im.src=p.src;box.appendChild(im)}
+    else box.appendChild(el('span','tag lat','Photo '+String(n).padStart(2,'0')));
+    f.appendChild(box); if(p.cap)f.appendChild(el('figcaption','',p.cap)); return f;
+  }
+  /* 한 줄: 사진 키 하나(가로 사진은 넓게, 세로 사진은 가운데) 또는 둘(나란히) */
+  function row(keys){
+    var w=el('div','wide');
+    if(keys.length>1){var g=el('div','pair');keys.forEach(function(k){g.appendChild(photo(k))});w.appendChild(g)}
+    else{var p=A.photos[keys[0]]||{ratio:keys[0]==='@w211'?2.34:1.5};if((p.ratio||1.5)<1)w.className='wide solo';w.appendChild(photo(keys[0]))}
+    return w;
+  }
+  (function(){var a=document.createElement('a');a.href='https://www.acarevening.com/INTERVIEW';a.target='_top';a.style.color='inherit';a.style.textDecoration='none';a.textContent=A.series;$('acrSeries').appendChild(a)})();
+  // 배경 음악: 들어오면 바로 재생 시도, 브라우저가 막으면 첫 터치·클릭·키 입력 때 시작
+  (function(){
+    if(!A.music){$('acrSnd').style.display='none';return;}
+    var au=new Audio(A.music.src); au.loop=!!A.music.loop; au.preload='auto'; au.volume=A.music.volume||0.8;
+    var b=$('acrSnd'), off=false;
+    function ui(on){b.textContent=on?'SOUND ON':'SOUND OFF';b.setAttribute('aria-pressed',on?'true':'false')}
+    au.addEventListener('play',function(){ui(true)}); au.addEventListener('pause',function(){ui(false)});
+    function tryPlay(){ if(off) return; var p=au.play(); if(p&&p.catch) p.catch(function(){}); }
+    var evs=['pointerdown','touchend','click','keydown'];
+    function first(e){ if(e.target===b) return; tryPlay(); if(!au.paused) evs.forEach(function(n){document.removeEventListener(n,first,true)}); }
+    evs.forEach(function(n){document.addEventListener(n,first,true)});
+    au.addEventListener('playing',function(){evs.forEach(function(n){document.removeEventListener(n,first,true)})});
+    b.addEventListener('click',function(){ if(au.paused){off=false;tryPlay()} else {off=true;au.pause()} });
+    tryPlay();
+  })();
+
+  A.title.forEach(function(t){$('acrTitle').appendChild(el('span','',t))});
+  $('acrWho').textContent=A.subject;
+  A.lede.forEach(function(t){$('acrLede').appendChild(tx('p','',t))});
+  var hr=row([A.hero]);hr.removeAttribute('class');$('acrHero').appendChild(hr.firstChild);if((A.photos[A.hero]||{}).ratio<1)$('acrHero').className='wide solo';
+  (function(){var f=photo(A.hero);$('acrHeroB').appendChild(f)})();
+  A.spec.forEach(function(s){var r=el('div','row');r.appendChild(el('dt','lat',s[0]));var dd=tx('dd','',s[2]?'':s[1]);if(s[2]){var a=document.createElement('a');a.className='ln';a.href=s[2];a.target='_blank';a.rel='noopener';a.textContent=s[1];dd.appendChild(a)}r.appendChild(dd);$('acrSpec').appendChild(r)});
+  A.sections.forEach(function(s,i){
+    var sec=el('section','col'),sh=el('div','sh');
+    sh.appendChild(el('span','lat',String(i+1).padStart(2,'0')));sh.appendChild(el('h2','',s.head));sec.appendChild(sh);
+    var ph=s.photos||{};
+    s.qa.forEach(function(qa,qi){
+      var q=el('div','q');q.appendChild(el('span','lat','Q'));q.appendChild(el('span','',qa[0]));sec.appendChild(q);
+      var a=el('div','a');qa[1].forEach(function(p){a.appendChild(tx('p','',p))});sec.appendChild(a);
+      (ph[qi]||[]).forEach(function(r){var w=row(r);w.style.marginLeft=w.style.marginRight='calc(50% - 50vw)';w.style.width='100vw';w.style.maxWidth='none';
+        var inner=el('div','wide'+(w.className.indexOf('solo')>-1?' solo':''));inner.style.margin='0 auto';while(w.firstChild)inner.appendChild(w.firstChild);w.className='bleed';w.appendChild(inner);
+        if(A.items&&r.indexOf(A.items.after)>-1){var fg=inner.querySelector('figure'),it=items(fg);if(it)fg.appendChild(it)}sec.appendChild(w)});
+    });
+    if(s.quote)sec.appendChild(el('blockquote','',s.quote));
+    $('acrBody').appendChild(sec);
+    (ph.end||[]).forEach(function(r){$('acrBody').appendChild(row(r))});
+  });
+  var c=$('acrClosing');A.closing.forEach(function(t){c.appendChild(tx('p','',t))});
+  c.appendChild(el('p','final',A.finalLine));
+  var dl=el('dl','credits');A.credits.forEach(function(x){if(!x[1])return;var r=el('div','row');r.appendChild(el('dt','lat',x[0]));r.appendChild(tx('dd','',x[1]));dl.appendChild(r)});
+  c.appendChild(dl);
+  var bar=$('acrbar');addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+})();
+</script>
+<script>
+// 아임웹 글 안에 넣었을 때 높이를 부모에 알려 줌
+(function(){if(window.parent===window)return;var last=0;function send(){var h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;parent.postMessage({acarArticleHeight:h},'*')}}
+window.addEventListener('load',send);window.addEventListener('resize',send);setInterval(send,800);document.documentElement.classList.add('embed')})();
+</script>
+</body>
+</html>
