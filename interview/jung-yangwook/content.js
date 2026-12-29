@@ -22,6 +22,18 @@ window.ARTICLE = {
   ],
 
   /* 사진: src 사진 파일, ratio 가로÷세로, cap 사진 설명(비우면 안 보임) */
+  /* 면허증 패러디 카드: 이 칸이 있으면 DATA 칸 대신 보입니다 */
+  license: {
+    photo: "img/id-portrait.jpg", focus: "50% 40%",
+    no: "ACE-0002", cls: "W211", exp: "NEVER",
+    ageLabel: "NAME", age: "", issued: "12-28-2026",
+    last: "JUNG", first: "YANGWOOK", link: "https://www.instagram.com/yahnnk/",
+    car: ["MERCEDES-BENZ", "W211 E 350"],
+    extra: [["ROLE", "VISUAL DIRECTOR", 35.4, 56.4], ["WEARS", "RETIREMENT-CORE", 58.4, 56.4], ["PROJECT", "@MEEKMILD.AI", 35.4, 65.4]],
+    sign: "yahnnk", signFont: ["Monsieur La Doulaise", "monsieur-la-doulaise"],
+    signStyle: "font-size:8.4cqw;transform:rotate(-5deg) scaleX(1.35);top:74%;left:37.6%"
+  },
+
   hero: "8299",
   photos: {
     "8299": { src: "img/8299.jpg", ratio: 1600/2000, cap: "" },
