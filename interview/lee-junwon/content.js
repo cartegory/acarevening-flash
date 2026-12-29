@@ -20,6 +20,17 @@ window.ARTICLE = {
     ["PROJECT", "@cocaerspaniel"]
   ],
 
+  /* 면허증 패러디 카드: 이 칸이 있으면 DATA 칸 대신 보입니다 */
+  license: {
+    photo: "img/id-portrait.jpg", focus: "50% 50%",
+    no: "ACE-0001", cls: "W163", exp: "NEVER",
+    age: "22", issued: "11-01-2026",
+    last: "LEE", first: "JUNWON", link: "https://www.instagram.com/ththums_up/",
+    car: ["MERCEDES-BENZ", "W163 ML 320"],
+    extra: [["RIDES", "CANNONDALE", 35.4, 56.4], ["LISTENS", "SURF GANG RECORDS", 54.6, 56.4], ["PROJECT", "@COCAERSPANIEL", 35.4, 65.4]],
+    sign: "Junwon", signFont: ["Homemade Apple", "homemade-apple"]
+  },
+
   hero: "j01",
   photos: {
     "j01": { src: "img/j01.jpg", ratio: 1600/2000, cap: "" },

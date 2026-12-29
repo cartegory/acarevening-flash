@@ -197,6 +197,39 @@ html,body{margin:0;background:#fff}
 .acr .spec dt{font-size:10px!important;margin:0!important;letter-spacing:.14em}
 .acr .spec dd{font-size:14.5px!important;line-height:1.5}
 @media (max-width:640px){.acr .spec .row{grid-template-columns:76px 1fr!important}}
+
+/* 면허증 패러디 카드 (DATA 대신) */
+@font-face{font-family:"ACESign";src:url(fonts/Yellowtail-Regular.ttf) format("truetype");font-display:swap}
+.acr .lic-wrap{max-width:880px;margin:clamp(36px,4vw,48px) auto clamp(48px,6vw,72px);padding:0 24px}
+.acr .lic{position:relative;container-type:inline-size;aspect-ratio:1013/638;border-radius:2.4cqw;overflow:hidden;color:#151515;
+  background:#f6f2e3;box-shadow:0 0 0 1px rgba(0,0,0,.14);font-family:"Pretendard Variable",Pretendard,Arial,sans-serif;font-weight:700;line-height:1}
+.acr .lic .gu{position:absolute;inset:0;width:100%;height:100%}
+.acr .lic>*{position:absolute}
+.acr .lic .lg{left:4.6%;top:8.4%;width:21%}
+.acr .lic .lg img{display:block;width:100%}
+.acr .lic .tg{left:4.6%;font-size:1.55cqw;letter-spacing:.02em;color:#2b2b2b;font-weight:700}
+.acr .lic .tga{top:3.6%}.acr .lic .tgb{top:16.8%;font-size:1.3cqw}
+.acr .lic .tt{left:46%;top:5.2%;color:#1f5aa6;font-size:3.75cqw;letter-spacing:.01em;text-align:center;font-weight:800;line-height:1.02}
+.acr .lic .star{right:4.4%;top:4%;width:8.2cqw}.acr .lic .star img{display:block;width:100%}
+.acr .lic .dup{right:14.4%;top:5.4%;color:#d42a1f;font-size:1.9cqw;font-weight:600}
+.acr .lic .lph{left:4.6%;top:23.4%;width:29.6%;height:62.7%;background:#3f9ea4;overflow:hidden}
+.acr .lic .lph img{width:100%;height:100%;object-fit:cover;display:block}
+.acr .lic .vs{left:5.6%;top:84%;transform-origin:0 0;transform:rotate(-90deg);color:#fff;font-size:1.9cqw;letter-spacing:.06em;font-weight:500;text-shadow:0 0 .4cqw rgba(0,0,0,.35)}
+.acr .lic .box{left:40.4%;top:30.2%;width:49.6%;height:6.8%;border:.22cqw solid #d42a1f}
+.acr .lic .k{color:#1f5aa6;font-size:1.75cqw;font-weight:700;letter-spacing:.01em}
+.acr .lic .k.dk{color:#151515}
+.acr .lic .v{font-size:2.85cqw;font-weight:800;letter-spacing:.005em;white-space:nowrap}
+.acr .lic .v.big{font-size:3.25cqw}
+.acr .lic .v.sm{font-size:2.25cqw}
+.acr .lic .nm{left:35.4%;top:42.6%;font-size:3.25cqw;font-weight:800;line-height:1.13;color:#151515;text-decoration:none}
+.acr .lic a.nm:hover{color:#1f5aa6}
+.acr .lic .ad{left:35.4%;top:54.6%;font-size:2.25cqw;font-weight:800;line-height:1.24;width:47%}
+.acr .lic .ad span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acr .lic .gh{left:80.4%;top:59.6%;width:14.6%;height:31%;opacity:.32;overflow:hidden;mix-blend-mode:multiply}
+.acr .lic .gh img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(.9)}
+.acr .lic .sg{left:36%;top:78.6%;font-family:"Mrs Saint Delafield","ACESign",cursive;font-weight:400;font-size:5.6cqw;color:#121212;letter-spacing:0;transform:rotate(-3deg);transform-origin:0 50%;white-space:nowrap}
+@media (max-width:640px){.acr .lic-wrap{padding:0 16px}}
+@media (prefers-color-scheme:dark){.acr .lic{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -211,6 +244,7 @@ html,body{margin:0;background:#fff}
   <div class="col lede" id="acrLede"></div>
   <div class="wide" id="acrHero"></div>
   <div class="col spec"><dl id="acrSpec"></dl></div>
+  <div class="lic-wrap" id="acrLic" hidden></div>
   <div id="acrBody"></div>
   <div class="col closing" id="acrClosing"></div>
   <footer><a class="home" href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a></footer>
@@ -295,6 +329,33 @@ html,body{margin:0;background:#fff}
   var hr=row([A.hero]);hr.removeAttribute('class');$('acrHero').appendChild(hr.firstChild);if((A.photos[A.hero]||{}).ratio<1)$('acrHero').className='wide solo';
   (function(){var f=photo(A.hero);$('acrHeroB').appendChild(f)})();
   A.spec.forEach(function(s){var r=el('div','row');r.setAttribute('data-k',s[0]);r.appendChild(el('dt','lat',s[0]));var dd=tx('dd','',s[2]?'':s[1]);if(s[2]){var a=document.createElement('a');a.className='ln';a.href=s[2];a.target='_blank';a.rel='noopener';a.textContent=s[1];dd.appendChild(a)}r.appendChild(dd);$('acrSpec').appendChild(r)});
+
+  if(A.license){(function(L){
+    var w=$('acrLic'),c=el('div','lic');w.hidden=false;$('acrSpec').parentNode.style.display='none';
+    // 배경 무늬(가는 물결선)
+    var ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'svg');g.setAttribute('class','gu');g.setAttribute('viewBox','0 0 1013 638');g.setAttribute('preserveAspectRatio','none');
+    function pth(d,col,op,sw){var q=document.createElementNS(ns,'path');q.setAttribute('d',d);q.setAttribute('fill','none');q.setAttribute('stroke',col);q.setAttribute('stroke-opacity',op);q.setAttribute('stroke-width',sw);g.appendChild(q)}
+    for(var r=0;r<34;r++){var y0=20+r*18,d='M0 '+y0;for(var x=0;x<=1013;x+=12){d+=' L'+x+' '+(y0+Math.sin(x/38+r*.7)*6+Math.sin(x/97)*4).toFixed(1)}pth(d,r%2?'#8fb3d9':'#e3c97d',.55,.7)}
+    var cx=760,cy=230;for(var k=0;k<26;k++){var d2='';for(var t=0;t<=360;t+=4){var a=t*Math.PI/180,rr=70+k*3.2+Math.sin(a*12+k)*6;d2+=(t?' L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1)}pth(d2+'Z','#c9a85a',.35,.6)}
+    c.appendChild(g);
+    function put(cls,txt,st){var e=el('div',cls,txt);if(st)e.setAttribute('style',st);c.appendChild(e);return e}
+    put('tg tga',L.tagA||"DON'T DRINK AND DRIVE");
+    var lg=el('div','lg'),im=document.createElement('img');im.src=L.logo||'logo-ink.png';im.alt='A CAR EVENING';lg.appendChild(im);c.appendChild(lg);
+    put('tg tgb',L.tagB||'FOR THE PEOPLE WHO LOVE EVERY CLASSICAL THINGS');
+    var tt=put('tt','');tt.innerHTML='';(L.title||['PERSONAL',"DRIVER’S LICENSE"]).forEach(function(t){var d=el('div','',t);tt.appendChild(d)});
+    if(L.mark!=='')put('dup',L.mark||'ORIGINAL');var st=el('div','star'),si=document.createElement('img');si.src=L.star||'img/star-logo.png';si.alt='';st.appendChild(si);c.appendChild(st);
+    var ph=el('div','lph'),pi=document.createElement('img');pi.src=L.photo;pi.alt=L.first+' '+L.last;if(L.focus)pi.style.objectPosition=L.focus;ph.appendChild(pi);c.appendChild(ph);
+    var X=[35.4,56,66.8];[['ISSUE NO',L.no],['CLASS',L.cls],['EXPIRES',L.exp]].forEach(function(f,i){put('k dk',f[0],'left:'+X[i]+'%;top:25.6%');put('v big',f[1],'left:'+X[i]+'%;top:31.4%')});
+    put('k','AGE','left:35.4%;top:38.6%');put('v big',L.age,'left:40.2%;top:37.4%');
+    put('k','ISSUE DATE','left:65.6%;top:38.6%');put('v big',L.issued,'left:77.8%;top:37.4%');
+    var nm=document.createElement(L.link?'a':'div');nm.className='nm';if(L.link){nm.href=L.link;nm.target='_blank';nm.rel='noopener'}nm.innerHTML='';[L.last,L.first].forEach(function(t){nm.appendChild(el('div','',t))});c.appendChild(nm);
+    var ad=el('div','ad');(L.lines||[]).forEach(function(t){ad.appendChild(el('span','',t))});c.appendChild(ad);
+    if(L.car){put('k','CAR','left:65.6%;top:44.6%');var cv=put('v sm','','left:65.6%;top:48.4%;line-height:1.24');L.car.forEach(function(t){cv.appendChild(el('div','',t))})}
+    (L.extra||[]).forEach(function(f){var y=f[3]||61;put('k',f[0],'left:'+f[2]+'%;top:'+y+'%');put('v sm',f[1],'left:'+f[2]+'%;top:'+(y+3.8)+'%')});
+    var sgf=L.signFont||['Mrs Saint Delafield','mrs-saint-delafield'];var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://cdn.jsdelivr.net/npm/@fontsource/'+sgf[1]+'@5/400.css';document.head.appendChild(lk);
+    put('sg',L.sign,"font-family:'"+sgf[0]+"',cursive");
+    w.appendChild(c);
+  })(A.license)}
   A.sections.forEach(function(s,i){
     var sec=el('section','col'),sh=el('div','sh');
     sh.appendChild(el('span','lat',String(i+1).padStart(2,'0')));sh.appendChild(el('h2','',s.head));sec.appendChild(sh);
