@@ -52,6 +52,14 @@ const stage=document.getElementById('stage'),spin=document.getElementById('spin'
 const look=document.getElementById('look');const LN=97,LF=54;let lf=LF,lseek=false,lwant=null,lacc=0;
 function lshow(x){lf=Math.max(0,Math.min(LN-1,x));lwant=lf;if(!lseek){lseek=true;look.currentTime=(lwant+0.5)/24;lwant=null}}
 look.addEventListener('seeked',()=>{lseek=false;if(lwant!==null){lseek=true;look.currentTime=(lwant+0.5)/24;lwant=null}});
+let lT0=0;const _ls=lshow;lshow=function(x){if(!lseek)lT0=performance.now();_ls(x)};setInterval(()=>{if(lseek&&performance.now()-lT0>900){lseek=false;if(lwant!==null){lT0=performance.now();lseek=true;look.currentTime=(lwant+0.5)/24;lwant=null}}},300);
+function warm(v){try{if(v.readyState<2){const p=v.play();if(p&&p.then)p.then(()=>{if(!v.dataset.live){v.pause();v.currentTime=0}},()=>{});}}catch(e){}}
+
+window.addEventListener('load',()=>setTimeout(()=>{[door,look].forEach(v=>{const u=v.currentSrc||v.src;if(!u)return;fetch(u).then(r=>r.ok?r.blob():null).then(b=>{if(!b||v.dataset.live||inside||busy)return;v.src=URL.createObjectURL(b);v.load()}).catch(()=>{})})},800));
+function playOnce(v){return new Promise(res=>{let fin=false,last=-1,still=0;const end=()=>{if(fin)return;fin=true;clearInterval(iv);v.pause();res()};v.addEventListener('ended',end,{once:true});
+ const manual=()=>{const D=v.duration||2.4,st=performance.now(),t0=v.currentTime;v.pause();(function step(){if(fin)return;const t=t0+(performance.now()-st)/1000;if(t>=D-0.04){try{v.currentTime=D-0.04}catch(e){}end();return}try{v.currentTime=t}catch(e){}requestAnimationFrame(step)})()};
+ let mode='play';const iv=setInterval(()=>{if(fin||mode!=='play')return;const D=v.duration;if(D&&v.currentTime>=D-0.06){end();return}if(v.currentTime===last){if(++still>=6){mode='manual';manual()}}else{still=0;last=v.currentTime}},200);
+ const p=v.play();if(p&&p.catch)p.catch(()=>{if(mode==='play'){mode='manual';manual()}});setTimeout(()=>{if(!fin){mode='x';end()}},9000)})}
 const FPS=24;let N=410,f=0,dragging=false,lastX=0,acc=0,inside=false,seeking=false,want=null;
 spin.addEventListener('loadedmetadata',()=>{N=Math.round(spin.duration*FPS)||410});
 function show(fr){fr=((fr%N)+N)%N;f=fr;want=fr;if(!seeking)seekNow()}
@@ -92,7 +100,7 @@ async function closeTrunk(){busy=true;btn.style.display='none';trunk.pause();con
 setInterval(upd,150);
 async function getIn(){if(inside||busy)return;busy=true;hint.style.opacity=0;btn.style.display='none';
  while(Math.min(f,N-f)>0){show(f<N/2?f-1:f+1);await new Promise(r=>setTimeout(r,16))}
- door.dataset.live='1';door.currentTime=0;const done=new Promise(r=>door.addEventListener('ended',r,{once:true}));sfx('open');await door.play().catch(()=>{});stage.classList.add('inside');inside=true;await done;
+ door.dataset.live='1';door.currentTime=0;warm(look);sfx('open');const done=playOnce(door);stage.classList.add('inside');inside=true;await done;
  look.dataset.live='1';lshow(LF);await new Promise(r=>setTimeout(r,120));stage.classList.add('looking');btn.textContent='내리기';busy=false;upd()}
 async function getOut(){busy=true;btn.style.display='none';while(lf!==LF){lshow(lf<LF?lf+1:lf-1);await new Promise(r=>setTimeout(r,30))}await new Promise(r=>setTimeout(r,80));stage.classList.remove('looking');door.pause();
  const t0=door.currentTime,st=performance.now();
