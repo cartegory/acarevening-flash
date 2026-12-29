@@ -154,6 +154,18 @@ html,body{margin:0;background:#fff}
   .acr .spec dl,.acr .credits{grid-template-columns:1fr}
   .acr .hero-b{padding:0}.acr .hero-b .ph{aspect-ratio:4/5!important}
 }
+
+/* 2026-12-29 통일: 사진·글 같은 폭(880), 왼쪽 끝 맞춤, 여백 줄임 */
+.acr .hero-b,.acr .cover,.acr .wide,.acr .wide.solo,.acr .lede,.acr .closing,.acr section.col,.acr .spec{max-width:calc(880px + 48px)!important}
+.acr .cover{margin-bottom:clamp(40px,5vw,56px)}
+.acr .spec{margin-top:clamp(36px,4vw,48px);margin-bottom:clamp(48px,6vw,72px)}
+.acr .wide{margin:clamp(36px,4.5vw,56px) auto}
+.acr section{margin-top:clamp(56px,7vw,88px)}
+.acr .closing{margin-top:clamp(48px,6vw,72px)}
+.acr .closing .final{margin:0 0 clamp(28px,3.5vw,40px)}
+.acr blockquote{margin-top:clamp(36px,4.5vw,56px)}
+.acr .cover{border-bottom:0!important;background:linear-gradient(var(--ink),var(--ink)) center bottom/calc(100% - 48px) 1px no-repeat}
+.acr blockquote{max-width:none!important}
 </style>
 </head>
 <body>
@@ -267,8 +279,7 @@ html,body{margin:0;background:#fff}
     $('acrBody').appendChild(sec);
     (ph.end||[]).forEach(function(r){$('acrBody').appendChild(row(r))});
   });
-  var c=$('acrClosing');A.closing.forEach(function(t){c.appendChild(tx('p','',t))});
-  c.appendChild(el('p','final',A.finalLine));
+  var c=$('acrClosing');c.appendChild(el('p','final',A.finalLine));A.closing.forEach(function(t){c.appendChild(tx('p','',t))});
   var dl=el('dl','credits');A.credits.forEach(function(x){if(!x[1])return;var r=el('div','row');r.appendChild(el('dt','lat',x[0]));r.appendChild(tx('dd','',x[1]));dl.appendChild(r)});
   c.appendChild(dl);
   var bar=$('acrbar');addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
