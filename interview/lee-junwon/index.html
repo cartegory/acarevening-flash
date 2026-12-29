@@ -244,6 +244,7 @@ html,body{margin:0;background:#fff}
 
   A.title.forEach(function(t){$('acrTitle').appendChild(el('span','',t))});
   $('acrWho').textContent=A.subject;
+  if(!A.lede.length){$('acrLede').style.display='none'}
   A.lede.forEach(function(t){$('acrLede').appendChild(tx('p','',t))});
   var hr=row([A.hero]);hr.removeAttribute('class');$('acrHero').appendChild(hr.firstChild);if((A.photos[A.hero]||{}).ratio<1)$('acrHero').className='wide solo';
   (function(){var f=photo(A.hero);$('acrHeroB').appendChild(f)})();
