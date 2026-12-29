@@ -50,7 +50,7 @@ html,body{margin:0;background:#fff}
 .acr .ph .tag{position:absolute;left:14px;bottom:12px;font-size:9.5px;color:#b3b0ab}
 .acr figcaption{margin-top:12px;font-size:12px;line-height:1.6;color:var(--soft);letter-spacing:-.005em}
 .acr .wide{max-width:var(--wide);margin:clamp(64px,9vw,112px) auto;padding:0 24px}
-.acr .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acr .pair{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:12px}
 .acr .solo{max-width:calc(720px + 48px)}
 .acr .bleed{margin:clamp(56px,7vw,88px) 0}
 .acr .bleed .wide{padding:0 24px}
@@ -223,7 +223,7 @@ html,body{margin:0;background:#fff}
   /* 한 줄: 사진 키 하나(가로 사진은 넓게, 세로 사진은 가운데) 또는 둘(나란히) */
   function row(keys){
     var w=el('div','wide');
-    if(keys.length>1){var g=el('div','pair');keys.forEach(function(k){g.appendChild(photo(k))});w.appendChild(g)}
+    if(keys.length>1){var g=el('div','pair');g.style.setProperty('--cols',keys.map(function(k){return 'minmax(0,'+((A.photos[k]||{}).ratio||1.5).toFixed(4)+'fr)'}).join(' '));keys.forEach(function(k){g.appendChild(photo(k))});w.appendChild(g)}
     else{var p=A.photos[keys[0]]||{ratio:keys[0]==='@w211'?2.34:1.5};if((p.ratio||1.5)<1)w.className='wide solo';w.appendChild(photo(keys[0]))}
     return w;
   }
