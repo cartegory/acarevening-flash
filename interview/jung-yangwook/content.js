@@ -29,7 +29,7 @@ window.ARTICLE = {
     ageLabel: "NAME", age: "", issued: "12-28-2026",
     last: "JUNG", first: "YANGWOOK", link: "https://www.instagram.com/yahnnk/",
     car: ["MERCEDES-BENZ", "W211 E 350"],
-    extra: [["ROLE", "VISUAL DIRECTOR", 35.4, 56.4], ["WEARS", "RETIREMENT-CORE", 58.4, 56.4], ["PROJECT", "@MEEKMILD.AI", 35.4, 65.4]],
+    extra: [["ROLE", "VISUAL DIRECTOR", 35.4, 56.4], ["WEARS", "RETIREMENT-CORE", 58.4, 56.4], ["PROJECT", "@MEEKMILD.AI", 35.4, 65.4, "https://www.instagram.com/meekmild.ai/"]],
     sign: "yahnnk", signFont: ["Monsieur La Doulaise", "monsieur-la-doulaise"],
     signStyle: "font-size:8.4cqw;transform:rotate(-5deg) scaleX(1.35);top:74%;left:37.6%"
   },

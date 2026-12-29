@@ -27,7 +27,7 @@ window.ARTICLE = {
     age: "22", issued: "11-01-2026",
     last: "LEE", first: "JUNWON", link: "https://www.instagram.com/ththums_up/",
     car: ["MERCEDES-BENZ", "W163 ML 320"],
-    extra: [["RIDES", "CANNONDALE", 35.4, 56.4], ["LISTENS", "SURF GANG RECORDS", 54.6, 56.4], ["PROJECT", "@COCAERSPANIEL", 35.4, 65.4]],
+    extra: [["RIDES", "CANNONDALE", 35.4, 56.4], ["LISTENS", "SURF GANG RECORDS", 54.6, 56.4], ["PROJECT", "@COCAERSPANIEL", 35.4, 65.4, "https://www.instagram.com/cocaerspaniel/"]],
     sign: "Junwon", signFont: ["Homemade Apple", "homemade-apple"]
   },
 
