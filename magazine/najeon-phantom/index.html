@@ -58,6 +58,9 @@ html,body{margin:0;background:#fff}
 .acr .terms div+div{padding-left:18px;border-left:1px solid var(--line)}
 .acr .terms b{display:block;font-weight:450;font-size:15px;letter-spacing:-.02em;color:var(--pearl)}
 .acr .terms span{display:block;margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--soft)}
+.acr .primer .pics{margin-top:clamp(36px,5vw,56px)}
+.acr .primer .cap{margin:14px 0 0;font-size:12.5px;line-height:1.7;color:var(--soft)}
+.acr .primer .cap span{display:block;font-size:10.5px}
 /* end */
 .acr .outro{max-width:760px;margin:clamp(112px,14vw,184px) auto 0;text-align:center;font-size:clamp(20px,2.3vw,26px);line-height:1.7;letter-spacing:-.03em;font-weight:300}
 .acr .endrule{width:40px;height:1px;background:var(--hair);margin:clamp(48px,6vw,72px) auto 0}
@@ -105,7 +108,7 @@ html,body{margin:0;background:#fff}
   var op=el('div','open');var ld=el('div','lede');A.lede.forEach(function(t){ld.appendChild(el('p','',t))});op.appendChild(ld);op.appendChild(specs(A.spec));body.appendChild(op);
   var P=A.primer,pr=el('section','primer'),tp=el('div','top');
   tp.appendChild(el('span','lat',P.no));tp.appendChild(el('h2','',P.name));tp.appendChild(el('span','en lat',P.en));pr.appendChild(tp);
-  var cols=el('div','cols');P.text.forEach(function(t){cols.appendChild(el('p','',t))});pr.appendChild(cols);
+  var cols=el('div','cols');P.text.forEach(function(t){cols.appendChild(el('p','',t))});pr.appendChild(cols);if(P.photos){var pp=el('div','pics');P.photos.forEach(function(r){pp.appendChild(row(r))});pr.appendChild(pp);if(P.cap){var cp=el('p','cap',P.cap[0]);cp.appendChild(el('span','lat',P.cap[1]));pr.appendChild(cp)}}
   var tm=el('div','terms');A.terms.forEach(function(t){var d=el('div');d.appendChild(el('b','',t[0]));d.appendChild(el('span','',t[1]));tm.appendChild(d)});pr.appendChild(tm);body.appendChild(pr);
   A.sections.forEach(function(s){var sc=el('section','ch'),tx=el('div','txt');tx.appendChild(el('div','num',s.no));tx.appendChild(el('h2','',s.name));tx.appendChild(el('div','en lat',s.en));
     s.text.forEach(function(t){tx.appendChild(el('p','',t))});sc.appendChild(tx);var pc=el('div','pics');s.photos.forEach(function(r){pc.appendChild(row(r))});sc.appendChild(pc);body.appendChild(sc)});
