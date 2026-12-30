@@ -1,5 +1,6 @@
 // 나전 팬텀 기사 — 글과 사진은 여기서만 고치면 됩니다.
 window.ARTICLE = {
+  music:{src:"audio/angae.mp3",start:28,volume:0.8},
   series: "CONCEPT · NAJEON PHANTOM",
   title: ["롤스로이스에", "나전을 입히면"],
   sub: "Black lacquer, mother-of-pearl, and a very patient spirit.",

@@ -82,7 +82,7 @@ html,body{margin:0;background:#fff}
   <div class="bar" id="acrbar"></div>
   <header>
     <a href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a>
-    <span class="lat" id="series"></span>
+    <span class="hr"><button class="lat snd" id="acrSnd" type="button" aria-pressed="false">SOUND OFF</button><span class="lat" id="series"></span></span>
   </header>
   <main id="main"></main>
   <footer><a href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a></footer>
@@ -117,6 +117,26 @@ html,body{margin:0;background:#fff}
 <script>
 (function(){if(window.parent===window)return;var last=0;function send(){var h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;parent.postMessage({acarArticleHeight:h},'*')}}
 window.addEventListener('load',send);window.addEventListener('resize',send);setInterval(send,800)})();
+</script>
+<script>
+(function(){
+  var A=window.ARTICLE,b=document.getElementById('acrSnd');
+  if(!A.music){b.style.display='none';return;}
+  var au=new Audio(A.music.src+(A.music.start?'#t='+A.music.start:'')),st=A.music.start||0,off=false,seeded=false;
+  au.loop=false;au.preload='auto';au.volume=A.music.volume||0.8;
+  function seed(){if(!seeded){try{au.currentTime=st;if(au.currentTime>=st-0.5)seeded=true}catch(e){}}}
+  au.addEventListener('loadedmetadata',seed);
+  au.addEventListener('ended',function(){au.currentTime=st;var p=au.play();if(p&&p.catch)p.catch(function(){})});
+  function ui(on){b.textContent=on?'SOUND ON':'SOUND OFF';b.setAttribute('aria-pressed',on?'true':'false')}
+  au.addEventListener('play',function(){ui(true)});au.addEventListener('pause',function(){ui(false)});
+  function tryPlay(){if(off)return;seed();var p=au.play();if(p&&p.catch)p.catch(function(){})}
+  var evs=['pointerdown','touchend','click','keydown'];
+  function first(e){if(e.target===b)return;tryPlay()}
+  evs.forEach(function(n){document.addEventListener(n,first,true)});
+  au.addEventListener('playing',function(){if(au.currentTime<st-1&&!seeded)seed();evs.forEach(function(n){document.removeEventListener(n,first,true)})});
+  b.addEventListener('click',function(){if(au.paused){off=false;tryPlay()}else{off=true;au.pause()}});
+  tryPlay();
+})();
 </script>
 </body>
 </html>
