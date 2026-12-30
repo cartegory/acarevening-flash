@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나전 팬텀 — A CAR EVENING</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<style>
+html,body{margin:0;background:#fff}
+.acr{--bg:#fff;--pearl:#141312;--body:#2a2724;--soft:#8a8783;--line:#e4e2df;--hair:#d6d3cf;--w:1240px;
+  background:var(--bg);color:var(--pearl);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.acr *{box-sizing:border-box}
+.acr .lat{font-family:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:72%;font-variation-settings:"wdth" 72;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.acr .bar{position:fixed;left:0;top:0;height:1px;width:0;background:var(--pearl);z-index:9}
+.acr header{max-width:var(--w);margin:0 auto;padding:28px 28px 0;display:flex;align-items:center;justify-content:space-between}
+.acr header img{height:18px;display:block}
+.acr header .lat{font-size:10.5px;color:var(--soft)}
+.acr .in{max-width:var(--w);margin:0 auto;padding:0 28px}
+/* cover */
+.acr .cover{padding-top:clamp(88px,13vw,168px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
+.acr h1{margin:0;font-weight:400;font-size:clamp(42px,7.6vw,104px);line-height:1.08;letter-spacing:-.055em}
+.acr h1 span{display:block}
+.acr .sub{margin:0 0 .6em;font-size:10.5px;color:var(--soft);line-height:1.8;text-align:right;max-width:220px}
+.acr .hero{margin-top:clamp(48px,7vw,88px)}
+.acr .ph{position:relative;background:#f4f3f1;overflow:hidden}
+.acr .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .7s}
+.acr .ph img.on{opacity:1}
+/* lede + spec */
+.acr .open{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);margin-top:clamp(64px,9vw,120px)}
+.acr .lede p{margin:0 0 1.15em;font-size:17px;line-height:1.92;letter-spacing:-.012em;color:var(--body)}
+.acr .lede p:first-child{font-size:clamp(19px,2vw,22px);line-height:1.75;letter-spacing:-.024em;font-weight:350;color:var(--pearl)}
+.acr dl{margin:0;align-self:start}
+.acr dl .row{padding:13px 0;border-top:1px solid var(--line)}
+.acr dl .row:last-child{border-bottom:1px solid var(--line)}
+.acr dt{font-size:10px;color:var(--soft);margin-bottom:5px}
+.acr dd{margin:0;font-size:14.5px;letter-spacing:-.015em;color:var(--pearl)}
+/* chapters: text left (sticky), photos right */
+.acr .ch{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);margin-top:clamp(96px,12vw,168px)}
+.acr .ch .txt{position:sticky;top:32px;align-self:start}
+.acr .num{font-size:clamp(56px,7vw,96px);font-weight:200;line-height:.9;letter-spacing:-.04em;color:var(--hair);font-family:"Archivo Variable",Archivo,sans-serif;font-stretch:72%;font-variation-settings:"wdth" 72}
+.acr .ch h2{margin:22px 0 6px;font-size:clamp(22px,2.4vw,28px);font-weight:400;letter-spacing:-.035em}
+.acr .ch .en{font-size:10px;color:var(--soft)}
+.acr .ch p{margin:22px 0 0;font-size:16px;line-height:1.9;letter-spacing:-.012em;color:var(--body)}
+.acr .ch p+p{margin-top:14px}
+.acr .pics>*+*{margin-top:10px}
+.acr .pair{display:grid;gap:10px}
+/* primer: full-width reading block */
+.acr .primer{margin-top:clamp(96px,12vw,168px);border-top:1px solid var(--line);padding-top:clamp(40px,5vw,56px)}
+.acr .primer .top{display:flex;align-items:baseline;gap:22px}
+.acr .primer h2{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:400;letter-spacing:-.035em}
+.acr .primer .en{margin-left:auto;font-size:10px;color:var(--soft)}
+.acr .primer .cols{columns:2;column-gap:clamp(32px,5vw,72px);margin-top:clamp(28px,4vw,44px)}
+.acr .primer .cols p{margin:0 0 1.2em;break-inside:avoid;font-size:16px;line-height:1.9;letter-spacing:-.012em;color:var(--body)}
+.acr .terms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.acr .terms div{padding:18px 18px 4px 0}
+.acr .terms div+div{padding-left:18px;border-left:1px solid var(--line)}
+.acr .terms b{display:block;font-weight:450;font-size:15px;letter-spacing:-.02em;color:var(--pearl)}
+.acr .terms span{display:block;margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--soft)}
+/* end */
+.acr .outro{max-width:760px;margin:clamp(112px,14vw,184px) auto 0;text-align:center;font-size:clamp(20px,2.3vw,26px);line-height:1.7;letter-spacing:-.03em;font-weight:300}
+.acr .endrule{width:40px;height:1px;background:var(--hair);margin:clamp(48px,6vw,72px) auto 0}
+.acr .credits{max-width:760px;margin:36px auto 0;text-align:center}
+.acr .credits div{display:inline-flex;gap:14px;align-items:baseline}
+.acr .credits dt{margin:0}
+.acr .fine{max-width:620px;margin:28px auto 0;text-align:center;font-size:11.5px;line-height:1.75;color:var(--soft)}
+.acr footer{max-width:var(--w);margin:clamp(96px,12vw,140px) auto 0;padding:0 28px 64px;display:flex;justify-content:center}
+.acr footer img{height:18px;display:block}
+@media (max-width:860px){
+  .acr .cover{grid-template-columns:1fr}.acr .sub{text-align:left;max-width:none;margin:20px 0 0}
+  .acr .open,.acr .ch{grid-template-columns:1fr}.acr .ch .txt{position:static}
+  .acr .primer .cols{columns:1}.acr .terms{grid-template-columns:1fr 1fr}
+  .acr .terms div,.acr .terms div+div{padding:16px 14px 4px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .acr .primer .en{display:none}
+}
+@media (max-width:700px){.acr .pair{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<div class="acr" id="acr">
+  <div class="bar" id="acrbar"></div>
+  <header>
+    <a href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a>
+    <span class="lat" id="series"></span>
+  </header>
+  <main id="main"></main>
+  <footer><a href="https://www.acarevening.com/" target="_top" aria-label="A CAR EVENING 홈"><img src="logo-ink.png" alt="A CAR EVENING"></a></footer>
+</div>
+<script src="content.js"></script>
+<script>
+(function(){
+  var A=window.ARTICLE,m=document.getElementById('main');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function ph(p){var f=el('div','ph');f.style.aspectRatio=p.w+'/'+p.h;var i=new Image();i.loading='lazy';i.alt='';i.onload=function(){i.classList.add('on')};i.src=p.src;f.appendChild(i);return f}
+  function row(r){if(r.length===1)return ph(r[0]);var g=el('div','pair');
+    g.style.gridTemplateColumns=r.map(function(p){return 'minmax(0,'+(p.w/p.h).toFixed(4)+'fr)'}).join(' ');
+    r.forEach(function(p){g.appendChild(ph(p))});return g}
+  function specs(list,cls){var dl=el('dl',cls);list.forEach(function(s){var r=el('div','row');r.appendChild(el('dt','lat',s[0]));r.appendChild(el('dd','',s[1]));dl.appendChild(r)});return dl}
+  document.getElementById('series').textContent=A.series;
+  var cv=el('div','in cover');var h=el('h1');A.title.forEach(function(t){h.appendChild(el('span','',t))});cv.appendChild(h);
+  cv.appendChild(el('p','sub lat',A.sub));m.appendChild(cv);
+  var hw=el('div','in hero');hw.appendChild(ph(A.hero));m.appendChild(hw);
+  var body=el('div','in');m.appendChild(body);
+  var op=el('div','open');var ld=el('div','lede');A.lede.forEach(function(t){ld.appendChild(el('p','',t))});op.appendChild(ld);op.appendChild(specs(A.spec));body.appendChild(op);
+  var P=A.primer,pr=el('section','primer'),tp=el('div','top');
+  tp.appendChild(el('span','lat',P.no));tp.appendChild(el('h2','',P.name));tp.appendChild(el('span','en lat',P.en));pr.appendChild(tp);
+  var cols=el('div','cols');P.text.forEach(function(t){cols.appendChild(el('p','',t))});pr.appendChild(cols);
+  var tm=el('div','terms');A.terms.forEach(function(t){var d=el('div');d.appendChild(el('b','',t[0]));d.appendChild(el('span','',t[1]));tm.appendChild(d)});pr.appendChild(tm);body.appendChild(pr);
+  A.sections.forEach(function(s){var sc=el('section','ch'),tx=el('div','txt');tx.appendChild(el('div','num',s.no));tx.appendChild(el('h2','',s.name));tx.appendChild(el('div','en lat',s.en));
+    s.text.forEach(function(t){tx.appendChild(el('p','',t))});sc.appendChild(tx);var pc=el('div','pics');s.photos.forEach(function(r){pc.appendChild(row(r))});sc.appendChild(pc);body.appendChild(sc)});
+  body.appendChild(el('p','outro',A.outro));body.appendChild(el('div','endrule'));
+  body.appendChild(specs(A.credits,'credits'));body.appendChild(el('p','fine',A.fine));
+  var bar=document.getElementById('acrbar');addEventListener('scroll',function(){var d=document.documentElement;bar.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
+})();
+</script>
+<script>
+(function(){if(window.parent===window)return;var last=0;function send(){var h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;parent.postMessage({acarArticleHeight:h},'*')}}
+window.addEventListener('load',send);window.addEventListener('resize',send);setInterval(send,800)})();
+</script>
+</body>
+</html>
